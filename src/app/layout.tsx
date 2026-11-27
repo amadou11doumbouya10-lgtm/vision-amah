@@ -65,17 +65,27 @@ export const viewport: Viewport = {
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  name: "Vision Amah",
-  description,
-  url: siteUrl,
-  image: `${siteUrl}/og-image.jpg`,
-  logo: `${siteUrl}/icon-512.png`,
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Conakry",
-    addressCountry: "GN",
-  },
+  "@graph": [
+    {
+      "@type": "WebSite",
+      name: "Vision Amah",
+      alternateName: "VisionAmah",
+      url: siteUrl,
+    },
+    {
+      "@type": "LocalBusiness",
+      name: "Vision Amah",
+      description,
+      url: siteUrl,
+      image: `${siteUrl}/og-image.jpg`,
+      logo: `${siteUrl}/icon-512.png`,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Conakry",
+        addressCountry: "GN",
+      },
+    },
+  ],
 };
 
 export default function RootLayout({
