@@ -3,7 +3,7 @@ import { projects } from "@/data/projects";
 import { services } from "@/data/services";
 import { posts } from "@/data/blog";
 
-const siteUrl = "https://vision-amah.vercel.app";
+const siteUrl = "https://visionamah.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const projectRoutes: MetadataRoute.Sitemap = projects.map((project) => ({

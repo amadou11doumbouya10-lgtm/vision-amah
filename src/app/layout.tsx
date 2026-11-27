@@ -16,7 +16,7 @@ const geistMono = localFont({
   weight: "100 900",
 });
 
-const siteUrl = "https://vision-amah.vercel.app";
+const siteUrl = "https://visionamah.com";
 const title = "Vision Amah — Solutions informatiques & IA";
 const description =
   "Vision Amah conçoit des assistants IA, chatbots conversationnels, plateformes web et solutions cybersécurité sur-mesure, depuis Conakry pour l'Afrique francophone et l'international.";
