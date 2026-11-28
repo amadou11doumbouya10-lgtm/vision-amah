@@ -17,6 +17,62 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  // Projets clients en tête (bandeau « Ils nous font confiance » : src/data/clients.ts).
+  {
+    slug: "mecef-et-fils",
+    name: "MECEF ET FILS",
+    tag: "Site vitrine",
+    summary:
+      "Site vitrine de MECEF ET FILS, entreprise guinéenne de BTP basée à Siguiri : pôles d'activité, chantiers de référence, matériel et carte interactive. Projet client, en ligne, avec la vidéo de présentation de l'entreprise.",
+    description:
+      "MECEF ET FILS est une entreprise guinéenne de bâtiment et travaux publics, ancrée à Siguiri et active en Haute Guinée et à Conakry. Vision Amah a conçu et développé son site vitrine : présentation de l'entreprise, une page par pôle d'activité, chantiers de référence filtrables, parc de matériel, partenaires et actualités du chantier du Lot 10 (AGEROUTE, Siguiri). Le site reprend les couleurs du logo du client et montre ses vraies photos de chantier. Il est pensé pour le téléphone et pour le référencement local (Siguiri, Haute Guinée, Conakry). Vision Amah a aussi réalisé la vidéo de présentation de l'entreprise.",
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Leaflet", "Vercel"],
+    features: [
+      "Accueil avec carrousel des vraies photos de chantier et chiffres clés de l'entreprise",
+      "Une page par pôle d'activité : construction et travaux publics, aménagement, équipements et fourniture, prestations diverses",
+      "Réalisations filtrables par catégorie, avec la galerie photo du chantier du Lot 10 (AGEROUTE, Siguiri)",
+      "Pages Matériel, Partenariats et Actualités du chantier",
+      "Carte interactive Leaflet des implantations (Siguiri et Conakry), sans clé d'API",
+      "Référencement local : titres par ville, plan du site, données structurées",
+      "Vidéo de présentation de l'entreprise, réalisée par Vision Amah",
+    ],
+    pages: [
+      { name: "Accueil", description: "Carrousel de chantier, chiffres clés, pôles, réalisations, partenaires" },
+      { name: "Nos pôles", description: "Quatre pages, une par pôle d'activité, avec leurs références" },
+      { name: "Réalisations", description: "Chantiers de référence filtrables, galerie du Lot 10" },
+      { name: "Matériel", description: "Parc d'engins et d'équipements" },
+      { name: "Actualités", description: "Publications datées du chantier du Lot 10" },
+      { name: "Contact", description: "Coordonnées et carte (Siguiri, Conakry)" },
+    ],
+    externalHref: "https://mecef-site.vercel.app",
+    externalLabel: "Voir le site",
+    image: "/projects/mecef-et-fils.jpg",
+  },
+  {
+    slug: "slameurs-de-la-nation",
+    name: "Les Slameurs de la Nation",
+    tag: "Site et plateforme",
+    summary:
+      "Site du collectif de slam, de théâtre et de poésie de Tombolia (Conakry), en ligne pour la 2ᵉ édition de leur soirée. La plateforme complète (agenda, adhésion, billetterie, votes du public) est en développement, dans le cadre d'un partenariat.",
+    description:
+      "Les Slameurs de la Nation est une structure culturelle et artistique de Tombolia, à Conakry, qui rassemble quinze membres autour du slam, du théâtre, de la poésie, de l'éducation et des arts. Vision Amah est à la fois son prestataire et son partenaire technologique. Première étape, en ligne : un site de présentation mis en ligne avant la 2ᵉ édition de leur soirée, le 28 novembre 2026, avec la présentation du collectif, l'annonce de l'événement (réservation sur la billetterie Keevent) et un appel aux partenaires. Il est pensé pour le téléphone et les connexions lentes. La suite est en développement : une plateforme avec agenda des événements, fiches des slameurs, adhésion, billetterie avec paiement mobile money, votes du public, points et espace partenaires.",
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "PostgreSQL", "Prisma"],
+    features: [
+      "Site de présentation en ligne : accueil avec l'annonce de la soirée, page du collectif, page « Nous soutenir » pour les partenaires",
+      "Réservation renvoyée vers la billetterie en ligne Keevent, questions par WhatsApp",
+      "Pensé pour le téléphone et les connexions lentes, avec une barre de navigation en bas de l'écran sur mobile",
+      "En développement : agenda, fiches des slameurs, adhésion, billetterie avec paiement mobile money, votes du public, points et partenaires",
+    ],
+    pages: [
+      { name: "Accueil", description: "Annonce de la soirée, activités du collectif, appel aux partenaires" },
+      { name: "Le collectif", description: "Présentation des Slameurs de la Nation et de leurs membres" },
+      { name: "Nous soutenir", description: "Besoins du collectif, contact et partenaires" },
+    ],
+    externalHref: "https://slameurs-de-la-nation.vercel.app",
+    externalLabel: "Voir le site",
+    image: "/projects/slameurs-de-la-nation-soutenir.jpg",
+    fit: "contain",
+  },
   {
     slug: "campusmarket",
     name: "CampusMarket Guinée",
