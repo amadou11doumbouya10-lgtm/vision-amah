@@ -22,8 +22,9 @@ This is a marketing site for **Vision Amah**, an IT/AI solutions company based i
 - `/services/[slug]` — service detail page (`src/app/services/[slug]/page.tsx`), statically generated via `generateStaticParams`: full-width hero with the service photo (same pattern as project pages), description, "what's included" list, and related projects (via `relatedProjectSlugs`). Linked from each card of the home `Services` grid.
 - `/projets/[slug]` — project detail page (`src/app/projets/[slug]/page.tsx`), statically generated via `generateStaticParams`, reusing `Navbar`/`Footer`.
 - `/blog` — blog index (`src/app/blog/page.tsx`); `/blog/[slug]` — article page (`src/app/blog/[slug]/page.tsx`), statically generated. Linked from Navbar.
-- `/portfolio` — personal portfolio page for Amadou Doumbouya (`src/app/portfolio/page.tsx`): hero, stats (the project count is `projects.length`, labelled "Projets conçus"), the `ToolsMarquee` band in first person, projects grid, skills (including ML), timeline, certifications (images/PDFs in `public/certifications/`), contact. Linked from Navbar.
-- `/sitemap.xml` — auto-generated via `src/app/sitemap.ts` (lists `/`, `/portfolio`, `/blog`, all `/services/[slug]`, `/projets/[slug]` and `/blog/[slug]`).
+- `/portfolio` — personal portfolio page for Amadou Doumbouya (`src/app/portfolio/page.tsx`): hero, stats (the project count is `projects.length`, labelled "Projets conçus"), the `ToolsMarquee` band in first person, projects grid, skills (including ML), timeline, certifications (images/PDFs in `public/certifications/`), contact (amadou@visionamah.com, WhatsApp). Linked from Navbar.
+- `/liens` — "link in bio" page (`src/app/liens/page.tsx`) to put in the Instagram/Facebook/LinkedIn bios: WhatsApp audit button, contact email, links to the site sections, blog and portfolio, social icons. Standalone (no Navbar), not linked from the Navbar; its visits show up in Vercel Analytics.
+- `/sitemap.xml` — auto-generated via `src/app/sitemap.ts` (lists `/`, `/portfolio`, `/blog`, `/liens`, all `/services/[slug]`, `/projets/[slug]` and `/blog/[slug]`).
 - `/robots.txt` — auto-generated via `src/app/robots.ts`.
 - `/icon.png` / `/apple-icon.png` / `/favicon.ico` — static icons in `src/app/` (Next.js file convention), cut from the logo's VA monogram on `#060a14`. `public/icon-512.png` is the large PWA icon.
 - `/og-image.jpg` — 1200×630 social sharing image (`public/og-image.jpg`, the full brand banner), referenced explicitly in the `openGraph`/`twitter` metadata of `layout.tsx` and `/blog/[slug]`.
@@ -35,6 +36,7 @@ This is a marketing site for **Vision Amah**, an IT/AI solutions company based i
 - `src/data/projects.ts` — single source of truth for all projects (type `Project` + `projects` array). Consumed by the home `Projects` grid, all `/projets/[slug]` detail pages, and the `/portfolio` projects grid. To add/edit/remove a project, edit this file only.
 - `src/data/services.ts` — single source of truth for services (type `Service` + `services` array + `CATEGORIES`). Consumed by the home `Services` grid (grouped by category) and the `/services/[slug]` pages. `hiddenFromHome: true` keeps a service reachable at its URL but out of the home grid (currently `cybersecurite`).
 - `src/data/applications.ts` — the apps shown in large format by the home `Applications` section (chosen by Vision Amah). Each entry links a `projects.ts` slug (name, stack, `/projets/[slug]`) to a status (`En ligne` | `Version de test` | `En développement` | `Code public`), a hook line, an outbound link and a real visual (screenshot, demo video, or a real file produced by the tool). Keep every status true and update it when an app changes state.
+- `src/data/socials.ts` — `EMAIL_CONTACT` (contact@visionamah.com, Zoho mailbox) and `reseauxSociaux` (official Instagram, Facebook, LinkedIn accounts with their Simple Icons paths). Used by `Footer`, `/liens` and the JSON-LD (`email`, `sameAs`). Change an account or the address here only.
 - `src/data/blog.ts` — blog articles (type `BlogPost` + `posts` array). Content is an array of typed blocks (`paragraph` | `heading` | `list`), rendered by `/blog/[slug]` — no Markdown or raw HTML. To publish an article, add an entry here.
 
 ### Components
@@ -44,6 +46,7 @@ This is a marketing site for **Vision Amah**, an IT/AI solutions company based i
 - `QuiSuisJe.tsx` — founder section (`#apropos`): photo `public/about/amadou-doumbouya.jpg` + badges.
 - `Processus.tsx` — 4-step process (audit gratuit → devis → développement → livraison & formation).
 - `FAQ.tsx` — accordion of frequent questions (`#faq`), first item open by default.
+- `Footer.tsx` — copyright, social icons and contact email (from `socials.ts`). Extra bottom padding on mobile and right padding from `sm` keep its content clear of the two floating bubbles.
 - `WhatsAppFloat.tsx` — floating WhatsApp bubble rendered on every page (mounted in `layout.tsx`), stacked above the Avatar Amah widget in the bottom-right corner. Number and prefilled message are constants at the top of the file.
 - `ProjectCardVideo.tsx` — video for the home `Projects` cards; sets the video source only when the card nears the viewport (avoids downloading clips the visitor hasn't reached) and respects `prefers-reduced-motion`.
 - `Hero.tsx` — two columns, stacked on mobile: availability badge, the page's only `<h1>`, subtitle, the two CTAs (`/#contact`, `/#realisations`) and two guarantees on the left; `CampusMarketMockup` on the right. No video background.
@@ -73,8 +76,9 @@ Dark navy theme (`--background` #060a14 / `--foreground` in `src/app/globals.css
 
 ### App metadata (`src/app/layout.tsx`)
 
-- `siteUrl = "https://vision-amah.vercel.app"` — used for `metadataBase`, OG URLs, sitemap, robots.
-- Full Open Graph + Twitter card metadata, JSON-LD `LocalBusiness` schema (with `<` escaping to guard against future dynamic values).
+- `siteUrl = "https://visionamah.com"` (own domain since 27/11/2026; `vision-amah.vercel.app` and `www` redirect to it) — used for `metadataBase` and OG URLs. `sitemap.ts` and `robots.ts` declare the same constant.
+- `alternates.canonical: "/"` is set in the root layout and inherited by every page: each page must declare its own `alternates.canonical` (done for `/blog`, `/blog/[slug]`, `/projets/[slug]`, `/services/[slug]`, `/portfolio`, `/liens`), otherwise Google treats it as a copy of the home page.
+- Full Open Graph + Twitter card metadata, JSON-LD `@graph` with `WebSite` and `LocalBusiness` (`email`, `sameAs` = social accounts), with `<` escaping to guard against future dynamic values.
 - `verification.google` reads `process.env.GOOGLE_SITE_VERIFICATION` (set in Vercel env vars).
 - `<Analytics />` from `@vercel/analytics/next` — zero-config Vercel page-view tracking.
 - Skip-to-content `<a href="#main-content">` for accessibility.
