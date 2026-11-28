@@ -31,6 +31,10 @@ Ces photos illustrent le domaine du projet en attendant une vraie capture d'écr
 | `generateur-cours.jpg` | https://stocksnap.io/photo/guy-man-H0VXBZUZP3 |
 | `cyber-content-generator.jpg` | https://stocksnap.io/photo/smartphone-camera-TBGNSSQV6B |
 
+## Clients (`public/clients/` et captures dans `public/projects/`)
+
+Logos fournis par les clients et affichés avec leur accord (confirmé par Vision Amah le 28/11/2026) : MECEF ET FILS (logo de son site), Les Slameurs de la Nation (logo à fond transparent fourni par le collectif). Les captures `mecef-et-fils.jpg` et `slameurs-de-la-nation-soutenir.jpg` ont été prises le 28/11/2026 sur leurs sites en ligne, réalisés par Vision Amah.
+
 ## Illustrations du blog (`public/blog/`)
 
 Dessinées pour Vision Amah (SVG originaux, aucune photo ni logo de marque) : pas de droits tiers. Les JPG du même nom sont leur rendu en 1200×630 pour les aperçus de partage.

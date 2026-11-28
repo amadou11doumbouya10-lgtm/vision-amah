@@ -74,6 +74,7 @@ src/
     Hero.tsx                 → section d'accueil en 2 colonnes : badge, titre h1 unique, boutons, garanties ; maquette CampusMarket à droite
     CampusMarketMockup.tsx   → téléphone en HTML/CSS montrant le vrai catalogue CampusMarket Guinée (produits de démo avec badge « Démo »)
     Applications.tsx         → section « Nos applications » : une application à la fois en grand (onglets, défilement auto 7 s avec pause), lit src/data/applications.ts
+    Clients.tsx              → bandeau « Ils nous font confiance » juste après les outils : les vrais clients (src/data/clients.ts), logo sur pastille blanche, lien vers leur fiche projet
     ToolsMarquee.tsx         → bandeau défilant des outils réellement utilisés, avec leur logo en gris (toolLogos.ts, Simple Icons CC0), juste sous le hero (CSS pur, pause au survol, immobile si reduced-motion)
     Services.tsx             → grille des services groupés par catégorie, chaque carte mène à /services/[slug] (lit src/data/services.ts)
     WhyUs.tsx                → 3 arguments différenciants (statistiques)
@@ -94,6 +95,7 @@ src/
     useReducedMotion.ts      → hook React qui lit la media query prefers-reduced-motion
   data/
     projects.ts              → source unique de vérité des projets (type Project + tableau projects)
+    clients.ts               → vrais clients du bandeau de l'accueil (MECEF ET FILS ; Les Slameurs de la Nation, client et partenaire), logos affichés avec leur accord
     applications.ts          → applications montrées en grand format (statut vrai, lien, visuel réel), reliées à projects.ts
     services.ts              → source unique de vérité des services (type Service, tableau services, CATEGORIES)
     blog.ts                  → articles du blog (type BlogPost + tableau posts)
@@ -109,6 +111,7 @@ public/
   projects/                  → visuels projets 16:9 (captures *.png/*.jpeg, photos libres *.jpg en attendant une capture)
   services/                  → une photo libre (CC0) par service (9 fichiers .jpg)
   blog/                      → une illustration maison par article : <slug>.svg (carte et tête d'article) + <slug>.jpg (même image en 1200×630, pour le partage)
+  clients/                   → logos des clients du bandeau (MECEF ET FILS, Les Slameurs de la Nation), 320 px
   campusmarket/              → photos des 4 produits de démo de la maquette CampusMarket (Unsplash)
   about/                     → photo du fondateur (QuiSuisJe, portfolio)
   certifications/            → certificats (images et PDF) du portfolio
@@ -224,6 +227,7 @@ Montée dans `layout.tsx`, elle est visible sur toutes les pages, empilée au-de
 | Ajouter/modifier/supprimer un service | `src/data/services.ts` (+ photo 16:9 libre de droits dans `public/services/`, source notée dans `docs/CREDITS-PHOTOS.md`) |
 | Ajouter/modifier/supprimer un projet | `src/data/projects.ts` uniquement |
 | Publier un article de blog | Ajouter une entrée dans `src/data/blog.ts` |
+| Ajouter un client au bandeau « Ils nous font confiance » | `src/data/clients.ts` (+ logo dans `public/clients/`, avec l'accord du client) et sa fiche dans `src/data/projects.ts` |
 | Ajouter des témoignages | Tableau `testimonials` dans `src/components/Testimonials.tsx` |
 | Email de contact, comptes Instagram / Facebook / LinkedIn | `src/data/socials.ts` |
 | Numéro WhatsApp de la bulle flottante | Constantes en haut de `src/components/WhatsAppFloat.tsx` |
