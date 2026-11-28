@@ -12,6 +12,9 @@ export const metadata: Metadata = {
   title: "Portfolio — Amadou Doumbouya",
   description:
     "Développeur web & IA autodidacte basé à Conakry, Guinée. Créateur de Theamah+, Amah Agent, Vision Amah. Spécialisé Next.js, Python, cybersécurité et IA.",
+  // Sans cette ligne, la page hérite de l'URL canonique « / » du layout et
+  // Google la considère comme une copie de l'accueil.
+  alternates: { canonical: "/portfolio" },
 };
 
 const skills = [
