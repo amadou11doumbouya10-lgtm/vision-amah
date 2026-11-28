@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { reseauxSociaux } from "@/data/socials";
+import { EMAIL_CONTACT, reseauxSociaux } from "@/data/socials";
 
 // Page « lien en bio » : l'adresse visionamah.com/liens se met dans la bio
 // Instagram, Facebook et LinkedIn. Vercel Analytics compte ses visites, ce qui
@@ -81,7 +81,26 @@ export default function LiensPage() {
           </svg>
           Réserver l&apos;audit gratuit sur WhatsApp
         </a>
-        <p className="mt-3 text-xs text-white/60">30 minutes, sans engagement · Réponse sous 24 h</p>
+        <a
+          href={`mailto:${EMAIL_CONTACT}`}
+          className="mt-3 flex w-full items-center justify-center gap-3 rounded-2xl border border-white/20 px-6 py-4 text-sm font-semibold text-white transition hover:border-accent/50 hover:bg-white/[0.06]"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+            className="h-5 w-5 shrink-0"
+          >
+            <rect x="3" y="5" width="18" height="14" rx="2" />
+            <path d="m3 7 9 6 9-6" />
+          </svg>
+          {EMAIL_CONTACT}
+        </a>
+        <p className="mt-3 text-xs text-white/60">Audit de 30 minutes, sans engagement · Réponse sous 24 h</p>
 
         <ul className="mt-8 flex w-full flex-col gap-3">
           {liens.map((lien) => (

@@ -46,7 +46,7 @@ export default function Contact() {
             Réserver sur WhatsApp
           </a>
           <a
-            href="mailto:amadou11doumbouya10@gmail.com?subject=Audit%20IA%20Gratuit%20%E2%80%94%20Vision%20Amah&body=Bonjour%2C%0A%0AJe%20souhaite%20r%C3%A9server%20un%20audit%20IA%20gratuit%20de%2030%20minutes.%0A%0AMon%20activit%C3%A9%20%3A%20"
+            href="mailto:contact@visionamah.com?subject=Audit%20IA%20Gratuit%20%E2%80%94%20Vision%20Amah&body=Bonjour%2C%0A%0AJe%20souhaite%20r%C3%A9server%20un%20audit%20IA%20gratuit%20de%2030%20minutes.%0A%0AMon%20activit%C3%A9%20%3A%20"
             className="inline-block rounded-full border border-white/30 px-10 py-4 text-sm font-semibold uppercase tracking-widest-plus text-white transition hover:bg-white/10"
           >
             Envoyer un email
