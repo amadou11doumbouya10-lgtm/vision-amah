@@ -7,7 +7,7 @@ import { posts } from "@/data/blog";
 export const metadata: Metadata = {
   title: "Blog",
   description:
-    "Notes techniques de Vision Amah : choix d'architecture, outils IA, retours d'expérience sur nos projets.",
+    "Conseils pratiques pour les commerçants et les petites entreprises de Guinée (WhatsApp Business, Google Maps, site web), et notes techniques de Vision Amah sur ses projets.",
   alternates: { canonical: "/blog" },
 };
 
@@ -21,8 +21,12 @@ export default function BlogIndexPage() {
             Blog
           </p>
           <h1 className="text-balance text-4xl font-black uppercase leading-tight tracking-tight sm:text-6xl">
-            Notes techniques
+            Conseils et notes techniques
           </h1>
+          <p className="mt-6 max-w-2xl text-balance text-base leading-relaxed text-white/70">
+            Des conseils concrets pour vendre et être trouvé en ligne quand on tient un commerce,
+            et les coulisses techniques de nos projets.
+          </p>
         </div>
       </section>
 
