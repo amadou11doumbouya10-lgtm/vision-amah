@@ -108,6 +108,7 @@ public/
   manifest.webmanifest       → manifeste PWA (nom, thème #060a14, icônes)
   projects/                  → visuels projets 16:9 (captures *.png/*.jpeg, photos libres *.jpg en attendant une capture)
   services/                  → une photo libre (CC0) par service (9 fichiers .jpg)
+  blog/                      → une illustration maison par article : <slug>.svg (carte et tête d'article) + <slug>.jpg (même image en 1200×630, pour le partage)
   campusmarket/              → photos des 4 produits de démo de la maquette CampusMarket (Unsplash)
   about/                     → photo du fondateur (QuiSuisJe, portfolio)
   certifications/            → certificats (images et PDF) du portfolio
@@ -143,6 +144,7 @@ Chaque `BlogPost` a un `slug`, un titre, un résumé, un `tag`, une date `publis
 - Ordre : du plus récent au plus ancien, `/blog` garde l'ordre du tableau.
 - Deux publics : conseils pratiques pour les commerçants (tag `Conseils` : WhatsApp Business, Google Maps, prix d'un site) et notes techniques sur nos projets. Aucun chiffre ni témoignage inventé.
 - `insecables()` met une espace insécable avant `: ; ! ? »` (et après `«`) dans les titres, résumés et blocs.
+- Chaque article a une illustration originale (`image` : SVG dans `public/blog/`) et sa version JPG 1200×630 (`ogImage`) pour l'aperçu sur Facebook, LinkedIn et WhatsApp, qui ne lisent pas le SVG. Après une retouche du SVG, régénérer le JPG (capture 1200×630 du SVG dans Chromium sans interface).
 - Chaque article se termine par le même encadré « audit gratuit » ; le message WhatsApp pré-rempli cite le titre de l'article, pour savoir d'où vient le contact.
 
 ## 4. Construction et choix de conception
