@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" font-family="Geist, 'Segoe UI', Arial, sans-serif">
+  <!-- Illustration originale Vision Amah : un plan de quartier, le repère du
+       commerce et sa fiche d'établissement (photos, avis, horaires, boutons).
+       Aucun logo de marque. -->
+  <defs>
+    <radialGradient id="halo" cx="0.4" cy="0.52" r="0.5">
+      <stop offset="0" stop-color="#026bde" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#026bde" stop-opacity="0"/>
+    </radialGradient>
+    <path id="etoile" d="M0 -10L2.35 -3.24L9.51 -3.09L3.8 1.24L5.88 8.09L0 4L-5.88 8.09L-3.8 1.24L-9.51 -3.09L-2.35 -3.24Z"/>
+    <path id="repere" d="M0 0C-14-22-22-32-22-44A22 22 0 1 1 22-44C22-32 14-22 0 0Z"/>
+    <linearGradient id="photo1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b3a6b"/>
+      <stop offset="1" stop-color="#0f2140"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Mer et terre -->
+  <rect width="1200" height="630" fill="#060a14"/>
+  <path d="M0 0H1200V630H330C280 590 230 560 170 540C110 520 60 500 0 470Z" fill="#0b1220"/>
+  <g fill="none" stroke="#3489e5" stroke-opacity="0.12" stroke-width="2" stroke-linecap="round">
+    <path d="M30 545q20-8 40 0t40 0"/>
+    <path d="M120 590q20-8 40 0t40 0"/>
+    <path d="M20 610q20-8 40 0t40 0"/>
+  </g>
+  <rect width="1200" height="630" fill="url(#halo)"/>
+
+  <!-- Îlots -->
+  <g fill="#101b30">
+    <rect x="70" y="70" width="110" height="64" rx="10"/>
+    <rect x="200" y="40" width="70" height="80" rx="10"/>
+    <rect x="360" y="60" width="120" height="70" rx="10"/>
+    <rect x="510" y="40" width="70" height="100" rx="10"/>
+    <rect x="40" y="250" width="90" height="56" rx="10"/>
+    <rect x="160" y="300" width="110" height="70" rx="10"/>
+    <rect x="300" y="190" width="90" height="70" rx="10"/>
+    <rect x="560" y="230" width="110" height="60" rx="10"/>
+    <rect x="300" y="420" width="90" height="60" rx="10"/>
+    <rect x="540" y="430" width="120" height="80" rx="10"/>
+    <rect x="420" y="520" width="100" height="70" rx="10"/>
+  </g>
+
+  <!-- Rues -->
+  <g fill="none" stroke="#ffffff" stroke-linecap="round">
+    <path d="M0 200C200 230 380 260 470 330C560 395 760 420 1200 430" stroke-opacity="0.13" stroke-width="10"/>
+    <path d="M280 0C300 120 360 230 470 330C540 400 560 500 600 630" stroke-opacity="0.11" stroke-width="8"/>
+    <path d="M0 360C150 360 250 390 350 480" stroke-opacity="0.07" stroke-width="5"/>
+    <path d="M620 0C600 120 570 220 540 300" stroke-opacity="0.07" stroke-width="5"/>
+    <path d="M140 0C160 100 160 170 140 240" stroke-opacity="0.06" stroke-width="4"/>
+    <path d="M700 160C620 175 560 180 440 175" stroke-opacity="0.06" stroke-width="4"/>
+  </g>
+
+  <!-- Autres commerces -->
+  <g fill="#ffffff" fill-opacity="0.22">
+    <use href="#repere" transform="translate(205 160) scale(0.55)"/>
+    <use href="#repere" transform="translate(620 205) scale(0.55)"/>
+    <use href="#repere" transform="translate(150 410) scale(0.55)"/>
+    <use href="#repere" transform="translate(400 545) scale(0.55)"/>
+  </g>
+
+  <!-- Le commerce -->
+  <ellipse cx="470" cy="332" rx="70" ry="22" fill="none" stroke="#3489e5" stroke-opacity="0.25" stroke-width="2"/>
+  <ellipse cx="470" cy="332" rx="40" ry="12" fill="#026bde" fill-opacity="0.35"/>
+  <use href="#repere" transform="translate(470 330) scale(1.6)" fill="#026bde"/>
+  <circle cx="470" cy="259.6" r="14" fill="#060a14"/>
+  <path d="M528 268C590 240 640 236 700 250" fill="none" stroke="#3489e5" stroke-opacity="0.55" stroke-width="2.5" stroke-dasharray="8 10"/>
+
+  <!-- Recherche -->
+  <g>
+    <rect x="40" y="36" width="330" height="54" rx="27" fill="#0d1526" stroke="#ffffff" stroke-opacity="0.12"/>
+    <circle cx="74" cy="61" r="9" fill="none" stroke="#ffffff" stroke-opacity="0.7" stroke-width="2.5"/>
+    <path d="M81 68l7 7" stroke="#ffffff" stroke-opacity="0.7" stroke-width="2.5" stroke-linecap="round"/>
+    <text x="100" y="68" font-size="17" fill="#ffffff" fill-opacity="0.85">téléphones Madina</text>
+  </g>
+
+  <!-- Fiche d'établissement -->
+  <g>
+    <rect x="700" y="60" width="440" height="510" rx="24" fill="#0d1526" stroke="#ffffff" stroke-opacity="0.12"/>
+
+    <!-- Photos : devanture, intérieur, produit -->
+    <rect x="720" y="80" width="140" height="120" rx="12" fill="url(#photo1)"/>
+    <path d="M736 128h108l-10-22h-88z" fill="#3489e5"/>
+    <g fill="#060a14" fill-opacity="0.35"><path d="M752 128l4-22h12l-4 22z"/><path d="M784 128l2-22h12l-2 22z"/><path d="M816 128v-22h12l2 22z"/></g>
+    <rect x="744" y="134" width="92" height="56" fill="#0b1220"/>
+    <rect x="752" y="144" width="34" height="46" fill="#3489e5" fill-opacity="0.35"/>
+    <rect x="794" y="144" width="34" height="26" fill="#3489e5" fill-opacity="0.2"/>
+
+    <rect x="868" y="80" width="140" height="120" rx="12" fill="url(#photo1)"/>
+    <g fill="#ffffff" fill-opacity="0.12"><rect x="880" y="112" width="116" height="5"/><rect x="880" y="152" width="116" height="5"/></g>
+    <g fill="#7fb2f0">
+      <rect x="888" y="88" width="14" height="24" rx="3"/><rect x="910" y="88" width="14" height="24" rx="3"/><rect x="932" y="88" width="14" height="24" rx="3"/><rect x="954" y="88" width="14" height="24" rx="3"/><rect x="976" y="88" width="14" height="24" rx="3"/>
+      <rect x="888" y="128" width="14" height="24" rx="3"/><rect x="910" y="128" width="14" height="24" rx="3"/><rect x="932" y="128" width="14" height="24" rx="3"/><rect x="954" y="128" width="14" height="24" rx="3"/>
+    </g>
+    <rect x="880" y="168" width="116" height="24" rx="4" fill="#0b1220"/>
+
+    <rect x="1016" y="80" width="104" height="120" rx="12" fill="url(#photo1)"/>
+    <rect x="1046" y="96" width="44" height="88" rx="9" fill="#0b1220" stroke="#7fb2f0" stroke-width="3"/>
+    <rect x="1053" y="106" width="30" height="62" rx="3" fill="#026bde" fill-opacity="0.5"/>
+
+    <text x="724" y="246" font-size="26" font-weight="700" fill="#ffffff">Votre commerce</text>
+    <text x="724" y="274" font-size="14" fill="#ffffff" fill-opacity="0.6">Magasin de téléphones · Madina</text>
+    <g fill="#f5a524">
+      <use href="#etoile" x="734" y="302"/><use href="#etoile" x="758" y="302"/><use href="#etoile" x="782" y="302"/><use href="#etoile" x="806" y="302"/><use href="#etoile" x="830" y="302"/>
+    </g>
+    <text x="852" y="307" font-size="13" fill="#ffffff" fill-opacity="0.6">Avis clients</text>
+    <text x="724" y="342" font-size="15" font-weight="700" fill="#25d366">Ouvert</text>
+    <text x="785" y="342" font-size="15" fill="#ffffff" fill-opacity="0.7">· Ferme à 20 h</text>
+
+    <rect x="724" y="364" width="392" height="1" fill="#ffffff" fill-opacity="0.1"/>
+
+    <!-- Boutons -->
+    <circle cx="790" cy="410" r="26" fill="#026bde"/>
+    <path d="M790 396l14 14-14 14-14-14z" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M785 414v-5h9m-3-3l3 3-3 3" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="790" y="458" font-size="13" fill="#7fb2f0" text-anchor="middle">Itinéraire</text>
+
+    <circle cx="920" cy="410" r="26" fill="none" stroke="#3489e5" stroke-width="2"/>
+    <path d="M911 399c2-2 5-2 6 0l3 5c1 2 0 3-1 4l-2 2c2 4 4 6 8 8l2-2c1-1 3-2 4-1l5 3c2 1 2 4 0 6l-2 2c-3 3-9 2-16-5s-9-14-6-17z" fill="#3489e5"/>
+    <text x="920" y="458" font-size="13" fill="#7fb2f0" text-anchor="middle">Appeler</text>
+
+    <circle cx="1050" cy="410" r="26" fill="none" stroke="#3489e5" stroke-width="2"/>
+    <circle cx="1050" cy="410" r="13" fill="none" stroke="#3489e5" stroke-width="2"/>
+    <path d="M1037 410h26M1050 397c-6 7-6 19 0 26M1050 397c6 7 6 19 0 26" fill="none" stroke="#3489e5" stroke-width="2"/>
+    <text x="1050" y="458" font-size="13" fill="#7fb2f0" text-anchor="middle">Site web</text>
+
+    <rect x="724" y="480" width="392" height="1" fill="#ffffff" fill-opacity="0.1"/>
+
+    <!-- Un avis et sa réponse -->
+    <circle cx="744" cy="520" r="16" fill="#1c2638"/>
+    <circle cx="744" cy="515" r="6" fill="#ffffff" fill-opacity="0.35"/>
+    <path d="M734 530a10 8 0 0 1 20 0z" fill="#ffffff" fill-opacity="0.35"/>
+    <g fill="#f5a524" transform="translate(774 508) scale(0.6)">
+      <use href="#etoile" x="0" y="0"/><use href="#etoile" x="24" y="0"/><use href="#etoile" x="48" y="0"/><use href="#etoile" x="72" y="0"/><use href="#etoile" x="96" y="0"/>
+    </g>
+    <rect x="770" y="522" width="230" height="8" rx="4" fill="#ffffff" fill-opacity="0.2"/>
+    <rect x="770" y="538" width="160" height="8" rx="4" fill="#ffffff" fill-opacity="0.12"/>
+    <rect x="1020" y="512" width="96" height="30" rx="15" fill="#026bde" fill-opacity="0.25"/>
+    <text x="1068" y="532" font-size="12.5" fill="#ffffff" text-anchor="middle">Répondre</text>
+  </g>
+</svg>

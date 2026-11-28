@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" font-family="Geist, 'Segoe UI', Arial, sans-serif">
+  <!-- Illustration originale Vision Amah : migration du modèle d'Avatar Amah,
+       de Llama 3.3 70B (déprécié par Groq) vers gpt-oss-120b. -->
+  <defs>
+    <radialGradient id="lueur" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#026bde" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#026bde" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="points" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#ffffff" fill-opacity="0.06"/>
+    </pattern>
+    <g id="broches">
+      <rect x="-56" y="-111" width="12" height="22" rx="3"/><rect x="-26" y="-111" width="12" height="22" rx="3"/><rect x="4" y="-111" width="12" height="22" rx="3"/><rect x="34" y="-111" width="12" height="22" rx="3"/>
+      <rect x="-56" y="89" width="12" height="22" rx="3"/><rect x="-26" y="89" width="12" height="22" rx="3"/><rect x="4" y="89" width="12" height="22" rx="3"/><rect x="34" y="89" width="12" height="22" rx="3"/>
+      <rect x="-111" y="-56" width="22" height="12" rx="3"/><rect x="-111" y="-26" width="22" height="12" rx="3"/><rect x="-111" y="4" width="22" height="12" rx="3"/><rect x="-111" y="34" width="22" height="12" rx="3"/>
+      <rect x="89" y="-56" width="22" height="12" rx="3"/><rect x="89" y="-26" width="22" height="12" rx="3"/><rect x="89" y="4" width="22" height="12" rx="3"/><rect x="89" y="34" width="22" height="12" rx="3"/>
+    </g>
+  </defs>
+
+  <rect width="1200" height="630" fill="#060a14"/>
+  <rect width="1200" height="630" fill="url(#points)"/>
+
+  <!-- Réseau de neurones en fond -->
+  <g fill="none" stroke="#3489e5" stroke-opacity="0.18" stroke-width="1.5">
+    <path d="M60 120L180 60L300 130L180 210ZM180 60L180 210M60 120L300 130"/>
+    <path d="M60 470L170 540L290 500L160 420ZM160 420L170 540M60 470L290 500"/>
+    <path d="M1140 90L1040 150L1100 250L980 230ZM1040 150L980 230"/>
+    <path d="M1150 560L1050 600L960 560"/>
+  </g>
+  <g fill="#3489e5" fill-opacity="0.3">
+    <circle cx="60" cy="120" r="5"/><circle cx="180" cy="60" r="5"/><circle cx="300" cy="130" r="5"/><circle cx="180" cy="210" r="5"/>
+    <circle cx="60" cy="470" r="5"/><circle cx="170" cy="540" r="5"/><circle cx="290" cy="500" r="5"/><circle cx="160" cy="420" r="5"/>
+    <circle cx="1140" cy="90" r="5"/><circle cx="1040" cy="150" r="5"/><circle cx="1100" cy="250" r="5"/><circle cx="980" cy="230" r="5"/>
+    <circle cx="1150" cy="560" r="5"/><circle cx="1050" cy="600" r="5"/><circle cx="960" cy="560" r="5"/>
+  </g>
+
+  <!-- Hébergeur commun -->
+  <rect x="490" y="44" width="220" height="40" rx="20" fill="#0d1526" stroke="#ffffff" stroke-opacity="0.12"/>
+  <text x="600" y="70" font-size="15" fill="#ffffff" fill-opacity="0.75" text-anchor="middle">Servi par Groq</text>
+
+  <!-- Ancien modèle -->
+  <g transform="translate(330 300)" opacity="0.55">
+    <g fill="#ffffff" fill-opacity="0.25"><use href="#broches"/></g>
+    <rect x="-90" y="-90" width="180" height="180" rx="22" fill="#0d1526" stroke="#ffffff" stroke-opacity="0.3" stroke-width="2"/>
+    <rect x="-66" y="-66" width="132" height="132" rx="14" fill="none" stroke="#ffffff" stroke-opacity="0.15"/>
+    <text x="0" y="-6" font-size="24" font-weight="700" fill="#ffffff" text-anchor="middle">Llama 3.3</text>
+    <text x="0" y="26" font-size="24" font-weight="700" fill="#ffffff" text-anchor="middle">70B</text>
+  </g>
+  <rect x="270" y="440" width="120" height="34" rx="17" fill="#f5a524" fill-opacity="0.18"/>
+  <text x="330" y="463" font-size="14" fill="#f5c46b" text-anchor="middle">Déprécié</text>
+
+  <!-- Migration -->
+  <path d="M450 300H700" fill="none" stroke="#3489e5" stroke-width="3" stroke-dasharray="10 10"/>
+  <path d="M700 286l22 14-22 14z" fill="#3489e5"/>
+  <text x="586" y="282" font-size="14" fill="#7fb2f0" text-anchor="middle">Migration</text>
+
+  <!-- Nouveau modèle -->
+  <circle cx="860" cy="300" r="190" fill="url(#lueur)"/>
+  <g transform="translate(860 300)">
+    <g fill="#3489e5"><use href="#broches"/></g>
+    <rect x="-90" y="-90" width="180" height="180" rx="22" fill="#0d1526" stroke="#3489e5" stroke-width="2.5"/>
+    <rect x="-66" y="-66" width="132" height="132" rx="14" fill="#026bde" fill-opacity="0.18" stroke="#3489e5" stroke-opacity="0.5"/>
+    <text x="0" y="-6" font-size="24" font-weight="700" fill="#ffffff" text-anchor="middle">gpt-oss</text>
+    <text x="0" y="26" font-size="24" font-weight="700" fill="#ffffff" text-anchor="middle">120b</text>
+  </g>
+  <rect x="790" y="440" width="140" height="34" rx="17" fill="#25d366" fill-opacity="0.18"/>
+  <text x="860" y="463" font-size="14" fill="#5ee08f" text-anchor="middle">En service</text>
+
+  <!-- Avatar Amah répond toujours -->
+  <g>
+    <rect x="430" y="510" width="340" height="70" rx="20" fill="#0d1526" stroke="#ffffff" stroke-opacity="0.12"/>
+    <circle cx="468" cy="545" r="20" fill="#026bde"/>
+    <text x="468" y="552" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">A</text>
+    <text x="500" y="539" font-size="14" font-weight="700" fill="#ffffff">Avatar Amah</text>
+    <text x="500" y="560" font-size="13" fill="#ffffff" fill-opacity="0.6">Même chatbot, nouveau modèle</text>
+  </g>
+</svg>

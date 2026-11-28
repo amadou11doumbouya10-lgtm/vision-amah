@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -28,13 +29,13 @@ export async function generateMetadata({
       url: `/blog/${post.slug}`,
       type: "article",
       publishedTime: post.publishedAt,
-      images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Vision Amah" }],
+      images: [{ url: post.ogImage, width: 1200, height: 630, alt: post.title }],
     },
     twitter: {
       card: "summary_large_image",
       title: post.title,
       description: post.summary,
-      images: ["/og-image.jpg"],
+      images: [post.ogImage],
     },
   };
 }
@@ -61,7 +62,7 @@ export default async function BlogPostPage({
               month: "long",
               year: "numeric",
             })}{" "}
-            · {post.readingMinutes} min de lecture
+            · {post.readingMinutes}&nbsp;min de lecture
           </p>
           <h1 className="text-balance text-3xl font-black uppercase leading-tight tracking-tight sm:text-5xl">
             {insecables(post.title)}
@@ -71,6 +72,15 @@ export default async function BlogPostPage({
 
       <section className="bg-background py-20">
         <div className="mx-auto max-w-3xl px-6">
+          {/* Illustration décorative : le titre (h1) dit déjà de quoi il s'agit. */}
+          <Image
+            src={post.image}
+            alt=""
+            width={1200}
+            height={630}
+            priority
+            className="mb-12 h-auto w-full rounded-2xl border border-white/10"
+          />
           <article className="space-y-6">
             {post.content.map((block, i) => {
               if (block.type === "heading") {

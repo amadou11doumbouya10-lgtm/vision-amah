@@ -10,6 +10,11 @@ export type BlogPost = {
   tag: string;
   publishedAt: string;
   readingMinutes: number;
+  // Illustration originale (SVG, public/blog/) affichée sur /blog et en tête
+  // d'article ; ogImage est sa version JPG 1200×630 pour les aperçus de partage
+  // (Facebook, LinkedIn, WhatsApp ne lisent pas le SVG).
+  image: string;
+  ogImage: string;
   content: BlogBlock[];
 };
 
@@ -24,6 +29,8 @@ export const posts: BlogPost[] = [
     tag: "Conseils",
     publishedAt: "2026-11-28",
     readingMinutes: 3,
+    image: "/blog/whatsapp-business-7-reglages.svg",
+    ogImage: "/blog/whatsapp-business-7-reglages.jpg",
     content: [
       {
         type: "paragraph",
@@ -92,6 +99,8 @@ export const posts: BlogPost[] = [
     tag: "Conseils",
     publishedAt: "2026-11-28",
     readingMinutes: 3,
+    image: "/blog/commerce-google-maps-guide.svg",
+    ogImage: "/blog/commerce-google-maps-guide.jpg",
     content: [
       {
         type: "paragraph",
@@ -144,6 +153,8 @@ export const posts: BlogPost[] = [
     tag: "Conseils",
     publishedAt: "2026-11-28",
     readingMinutes: 3,
+    image: "/blog/prix-site-web-questions-avant-de-payer.svg",
+    ogImage: "/blog/prix-site-web-questions-avant-de-payer.jpg",
     content: [
       {
         type: "paragraph",
@@ -198,6 +209,8 @@ export const posts: BlogPost[] = [
     tag: "Intelligence artificielle",
     publishedAt: "2026-08-16",
     readingMinutes: 4,
+    image: "/blog/llama-3-3-70b-avatar-amah.svg",
+    ogImage: "/blog/llama-3-3-70b-avatar-amah.jpg",
     content: [
       {
         type: "paragraph",
