@@ -161,7 +161,7 @@ export const posts: BlogPost[] = [
       {
         type: "list",
         items: [
-          "Le nom de domaine (votreboutique.com) : il se loue à l'année. Pour un .com, comptez de l'ordre de 10 à 20 dollars par an selon le bureau d'enregistrement.",
+          "Le nom de domaine (votreboutique.com) : il se loue à l'année, et son prix dépend de l'extension (.com, .gn…) et du bureau d'enregistrement.",
           "L'hébergement : pour un petit site vitrine, il peut coûter très peu. Un site avec base de données, comptes clients ou paiements demande un hébergement plus solide, donc plus cher.",
           "L'adresse email professionnelle (contact@votreboutique.com) : certaines offres sont gratuites pour quelques adresses, d'autres sont payantes.",
           "La maintenance : mises à jour, sauvegardes, petites modifications. Certains prestataires l'incluent, d'autres la facturent à part ou à chaque intervention.",
