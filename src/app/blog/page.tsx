@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { posts } from "@/data/blog";
+import { posts, insecables } from "@/data/blog";
 
 export const metadata: Metadata = {
   title: "Blog",
@@ -47,9 +47,9 @@ export default function BlogIndexPage() {
                   })} · {post.readingMinutes} min
                 </p>
                 <h2 className="mb-3 text-xl font-semibold text-white transition group-hover:text-accent">
-                  {post.title}
+                  {insecables(post.title)}
                 </h2>
-                <p className="text-sm leading-relaxed text-white/60">{post.summary}</p>
+                <p className="text-sm leading-relaxed text-white/60">{insecables(post.summary)}</p>
               </Link>
             ))}
           </div>

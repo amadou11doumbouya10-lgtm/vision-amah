@@ -239,6 +239,12 @@ export const posts: BlogPost[] = [
   },
 ];
 
+// Typographie française : espace insécable avant « : ; ! ? » et à l'intérieur
+// des guillemets, pour qu'un signe ne se retrouve jamais seul en début de ligne.
+export function insecables(texte: string) {
+  return texte.replace(/ ([:;!?»])/g, "\u00a0$1").replace(/« /g, "«\u00a0");
+}
+
 export function getPost(slug: string) {
   return posts.find((p) => p.slug === slug);
 }

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { posts, getPost } from "@/data/blog";
+import { posts, getPost, insecables } from "@/data/blog";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
@@ -64,7 +64,7 @@ export default async function BlogPostPage({
             · {post.readingMinutes} min de lecture
           </p>
           <h1 className="text-balance text-3xl font-black uppercase leading-tight tracking-tight sm:text-5xl">
-            {post.title}
+            {insecables(post.title)}
           </h1>
         </div>
       </section>
@@ -76,7 +76,7 @@ export default async function BlogPostPage({
               if (block.type === "heading") {
                 return (
                   <h2 key={i} className="pt-4 text-2xl font-bold text-white">
-                    {block.text}
+                    {insecables(block.text)}
                   </h2>
                 );
               }
@@ -86,7 +86,7 @@ export default async function BlogPostPage({
                     {block.items.map((item) => (
                       <li key={item} className="flex gap-3 text-base leading-relaxed text-white/70">
                         <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-accent" />
-                        {item}
+                        {insecables(item)}
                       </li>
                     ))}
                   </ul>
@@ -94,7 +94,7 @@ export default async function BlogPostPage({
               }
               return (
                 <p key={i} className="text-balance text-base leading-relaxed text-white/70">
-                  {block.text}
+                  {insecables(block.text)}
                 </p>
               );
             })}
@@ -103,7 +103,7 @@ export default async function BlogPostPage({
           {/* Appel à l'action commun à tous les articles : le message WhatsApp
               pré-rempli cite l'article, pour savoir d'où vient le contact. */}
           <aside className="mt-16 rounded-2xl border border-accent/30 bg-accent/[0.06] p-6 sm:p-8">
-            <p className="text-lg font-semibold text-white">Besoin d&apos;un coup de main ?</p>
+            <p className="text-lg font-semibold text-white">Besoin d&apos;un coup de main&nbsp;?</p>
             <p className="mt-2 text-sm leading-relaxed text-white/70">
               On regarde ensemble votre activité pendant 30 minutes, gratuitement et sans
               engagement, et on vous dit ce qui vaut la peine d&apos;être fait.
