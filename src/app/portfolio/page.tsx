@@ -73,6 +73,12 @@ const timeline = [
   },
   {
     date: "2026",
+    title: "Développeur Full-Stack — Projets clients",
+    place: "MECEF ET FILS · Les Slameurs de la Nation · Next.js / TypeScript",
+    desc: "Site vitrine et vidéo de présentation de MECEF ET FILS, entreprise de BTP de Siguiri (en ligne). Site du collectif Les Slameurs de la Nation, en ligne pour la 2ᵉ édition de leur soirée, et plateforme en développement (agenda, adhésion, billetterie mobile money, votes du public), dans le cadre d'un partenariat.",
+  },
+  {
+    date: "2026",
     title: "Créateur — Amah Agent",
     place: "Projet commercial · Windows AI Agent · Python / Groq / PyInstaller",
     desc: "Assistant IA local pour Windows avec 101 outils intégrés (fichiers, email, navigateur, Excel, voix…), mémoire SQLite persistante, interface HUD, mode live Gemini, système de licence offline, packaging .exe standalone.",
@@ -85,7 +91,7 @@ const timeline = [
   },
   {
     date: "2025–2026",
-    title: "Développeur Full-Stack — Projets clients",
+    title: "Développeur Full-Stack — Projets personnels",
     place: "Next.js · Prisma · PostgreSQL · Shopify · JavaScript",
     desc: "Plateforme de billetterie TicketFlow (en développement : maquette interactive en place, paiement et backend à venir), application de gestion de fret Allemagne → Afrique (en développement, Next.js + Prisma + PostgreSQL), boutique Shopify Vertex Shop, générateur de contenu cybersécurité (Python + Anthropic API).",
   },
