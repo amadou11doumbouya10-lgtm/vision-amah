@@ -509,7 +509,7 @@ export default function PortfolioPage() {
           <div className="grid gap-10 md:grid-cols-2">
             <div className="flex flex-col gap-4">
               {[
-                { icon: "✉", label: "Email", value: "amadou11doumbouya10@gmail.com", href: "mailto:amadou11doumbouya10@gmail.com" },
+                { icon: "✉", label: "Email", value: "amadou@visionamah.com", href: "mailto:amadou@visionamah.com" },
                 { icon: "◉", label: "GitHub", value: "amadou11doumbouya10-lgtm", href: "https://github.com/amadou11doumbouya10-lgtm" },
                 { icon: "◎", label: "WhatsApp", value: "+224 611 76 85 52", href: "https://wa.me/224611768552" },
                 { icon: "◈", label: "Localisation", value: "Conakry, Guinée — disponible à distance", href: null },
@@ -555,7 +555,7 @@ export default function PortfolioPage() {
                   Écrire sur WhatsApp
                 </a>
                 <a
-                  href="mailto:amadou11doumbouya10@gmail.com?subject=Prise%20de%20contact%20%E2%80%94%20Portfolio&body=Bonjour%20Amadou%2C%0A%0AJ%27ai%20vu%20votre%20portfolio%20et%20j%27aimerais%20discuter%20d%27un%20projet.%0A%0A"
+                  href="mailto:amadou@visionamah.com?subject=Prise%20de%20contact%20%E2%80%94%20Portfolio&body=Bonjour%20Amadou%2C%0A%0AJ%27ai%20vu%20votre%20portfolio%20et%20j%27aimerais%20discuter%20d%27un%20projet.%0A%0A"
                   className="flex items-center justify-center gap-2 rounded-full border border-white/30 px-8 py-4 text-sm font-semibold uppercase tracking-widest-plus text-white transition hover:bg-white/10"
                 >
                   Envoyer un email
