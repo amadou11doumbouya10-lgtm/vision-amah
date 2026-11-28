@@ -1,6 +1,7 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import ToolsMarquee from "@/components/ToolsMarquee";
+import Clients from "@/components/Clients";
 import Applications from "@/components/Applications";
 import Services from "@/components/Services";
 import WhyUs from "@/components/WhyUs";
@@ -18,6 +19,8 @@ export default function Home() {
       <Navbar />
       <Hero />
       <ToolsMarquee />
+      {/* Preuve sociale tôt dans la page : les vrais clients, juste après les outils. */}
+      <Clients />
       <Applications />
       <Services />
       <WhyUs />
