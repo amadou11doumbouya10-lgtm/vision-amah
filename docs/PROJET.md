@@ -5,7 +5,9 @@
 Vision Amah est un site vitrine pour une société de solutions informatiques et IA basée à Conakry, Guinée. Le site présente les services (avec une page dédiée par service), les réalisations, un blog, les coordonnées de contact de l'entreprise, et un portfolio personnel — sans backend, base de données ni CMS.
 
 - **Cible** : clients en Afrique francophone et à l'international cherchant des assistants IA, chatbots, plateformes web, e-commerce ou cybersécurité.
-- **URL de production** : `https://vision-amah.vercel.app`
+- **URL de production** : `https://visionamah.com` (domaine propre depuis le 27/11/2026 ; `www.visionamah.com` et `vision-amah.vercel.app` y redirigent)
+- **Contact** : contact@visionamah.com (entreprise, boîte Zoho) ; amadou@visionamah.com (portfolio du fondateur)
+- **Réseaux sociaux** : [Instagram](https://www.instagram.com/visionamah/), [Facebook](https://www.facebook.com/profile.php?id=61595618804686), [LinkedIn](https://www.linkedin.com/company/visionamah)
 - **Langue** : français (`lang="fr"` dans `layout.tsx`).
 
 ### Routes
@@ -18,6 +20,7 @@ Vision Amah est un site vitrine pour une société de solutions informatiques et
 | `/blog` | Liste des articles du blog |
 | `/blog/[slug]` | Article de blog (généré statiquement) |
 | `/portfolio` | Portfolio personnel d'Amadou Doumbouya |
+| `/liens` | Page « lien en bio » pour Instagram, Facebook et LinkedIn (WhatsApp, email, sections du site, réseaux) |
 | `/sitemap.xml` | Sitemap auto-généré (indexation Google) |
 | `/robots.txt` | Directives robots auto-générées |
 | `/og-image.jpg` | Image sociale 1200×630 pour partage (bannière de la marque) |
@@ -51,7 +54,7 @@ src/
     icon.png                 → icône 192×192 (monogramme VA sur fond #060a14)
     apple-icon.png           → icône Apple Touch 180×180
     favicon.ico              → favicon 16/32/48 px
-    sitemap.ts               → sitemap.xml auto-généré (/, /portfolio, /blog, /services/[slug], /projets/[slug], /blog/[slug])
+    sitemap.ts               → sitemap.xml auto-généré (/, /portfolio, /blog, /liens, /services/[slug], /projets/[slug], /blog/[slug])
     robots.ts                → robots.txt auto-généré
     not-found.tsx            → page 404 personnalisée
     error.tsx                → error boundary global (client component)
@@ -64,6 +67,8 @@ src/
       [slug]/page.tsx        → article (statique), rendu à partir de blocs typés
     portfolio/
       page.tsx               → portfolio personnel Amadou Doumbouya (hero, stats, bandeau d'outils, projets, skills ML, parcours, certifications, contact)
+    liens/
+      page.tsx               → page « lien en bio » des réseaux sociaux (sans navbar)
   components/
     Navbar.tsx               → navigation fixe, opaque au scroll, menu hamburger mobile + scroll-lock
     Hero.tsx                 → section d'accueil en 2 colonnes : badge, titre h1 unique, boutons, garanties ; maquette CampusMarket à droite
@@ -81,7 +86,7 @@ src/
     ContactForm.tsx          → formulaire Formspree (nom, email, téléphone facultatif, message) — 4 états : idle/submitting/success/error — honeypot _gotcha anti-spam
     Testimonials.tsx         → section témoignages clients — retourne null si le tableau testimonials est vide
     WhatsAppFloat.tsx        → bulle WhatsApp flottante présente sur toutes les pages
-    Footer.tsx               → mentions légales, copyright
+    Footer.tsx               → copyright, icônes des réseaux sociaux, email de contact (marges pour ne pas passer sous les bulles flottantes)
     VideoBackground.tsx      → fond vidéo lazy-loadé (IntersectionObserver) avec overlay, utilisé par WhyUs/Contact
     AvatarAmahWidget.tsx     → iframe chatbot Avatar Amah, warm-up au premier interaction ou après 4s idle
     ProjectHeroVideo.tsx     → vidéo hero projet respectant prefers-reduced-motion
@@ -92,6 +97,7 @@ src/
     applications.ts          → applications montrées en grand format (statut vrai, lien, visuel réel), reliées à projects.ts
     services.ts              → source unique de vérité des services (type Service, tableau services, CATEGORIES)
     blog.ts                  → articles du blog (type BlogPost + tableau posts)
+    socials.ts               → email de contact (EMAIL_CONTACT) et comptes officiels (reseauxSociaux), lus par Footer, /liens et le JSON-LD
 docs/
   PROJET.md                  → ce fichier
   projets/                   → un fichier markdown de référence par projet
@@ -164,10 +170,11 @@ Ordre des sections de l'accueil : Hero → Bandeau d'outils → Nos applications
 
 ### 4.4 SEO et performance
 
-- `layout.tsx` exporte `metadata` complet : `title`, `description`, `keywords`, Open Graph, Twitter card, `metadataBase = "https://vision-amah.vercel.app"`.
-- JSON-LD `LocalBusiness` schema injecté dans `<body>` via `<script type="application/ld+json">`.
+- `layout.tsx` exporte `metadata` complet : `title`, `description`, `keywords`, Open Graph, Twitter card, `metadataBase = "https://visionamah.com"`.
+- URL canonique : le layout déclare `alternates.canonical: "/"`, hérité par toutes les pages. Chaque page doit déclarer la sienne (fait pour `/blog`, `/blog/[slug]`, `/projets/[slug]`, `/services/[slug]`, `/portfolio`, `/liens`), sinon Google la prend pour une copie de l'accueil.
+- JSON-LD `WebSite` + `LocalBusiness` (avec `email` et `sameAs` = comptes sociaux) injecté dans `<body>` via `<script type="application/ld+json">`.
 - `verification.google` lit `process.env.GOOGLE_SITE_VERIFICATION` → balise `<meta name="google-site-verification">` automatique.
-- `sitemap.ts` génère `/sitemap.xml` avec toutes les routes (priorité 1.0 pour `/`, 0.8 pour `/portfolio` et les services, 0.6 pour le blog et ses articles ; les projets n'ont pas de priorité explicite).
+- `sitemap.ts` génère `/sitemap.xml` avec toutes les routes (priorité 1.0 pour `/`, 0.8 pour `/portfolio` et les services, 0.6 pour le blog et ses articles, 0.4 pour `/liens` ; les projets n'ont pas de priorité explicite).
 - `robots.ts` pointe vers `/sitemap.xml`.
 - `public/og-image.jpg` (la bannière de la marque) est l'image de partage 1200×630, déclarée dans les métadonnées `openGraph` et `twitter`.
 - Images optimisées AVIF/WebP via `next.config.mjs`.
@@ -211,6 +218,7 @@ Montée dans `layout.tsx`, elle est visible sur toutes les pages, empilée au-de
 | Ajouter/modifier/supprimer un projet | `src/data/projects.ts` uniquement |
 | Publier un article de blog | Ajouter une entrée dans `src/data/blog.ts` |
 | Ajouter des témoignages | Tableau `testimonials` dans `src/components/Testimonials.tsx` |
+| Email de contact, comptes Instagram / Facebook / LinkedIn | `src/data/socials.ts` |
 | Numéro WhatsApp de la bulle flottante | Constantes en haut de `src/components/WhatsAppFloat.tsx` |
 | Modifier le portfolio | `src/app/portfolio/page.tsx` |
 | Changer les liens de la navbar | Tableau `links` dans `src/components/Navbar.tsx` |
