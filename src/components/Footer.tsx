@@ -1,4 +1,4 @@
-import { reseauxSociaux } from "@/data/socials";
+import { EMAIL_CONTACT, reseauxSociaux } from "@/data/socials";
 
 export default function Footer() {
   return (
@@ -24,7 +24,15 @@ export default function Footer() {
             ))}
           </ul>
         </nav>
-        <p>Conakry, Guinée 🇬🇳</p>
+        <p>
+          <a
+            href={`mailto:${EMAIL_CONTACT}`}
+            className="underline-offset-4 transition hover:text-white hover:underline"
+          >
+            {EMAIL_CONTACT}
+          </a>
+          {" · "}Conakry, Guinée 🇬🇳
+        </p>
       </div>
     </footer>
   );

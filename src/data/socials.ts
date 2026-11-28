@@ -4,6 +4,9 @@
 // Ce sont des marques de leurs propriétaires, utilisées seulement pour
 // renvoyer vers nos propres comptes.
 
+// Boîte professionnelle (domaine visionamah.com, hébergée chez Zoho).
+export const EMAIL_CONTACT = "contact@visionamah.com";
+
 export type ReseauSocial = {
   nom: string;
   href: string;
