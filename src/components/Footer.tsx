@@ -1,8 +1,29 @@
+import { reseauxSociaux } from "@/data/socials";
+
 export default function Footer() {
   return (
     <footer className="border-t border-white/10 bg-background py-10">
-      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 text-xs text-white/40 sm:flex-row">
+      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-6 text-xs text-white/50 sm:flex-row">
         <p>© {new Date().getFullYear()} Vision Amah. Tous droits réservés.</p>
+        <nav aria-label="Vision Amah sur les réseaux sociaux">
+          <ul className="flex items-center gap-3">
+            {reseauxSociaux.map((reseau) => (
+              <li key={reseau.nom}>
+                <a
+                  href={reseau.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Vision Amah sur ${reseau.nom}`}
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-white/60 transition hover:border-accent/50 hover:text-white focus-visible:border-accent focus-visible:text-white"
+                >
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-4 w-4">
+                    <path d={reseau.path} />
+                  </svg>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
         <p>Conakry, Guinée 🇬🇳</p>
       </div>
     </footer>

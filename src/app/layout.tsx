@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import AvatarAmahWidget from "@/components/AvatarAmahWidget";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
+import { reseauxSociaux } from "@/data/socials";
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
@@ -79,6 +80,8 @@ const jsonLd = {
       url: siteUrl,
       image: `${siteUrl}/og-image.jpg`,
       logo: `${siteUrl}/icon-512.png`,
+      // Comptes officiels : aident Google à relier le site à ses réseaux.
+      sameAs: reseauxSociaux.map((reseau) => reseau.href),
       address: {
         "@type": "PostalAddress",
         addressLocality: "Conakry",
