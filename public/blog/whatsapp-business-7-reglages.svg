@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" font-family="Geist, 'Segoe UI', Arial, sans-serif">
+  <!-- Illustration originale Vision Amah : un téléphone avec WhatsApp Business
+       réglé (accueil automatique, catalogue, réponses rapides) et, autour, les
+       autres réglages de l'article (absence, étiquettes, code QR, profil). -->
+  <defs>
+    <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#026bde" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#026bde" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="points" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#ffffff" fill-opacity="0.06"/>
+    </pattern>
+    <linearGradient id="produit" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b3a6b"/>
+      <stop offset="1" stop-color="#0f2140"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="#060a14"/>
+  <rect width="1200" height="630" fill="url(#points)"/>
+  <ellipse cx="600" cy="315" rx="520" ry="330" fill="url(#halo)"/>
+
+  <!-- Liens entre le téléphone et les réglages -->
+  <g fill="none" stroke="#3489e5" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="7 9">
+    <path d="M370 175C400 175 420 190 455 205"/>
+    <path d="M370 400C405 400 425 380 455 365"/>
+    <path d="M745 190C775 175 790 170 815 170"/>
+    <path d="M745 420C775 435 790 440 815 440"/>
+  </g>
+
+  <!-- Téléphone -->
+  <rect x="455" y="40" width="290" height="550" rx="40" fill="#0b1220" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2"/>
+  <rect x="470" y="55" width="260" height="520" rx="30" fill="#0a1424"/>
+  <rect x="565" y="64" width="70" height="8" rx="4" fill="#ffffff" fill-opacity="0.12"/>
+
+  <!-- En-tête de la conversation -->
+  <path d="M470 85A30 30 0 0 1 500 55H700A30 30 0 0 1 730 85V140H470Z" fill="#0f1a2c"/>
+  <circle cx="505" cy="110" r="17" fill="#026bde"/>
+  <path d="M497 116l8-14 8 14z" fill="#ffffff" fill-opacity="0.9"/>
+  <text x="532" y="107" font-size="15" font-weight="700" fill="#ffffff">Votre boutique</text>
+  <text x="532" y="125" font-size="11" fill="#ffffff" fill-opacity="0.6">Compte professionnel</text>
+
+  <!-- Message du client -->
+  <rect x="485" y="158" width="170" height="40" rx="12" fill="#1c2638"/>
+  <text x="499" y="183" font-size="13" fill="#ffffff" fill-opacity="0.9">Bonjour, c'est combien ?</text>
+
+  <!-- Message d'accueil automatique -->
+  <rect x="530" y="210" width="186" height="58" rx="12" fill="#0f5a43"/>
+  <text x="544" y="234" font-size="13" fill="#ffffff">Bienvenue ! Voici</text>
+  <text x="544" y="253" font-size="13" fill="#ffffff">notre catalogue.</text>
+
+  <!-- Fiche du catalogue -->
+  <rect x="530" y="278" width="186" height="168" rx="14" fill="#0f5a43"/>
+  <rect x="538" y="286" width="170" height="96" rx="10" fill="url(#produit)"/>
+  <g fill="none" stroke="#7fb2f0" stroke-width="6" stroke-linecap="round">
+    <path d="M598 352V340A25 25 0 0 1 648 340V352"/>
+  </g>
+  <rect x="588" y="344" width="16" height="24" rx="6" fill="#7fb2f0"/>
+  <rect x="642" y="344" width="16" height="24" rx="6" fill="#7fb2f0"/>
+  <text x="544" y="406" font-size="13" fill="#ffffff" fill-opacity="0.85">Écouteurs sans fil</text>
+  <text x="544" y="430" font-size="15" font-weight="700" fill="#ffffff">85 000 GNF</text>
+
+  <!-- Réponses rapides -->
+  <rect x="485" y="466" width="96" height="30" rx="15" fill="none" stroke="#3489e5" stroke-opacity="0.8" stroke-width="1.5"/>
+  <text x="533" y="486" font-size="12" fill="#7fb2f0" text-anchor="middle">/livraison</text>
+  <rect x="590" y="466" width="96" height="30" rx="15" fill="none" stroke="#3489e5" stroke-opacity="0.8" stroke-width="1.5"/>
+  <text x="638" y="486" font-size="12" fill="#7fb2f0" text-anchor="middle">/paiement</text>
+
+  <!-- Zone de saisie -->
+  <rect x="485" y="512" width="180" height="42" rx="21" fill="#1c2638"/>
+  <text x="503" y="538" font-size="12" fill="#ffffff" fill-opacity="0.45">Message</text>
+  <circle cx="694" cy="533" r="21" fill="#25d366"/>
+  <path d="M686 525l18 8-18 8 3-8z" fill="#060a14"/>
+
+  <!-- Message d'absence -->
+  <g>
+    <rect x="110" y="120" width="260" height="110" rx="20" fill="#0d1526" stroke="#ffffff" stroke-opacity="0.1"/>
+    <circle cx="160" cy="175" r="24" fill="none" stroke="#3489e5" stroke-width="3"/>
+    <path d="M160 161V175L170 183" fill="none" stroke="#3489e5" stroke-width="3" stroke-linecap="round"/>
+    <text x="198" y="166" font-size="14" font-weight="700" fill="#ffffff">Message d'absence</text>
+    <text x="198" y="190" font-size="13" fill="#ffffff" fill-opacity="0.6">De retour demain à 8 h</text>
+  </g>
+
+  <!-- Étiquettes -->
+  <g>
+    <rect x="110" y="300" width="260" height="200" rx="20" fill="#0d1526" stroke="#ffffff" stroke-opacity="0.1"/>
+    <text x="134" y="338" font-size="14" font-weight="700" fill="#ffffff">Étiquettes</text>
+    <rect x="134" y="356" width="140" height="30" rx="15" fill="#026bde" fill-opacity="0.25"/>
+    <circle cx="152" cy="371" r="6" fill="#3489e5"/>
+    <text x="166" y="376" font-size="12.5" fill="#ffffff">Nouveau client</text>
+    <rect x="134" y="398" width="96" height="30" rx="15" fill="#25d366" fill-opacity="0.18"/>
+    <circle cx="152" cy="413" r="6" fill="#25d366"/>
+    <text x="166" y="418" font-size="12.5" fill="#ffffff">Payé</text>
+    <rect x="134" y="440" width="122" height="30" rx="15" fill="#f5a524" fill-opacity="0.18"/>
+    <circle cx="152" cy="455" r="6" fill="#f5a524"/>
+    <text x="166" y="460" font-size="12.5" fill="#ffffff">À relancer</text>
+  </g>
+
+  <!-- Code QR -->
+  <g>
+    <rect x="815" y="80" width="190" height="190" rx="20" fill="#0d1526" stroke="#ffffff" stroke-opacity="0.1"/>
+    <rect x="845" y="105" width="130" height="130" rx="8" fill="#ffffff"/>
+    <g fill="#060a14">
+      <rect x="853" y="113" width="34" height="34" rx="4"/>
+      <rect x="933" y="113" width="34" height="34" rx="4"/>
+      <rect x="853" y="193" width="34" height="34" rx="4"/>
+    </g>
+    <g fill="#ffffff">
+      <rect x="859" y="119" width="22" height="22" rx="2"/>
+      <rect x="939" y="119" width="22" height="22" rx="2"/>
+      <rect x="859" y="199" width="22" height="22" rx="2"/>
+    </g>
+    <g fill="#060a14">
+      <rect x="865" y="125" width="10" height="10"/>
+      <rect x="945" y="125" width="10" height="10"/>
+      <rect x="865" y="205" width="10" height="10"/>
+      <rect x="897" y="113" width="8" height="8"/><rect x="913" y="121" width="8" height="8"/>
+      <rect x="897" y="137" width="8" height="8"/><rect x="905" y="153" width="8" height="8"/>
+      <rect x="921" y="153" width="8" height="8"/><rect x="937" y="161" width="8" height="8"/>
+      <rect x="953" y="153" width="8" height="8"/><rect x="961" y="169" width="8" height="8"/>
+      <rect x="889" y="161" width="8" height="8"/><rect x="873" y="161" width="8" height="8"/>
+      <rect x="857" y="169" width="8" height="8"/><rect x="897" y="177" width="8" height="8"/>
+      <rect x="913" y="185" width="8" height="8"/><rect x="929" y="193" width="8" height="8"/>
+      <rect x="945" y="185" width="8" height="8"/><rect x="961" y="201" width="8" height="8"/>
+      <rect x="905" y="201" width="8" height="8"/><rect x="897" y="217" width="8" height="8"/>
+      <rect x="921" y="217" width="8" height="8"/><rect x="945" y="217" width="8" height="8"/>
+      <rect x="961" y="225" width="8" height="8"/><rect x="937" y="209" width="8" height="8"/>
+    </g>
+    <text x="910" y="257" font-size="12.5" fill="#ffffff" fill-opacity="0.6" text-anchor="middle">wa.me/224…</text>
+  </g>
+
+  <!-- Profil professionnel -->
+  <g>
+    <rect x="815" y="350" width="290" height="180" rx="20" fill="#0d1526" stroke="#ffffff" stroke-opacity="0.1"/>
+    <text x="839" y="388" font-size="14" font-weight="700" fill="#ffffff">Profil professionnel</text>
+    <path d="M851 420c0 10-11 20-11 20s-11-10-11-20a11 11 0 0 1 22 0z" fill="#3489e5"/>
+    <circle cx="840" cy="420" r="4" fill="#0d1526"/>
+    <text x="864" y="425" font-size="13" fill="#ffffff" fill-opacity="0.75">Kaloum, Conakry</text>
+    <circle cx="840" cy="463" r="11" fill="none" stroke="#3489e5" stroke-width="2.5"/>
+    <path d="M840 456V463L845 467" fill="none" stroke="#3489e5" stroke-width="2.5" stroke-linecap="round"/>
+    <text x="864" y="468" font-size="13" fill="#ffffff" fill-opacity="0.75">Ouvert de 8 h à 20 h</text>
+    <rect x="829" y="490" width="16" height="12" rx="2" fill="none" stroke="#3489e5" stroke-width="2.5"/>
+    <path d="M830 492l8 6 8-6" fill="none" stroke="#3489e5" stroke-width="2"/>
+    <text x="864" y="501" font-size="13" fill="#ffffff" fill-opacity="0.75">Email · Site web</text>
+  </g>
+</svg>

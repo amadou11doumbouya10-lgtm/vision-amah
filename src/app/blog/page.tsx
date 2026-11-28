@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -33,23 +34,34 @@ export default function BlogIndexPage() {
       <section className="bg-background py-20">
         <div className="mx-auto max-w-5xl px-6">
           <div className="grid gap-6">
-            {posts.map((post) => (
+            {posts.map((post, index) => (
               <Link
                 key={post.slug}
                 href={`/blog/${post.slug}`}
-                className="group block rounded-2xl border border-white/10 p-8 transition hover:border-accent/50 hover:bg-white/[0.03]"
+                className="group grid overflow-hidden rounded-2xl border border-white/10 transition hover:border-accent/50 hover:bg-white/[0.03] md:grid-cols-[2fr_3fr]"
               >
-                <p className="mb-3 text-xs font-medium uppercase tracking-widest-plus text-accent">
-                  {post.tag} · {new Date(post.publishedAt).toLocaleDateString("fr-FR", {
-                    day: "numeric",
-                    month: "long",
-                    year: "numeric",
-                  })} · {post.readingMinutes} min
-                </p>
-                <h2 className="mb-3 text-xl font-semibold text-white transition group-hover:text-accent">
-                  {insecables(post.title)}
-                </h2>
-                <p className="text-sm leading-relaxed text-white/60">{insecables(post.summary)}</p>
+                {/* Illustration décorative : le titre de la carte suffit. */}
+                <Image
+                  src={post.image}
+                  alt=""
+                  width={1200}
+                  height={630}
+                  priority={index === 0}
+                  className="h-auto w-full border-b border-white/10 md:h-full md:border-b-0 md:border-r md:object-contain"
+                />
+                <div className="p-6 sm:p-8">
+                  <p className="mb-3 text-xs font-medium uppercase tracking-widest-plus text-accent">
+                    {post.tag} · {new Date(post.publishedAt).toLocaleDateString("fr-FR", {
+                      day: "numeric",
+                      month: "long",
+                      year: "numeric",
+                    })} · {post.readingMinutes}&nbsp;min
+                  </p>
+                  <h2 className="mb-3 text-xl font-semibold text-white transition group-hover:text-accent">
+                    {insecables(post.title)}
+                  </h2>
+                  <p className="text-sm leading-relaxed text-white/60">{insecables(post.summary)}</p>
+                </div>
               </Link>
             ))}
           </div>
