@@ -2,8 +2,11 @@ import { EMAIL_CONTACT, reseauxSociaux } from "@/data/socials";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-background py-10">
-      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-6 text-xs text-white/50 sm:flex-row">
+    // Les bulles WhatsApp et Avatar Amah restent fixées en bas à droite : marge
+    // basse sur mobile (contenu centré, empilé) et marge droite au-delà de sm,
+    // pour que l'adresse email ne passe jamais sous elles.
+    <footer className="border-t border-white/10 bg-background pb-44 pt-10 sm:pb-10">
+      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-6 text-xs text-white/50 sm:flex-row sm:pr-28">
         <p>© {new Date().getFullYear()} Vision Amah. Tous droits réservés.</p>
         <nav aria-label="Vision Amah sur les réseaux sociaux">
           <ul className="flex items-center gap-3">
