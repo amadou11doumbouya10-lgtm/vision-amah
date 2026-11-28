@@ -138,7 +138,12 @@ Chaque `Service` a un `slug`, une `category` (parmi `CATEGORIES`), un résumé (
 
 ### Articles du blog (`src/data/blog.ts`)
 
-Chaque `BlogPost` a un `slug`, un titre, un résumé, un `tag`, une date `publishedAt` (AAAA-MM-JJ), un temps de lecture et un `content` composé de blocs typés (`paragraph`, `heading`, `list`). Pas de Markdown ni de HTML brut : la page `/blog/[slug]` rend chaque bloc avec le style du site.
+Chaque `BlogPost` a un `slug`, un titre, un résumé, un `tag`, une date `publishedAt` (AAAA-MM-JJ), un temps de lecture et un `content` composé de blocs typés (`paragraph`, `heading`, `list`). Pas de Markdown ni de HTML brut (donc pas de lien dans le texte) : la page `/blog/[slug]` rend chaque bloc avec le style du site.
+
+- Ordre : du plus récent au plus ancien, `/blog` garde l'ordre du tableau.
+- Deux publics : conseils pratiques pour les commerçants (tag `Conseils` : WhatsApp Business, Google Maps, prix d'un site) et notes techniques sur nos projets. Aucun chiffre ni témoignage inventé.
+- `insecables()` met une espace insécable avant `: ; ! ? »` (et après `«`) dans les titres, résumés et blocs.
+- Chaque article se termine par le même encadré « audit gratuit » ; le message WhatsApp pré-rempli cite le titre de l'article, pour savoir d'où vient le contact.
 
 ## 4. Construction et choix de conception
 
