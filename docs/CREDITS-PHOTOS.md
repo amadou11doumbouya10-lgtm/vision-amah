@@ -31,6 +31,10 @@ Ces photos illustrent le domaine du projet en attendant une vraie capture d'écr
 | `generateur-cours.jpg` | https://stocksnap.io/photo/guy-man-H0VXBZUZP3 |
 | `cyber-content-generator.jpg` | https://stocksnap.io/photo/smartphone-camera-TBGNSSQV6B |
 
+## Illustrations du blog (`public/blog/`)
+
+Dessinées pour Vision Amah (SVG originaux, aucune photo ni logo de marque) : pas de droits tiers. Les JPG du même nom sont leur rendu en 1200×630 pour les aperçus de partage.
+
 ## Maquette CampusMarket (`public/campusmarket/`)
 
 Photos des produits de démonstration de CampusMarket Guinée, reprises telles qu'elles apparaissent sur le site en ligne (crédits d'origine dans `scripts/photos-demo.mjs` du dépôt campusmarket). Elles viennent d'[Unsplash](https://unsplash.com), sous **licence Unsplash** : usage commercial et modification autorisés, sans obligation de citer l'auteur. Téléchargées en 480 × 480 px.
