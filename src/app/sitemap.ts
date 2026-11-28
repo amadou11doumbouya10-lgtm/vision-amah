@@ -39,6 +39,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(),
       priority: 0.6,
     },
+    {
+      url: `${siteUrl}/liens`,
+      lastModified: new Date(),
+      priority: 0.4,
+    },
     ...serviceRoutes,
     ...projectRoutes,
     ...blogRoutes,
