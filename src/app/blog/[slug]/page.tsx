@@ -100,7 +100,27 @@ export default async function BlogPostPage({
             })}
           </article>
 
-          <div className="mt-16 border-t border-white/10 pt-8">
+          {/* Appel à l'action commun à tous les articles : le message WhatsApp
+              pré-rempli cite l'article, pour savoir d'où vient le contact. */}
+          <aside className="mt-16 rounded-2xl border border-accent/30 bg-accent/[0.06] p-6 sm:p-8">
+            <p className="text-lg font-semibold text-white">Besoin d&apos;un coup de main ?</p>
+            <p className="mt-2 text-sm leading-relaxed text-white/70">
+              On regarde ensemble votre activité pendant 30 minutes, gratuitement et sans
+              engagement, et on vous dit ce qui vaut la peine d&apos;être fait.
+            </p>
+            <a
+              href={`https://wa.me/224611768552?text=${encodeURIComponent(
+                `Bonjour, j'ai lu l'article « ${post.title} » et je souhaite réserver l'audit gratuit de 30 minutes.`,
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-6 inline-flex items-center justify-center rounded-full bg-accent px-6 py-3 text-sm font-semibold text-white transition hover:bg-accent/85"
+            >
+              Réserver l&apos;audit gratuit sur WhatsApp
+            </a>
+          </aside>
+
+          <div className="mt-12 border-t border-white/10 pt-8">
             <Link
               href="/blog"
               className="inline-flex items-center gap-2 text-sm font-medium uppercase tracking-widest-plus text-accent transition hover:text-white"
