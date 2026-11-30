@@ -1,7 +1,7 @@
 // Clients et partenaires montrés dans le bandeau « Ils nous font confiance »
 // de l'accueil. Uniquement des clients réels, qui ont donné leur accord pour
 // l'affichage de leur logo (confirmé par Vision Amah le 28/11/2026). Chaque
-// entrée renvoie à sa fiche /projets/[slug] (src/data/projects.ts).
+// entrée renvoie à sa section de /realisations (src/data/projects.ts).
 
 export type Client = {
   nom: string;

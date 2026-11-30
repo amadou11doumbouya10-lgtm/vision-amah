@@ -43,48 +43,6 @@ body {
   animation: marquee 28s linear infinite;
 }
 
-/* Section « Nos applications » : barre sous l'onglet actif. La fin de
-   l'animation fait passer à l'application suivante (voir Applications.tsx). */
-@keyframes progression {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
-.animate-progression {
-  animation: progression 7s linear forwards;
-}
-
-@keyframes drift {
-  from {
-    transform: translateY(0);
-  }
-  to {
-    transform: translateY(-1000px);
-  }
-}
-
-.starfield {
-  position: absolute;
-  inset: -1000px 0 0 0;
-  background-image:
-    radial-gradient(1px 1px at 20% 30%, white, transparent),
-    radial-gradient(1px 1px at 70% 60%, white, transparent),
-    radial-gradient(1px 1px at 40% 80%, white, transparent),
-    radial-gradient(2px 2px at 90% 15%, white, transparent),
-    radial-gradient(1px 1px at 10% 90%, white, transparent),
-    radial-gradient(1px 1px at 55% 45%, white, transparent),
-    radial-gradient(2px 2px at 85% 75%, white, transparent),
-    radial-gradient(1px 1px at 30% 10%, white, transparent);
-  background-repeat: repeat;
-  background-size: 600px 1200px;
-  opacity: 0.5;
-  animation: drift 90s linear infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -93,10 +51,6 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
-  }
-
-  .starfield {
-    animation: none;
   }
 
   /* Bandeau d'outils immobile : ToolsMarquee affiche alors la liste sur

@@ -23,10 +23,10 @@ const WHATSAPP_PATH =
 
 const liens = [
   { href: "/", label: "Le site Vision Amah", detail: "Services, réalisations et contact" },
-  { href: "/#applications", label: "Nos applications", detail: "En ligne, en test ou en chantier" },
-  { href: "/#realisations", label: "Nos réalisations", detail: "Du prototype à la mise en ligne" },
+  { href: "/produits", label: "Nos produits", detail: "Logiciels et outils IA, avec leur statut réel" },
+  { href: "/realisations", label: "Nos réalisations", detail: "Les projets livrés pour nos clients" },
   { href: "/blog", label: "Le blog", detail: "Conseils pour commerçants et notes techniques" },
-  { href: "/portfolio", label: "Portfolio du fondateur", detail: "Amadou Doumbouya" },
+  { href: "/nous", label: "Qui sommes-nous", detail: "Vision, principes et fondateur" },
 ];
 
 function Fleche() {

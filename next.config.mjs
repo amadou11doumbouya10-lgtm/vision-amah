@@ -51,6 +51,44 @@ const securityHeaders = [
   { key: "X-DNS-Prefetch-Control", value: "on" },
 ];
 
+// Refonte de novembre 2026 : aucune adresse déjà en ligne ne doit renvoyer une
+// 404. Ces tables doivent rester alignées sur src/data/solutions.ts
+// (anciensServices) et src/data/projects.ts (slugs, type « client »).
+const ANCRE_PAR_SERVICE = {
+  "automatisation-ia": "automatisation",
+  chatbots: "automatisation",
+  "plateformes-web": "sites-boutiques",
+  ecommerce: "sites-boutiques",
+  "logiciels-metier": "logiciels-metier",
+  cybersecurite: "logiciels-metier",
+  "maintenance-sites": "logiciels-metier",
+  "infographie-design": "design-visibilite",
+  "marketing-digital": "design-visibilite",
+};
+// Projets clients (et projets d'avant Vision Amah) : section de /realisations.
+const PROJETS_REALISATIONS = ["mecef-et-fils", "slameurs-de-la-nation", "vertex-shop", "transport-agency"];
+// Produits : même slug sous /produits.
+const PRODUITS = ["campusmarket", "theamah", "amah-agent", "avatar-amah", "generateur-cours", "cyber-content-generator", "prospection"];
+
+function redirections() {
+  const permanent = true;
+  return [
+    ...Object.entries(ANCRE_PAR_SERVICE).map(([slug, ancre]) => ({
+      source: `/services/${slug}`,
+      destination: `/solutions#${ancre}`,
+      permanent,
+    })),
+    ...PROJETS_REALISATIONS.map((slug) => ({ source: `/projets/${slug}`, destination: `/realisations#${slug}`, permanent })),
+    ...PRODUITS.map((slug) => ({ source: `/projets/${slug}`, destination: `/produits/${slug}`, permanent })),
+    // L'ancienne démo TicketFlow est remplacée par la plateforme des Slameurs.
+    { source: "/projets/ticketing-platform", destination: "/produits/plateforme-slameurs", permanent },
+    { source: "/portfolio", destination: "/nous", permanent },
+    // Filets de sécurité pour toute autre ancienne adresse.
+    { source: "/services/:chemin*", destination: "/solutions", permanent },
+    { source: "/projets/:chemin*", destination: "/produits", permanent },
+  ];
+}
+
 const nextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
@@ -59,6 +97,9 @@ const nextConfig = {
   poweredByHeader: false,
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
+  },
+  async redirects() {
+    return redirections();
   },
 };
 

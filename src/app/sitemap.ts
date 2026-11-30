@@ -1,51 +1,36 @@
 import type { MetadataRoute } from "next";
-import { projects } from "@/data/projects";
-import { services } from "@/data/services";
+import { produitsAvecFiche } from "@/data/projects";
 import { posts } from "@/data/blog";
+import { SITE_URL } from "@/lib/seo";
 
-const siteUrl = "https://visionamah.com";
-
+// Uniquement les adresses actuelles : les anciennes (/services, /projets,
+// /portfolio) redirigent et ne doivent plus y figurer.
 export default function sitemap(): MetadataRoute.Sitemap {
-  const projectRoutes: MetadataRoute.Sitemap = projects.map((project) => ({
-    url: `${siteUrl}/projets/${project.slug}`,
-    lastModified: new Date(),
-  }));
-
-  const serviceRoutes: MetadataRoute.Sitemap = services.map((service) => ({
-    url: `${siteUrl}/services/${service.slug}`,
-    lastModified: new Date(),
-    priority: 0.8,
-  }));
-
-  const blogRoutes: MetadataRoute.Sitemap = posts.map((post) => ({
-    url: `${siteUrl}/blog/${post.slug}`,
-    lastModified: new Date(post.publishedAt),
-    priority: 0.6,
-  }));
+  const maintenant = new Date();
+  const pages: { chemin: string; priority: number }[] = [
+    { chemin: "", priority: 1 },
+    { chemin: "/solutions", priority: 0.9 },
+    { chemin: "/produits", priority: 0.9 },
+    { chemin: "/realisations", priority: 0.8 },
+    { chemin: "/labo", priority: 0.7 },
+    { chemin: "/ressources", priority: 0.7 },
+    { chemin: "/blog", priority: 0.6 },
+    { chemin: "/nous", priority: 0.7 },
+    { chemin: "/contact", priority: 0.8 },
+    { chemin: "/liens", priority: 0.4 },
+  ];
 
   return [
-    {
-      url: siteUrl,
-      lastModified: new Date(),
-      priority: 1,
-    },
-    {
-      url: `${siteUrl}/portfolio`,
-      lastModified: new Date(),
-      priority: 0.8,
-    },
-    {
-      url: `${siteUrl}/blog`,
-      lastModified: new Date(),
+    ...pages.map((p) => ({ url: `${SITE_URL}${p.chemin}`, lastModified: maintenant, priority: p.priority })),
+    ...produitsAvecFiche.map((p) => ({
+      url: `${SITE_URL}/produits/${p.slug}`,
+      lastModified: maintenant,
+      priority: 0.7,
+    })),
+    ...posts.map((post) => ({
+      url: `${SITE_URL}/blog/${post.slug}`,
+      lastModified: new Date(post.publishedAt),
       priority: 0.6,
-    },
-    {
-      url: `${siteUrl}/liens`,
-      lastModified: new Date(),
-      priority: 0.4,
-    },
-    ...serviceRoutes,
-    ...projectRoutes,
-    ...blogRoutes,
+    })),
   ];
 }
