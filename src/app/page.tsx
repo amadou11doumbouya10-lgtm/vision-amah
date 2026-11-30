@@ -23,20 +23,22 @@ export const metadata = {
   title: { absolute: "Vision Amah — Logiciels, agents IA et outils numériques" },
 };
 
-// Accueil de la maison mère : hero, les 4 pôles, les produits phares, les
-// clients, la méthode, les derniers articles, les outils, la FAQ et l'appel
+// Accueil de la maison mère : hero, outils, les 4 pôles, « Nos applications »,
+// « Nos réalisations », la méthode, les derniers articles, la FAQ et l'appel
 // final. Le fondateur est sur /nous, la démo CampusMarket sur sa fiche.
 export default function Home() {
   return (
     <main id="main-content" className="bg-background">
       <Navbar />
       <Hero />
+      {/* Juste sous le hero, comme sur l'ancien site : les visiteurs habitués
+          l'y retrouvent (choix de Vision Amah, 30/11/2026). */}
+      <ToolsMarquee />
       <Poles />
       <VitrineApplications applications={vitrineAccueil} />
       <Clients />
       <Methode />
       <DerniersArticles />
-      <ToolsMarquee />
       <FAQ />
       <CtaAudit />
       <Footer />

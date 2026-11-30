@@ -10,111 +10,88 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `npm run lint` — run ESLint (`next/core-web-vitals`, `next/typescript`)
 - `npx tsc --noEmit` — type-check only, without a full build
 
-There is no test suite in this project.
+There is no test suite in this project. Never run `next dev` and `next build` at the same time: they share `.next/` and break each other.
 
 ## Architecture
 
-This is a marketing site for **Vision Amah**, an IT/AI solutions company based in Conakry, Guinée. Built with Next.js 15 (App Router, React 19), TypeScript, and Tailwind CSS — no backend, no database, no CMS.
+Marketing site of **Vision Amah**, a technology company founded in late 2025 in Conakry, Guinée, presented as a parent company with four poles and its own products (redesign of 30/11/2026, from the internal "Corporate Vision & Strategic Master Plan 2026–2045"). Next.js 15 (App Router, React 19), TypeScript, Tailwind CSS — no backend, no database, no CMS. Golden rule: **only show what really exists** — no empty pole, invented figure, team or client.
 
 ### Routes
 
-- `/` — home page (`src/app/page.tsx`): stack of full-width sections in order: `Navbar`, `Hero`, `ToolsMarquee`, `Clients`, `Applications`, `Services`, `WhyUs`, `QuiSuisJe`, `Processus`, `Projects`, `Testimonials` (hidden when empty), `FAQ`, `Contact`, `Footer`.
-- `/services/[slug]` — service detail page (`src/app/services/[slug]/page.tsx`), statically generated via `generateStaticParams`: full-width hero with the service photo (same pattern as project pages), description, "what's included" list, and related projects (via `relatedProjectSlugs`). Linked from each card of the home `Services` grid.
-- `/projets/[slug]` — project detail page (`src/app/projets/[slug]/page.tsx`), statically generated via `generateStaticParams`, reusing `Navbar`/`Footer`.
-- `/blog` — blog index (`src/app/blog/page.tsx`); `/blog/[slug]` — article page (`src/app/blog/[slug]/page.tsx`), statically generated. Linked from Navbar.
-- `/portfolio` — personal portfolio page for Amadou Doumbouya (`src/app/portfolio/page.tsx`): hero, stats (the project count is `projects.length`, labelled "Projets conçus"), the `ToolsMarquee` band in first person, projects grid, skills (including ML), timeline, certifications (images/PDFs in `public/certifications/`), contact (amadou@visionamah.com, WhatsApp). Linked from Navbar.
-- `/liens` — "link in bio" page (`src/app/liens/page.tsx`) to put in the Instagram/Facebook/LinkedIn bios: WhatsApp audit button, contact email, links to the site sections, blog and portfolio, social icons. Standalone (no Navbar), not linked from the Navbar; its visits show up in Vercel Analytics.
-- `/sitemap.xml` — auto-generated via `src/app/sitemap.ts` (lists `/`, `/portfolio`, `/blog`, `/liens`, all `/services/[slug]`, `/projets/[slug]` and `/blog/[slug]`).
-- `/robots.txt` — auto-generated via `src/app/robots.ts`.
-- `/icon.png` / `/apple-icon.png` / `/favicon.ico` — static icons in `src/app/` (Next.js file convention), cut from the logo's VA monogram on `#060a14`. `public/icon-512.png` is the large PWA icon.
-- `/og-image.jpg` — 1200×630 social sharing image (`public/og-image.jpg`, the full brand banner), referenced explicitly in the `openGraph`/`twitter` metadata of `layout.tsx` and `/blog/[slug]`.
-- `/_not-found` — custom 404 page (`src/app/not-found.tsx`).
-- `/error` — global error boundary (`src/app/error.tsx`, `"use client"`).
+- `/` — home (`src/app/page.tsx`), in order: `Navbar`, `Hero` (+ `HeroVisuel`: real screens; figures computed from `chiffres`), `ToolsMarquee` (kept right below the hero, where returning visitors know it), `Poles` (4 cards), `VitrineApplications` ("Nos applications", tabs, real screens/videos), `Clients` ("Nos réalisations"), `Methode`, `DerniersArticles` (3 latest posts), `FAQ`, `CtaAudit` (final call + form, anchor `#contact`), `Footer`.
+- `/solutions` — "Nos services" (menu label "Services"): the 4 pillars of `src/data/solutions.ts`, each with an anchor (`#automatisation`, `#sites-boutiques`, `#logiciels-metier`, `#design-visibilite`), photo, icon, deliverables, SME use cases, consistent lead times and a quote CTA.
+- `/produits` — every product (`produits` from `projects.ts`) with its real status, filterable by pole (`FiltreProduits`, the pole is read from / written to the URL hash, e.g. `/produits#ai`; FLIP animation).
+- `/produits/[slug]` — product page (`produitsAvecFiche`): problem, description, features, real screen (`CadreApercu`), phone video when `videoTelephone` exists (CampusMarket tutorial), pages, architecture, stack, other products of the pole, JSON-LD `SoftwareApplication`.
+- `/realisations` — client projects only (`projetsClients`, anchors `#mecef-et-fils`, `#slameurs-de-la-nation`), plus an "Avant Vision Amah" section (`projetsAvantVisionAmah`: Vertex Shop, Transport Agency, made in pairs before the company existed).
+- `/labo` — Amah Labs: AmahLang (with `TerminalAmahLang`, the real example program and lexer result), Données Guinée, Amah Core, the 3D `AmahCoreSchema` ("Aperçu futur"), a GitHub follow call (no open-source repo is public yet, so no "contribute" call) and the technical notes (posts whose tag is not `Conseils`).
+- `/ressources` — the `Conseils` guides; cards link to their `/blog/...` URL (no duplicated content).
+- `/blog`, `/blog/[slug]` — unchanged URLs; articles have a reading progress bar (`ProgressionLecture`).
+- `/nous` — vision, mission, 5 principles, the 4 poles, the founder (the only page where he speaks in "je"), certifications, signature.
+- `/contact` — form (with a preferred time slot for the audit), WhatsApp ("Réserver un créneau" prefilled), email, social links.
+- `/liens` — "link in bio" page for the social bios (standalone, no Navbar).
+- Old URLs redirect permanently (`next.config.mjs`, `redirections()`): `/services/[slug]` → `/solutions#[pillar]`, `/projets/[slug]` → `/produits/[slug]` or `/realisations#[slug]`, `/projets/ticketing-platform` → `/produits/plateforme-slameurs`, `/portfolio` → `/nous`, plus catch-alls. **Never put files in `public/services/` or `public/projets/`: the catch-alls would redirect them** (service photos live in `public/photos/`).
+- `/sitemap.xml` (`src/app/sitemap.ts`) lists only current URLs; `/robots.txt` (`robots.ts`); icons in `src/app/`; `/og-image.jpg`; `not-found.tsx`; `error.tsx`.
 
-### Data
+### Data (single sources — no project or service hard-coded in pages)
 
-- `src/data/projects.ts` — single source of truth for all projects (type `Project` + `projects` array). Consumed by the home `Projects` grid, all `/projets/[slug]` detail pages, and the `/portfolio` projects grid. To add/edit/remove a project, edit this file only.
-- `src/data/services.ts` — single source of truth for services (type `Service` + `services` array + `CATEGORIES`). Consumed by the home `Services` grid (grouped by category) and the `/services/[slug]` pages. `hiddenFromHome: true` keeps a service reachable at its URL but out of the home grid (currently `cybersecurite`).
-- `src/data/clients.ts` — real clients shown in the home `Clients` band ("Ils nous font confiance"): name, activity, what Vision Amah did (`travail`), relation (`Client` | `Client et partenaire`), logo (`public/clients/`, displayed with the client's consent) and the `projects.ts` slug its card links to. Currently MECEF ET FILS (client) and Les Slameurs de la Nation (client and partner); both also have a project page and appear in the portfolio timeline ("Projets clients"). Only real clients with their agreement go here — never placeholders.
-- `src/data/applications.ts` — the apps shown in large format by the home `Applications` section (chosen by Vision Amah). Each entry links a `projects.ts` slug (name, stack, `/projets/[slug]`) to a status (`En ligne` | `Version de test` | `En développement` | `Code public`), a hook line, an outbound link and a real visual (screenshot, demo video, or a real file produced by the tool). Keep every status true and update it when an app changes state.
-- `src/data/socials.ts` — `EMAIL_CONTACT` (contact@visionamah.com, Zoho mailbox) and `reseauxSociaux` (official Instagram, Facebook, LinkedIn accounts with their Simple Icons paths). Used by `Footer`, `/liens` and the JSON-LD (`email`, `sameAs`). Change an account or the address here only.
-- `src/data/blog.ts` — blog articles (type `BlogPost` + `posts` array). Content is an array of typed blocks (`paragraph` | `heading` | `list`), rendered by `/blog/[slug]` — no Markdown or raw HTML, so no links inside the text. Newest first (the index keeps the array order). Two audiences: practical advice for Guinean shopkeepers (tag `Conseils`) and technical notes. No invented figures or testimonials. Text goes through `insecables()` (non-breaking space before `: ; ! ? »`), and each article has an illustration (`image`, `ogImage`, see `public/blog/`), and every article ends with the same WhatsApp audit call to action, whose prefilled message quotes the article title. To publish an article, add an entry here.
+- `src/data/projects.ts` — every project: `slug`, `name`, `pole` (`digital-services` | `software` | `ai` | `labs`), `status` (`en-ligne` | `operationnel` | `beta` | `prototype` | `en-conception`, labels in `STATUTS`), `type` (`produit` | `client` | `outil-interne` | `open-source`), `tagline`, `problem`, `description`, optional `url`, `repoHref`, `client`, `featured`, `visible: false` (prepared but shown nowhere: Diagnostic avicole), `avantVisionAmah`, `sansFiche` (Amah Core), `image`, `video`, `videoTelephone`, `apercu` (frame type). Every status line carries `// À VÉRIFIER` until Vision Amah confirms it. Exports the selections (`produits`, `projetsClients`, `projetsAvantVisionAmah`, `produitsPhares`, `vitrineAccueil`, `produitsAvecFiche`), `lienProjet()` and `chiffres` (home figures, always computed).
+- `src/data/poles.ts` — the 4 poles (no Hardware & Robotics pole until it has a real project; Amah Core is not a pole).
+- `src/data/solutions.ts` — the 4 pillars and `DELAIS` (showcase site 1–2 weeks, shop or app 2–4 weeks: use these everywhere). `anciensServices` must stay aligned with the redirect table of `next.config.mjs`. No online/mobile payment promise.
+- `src/data/clients.ts` — real clients only, logos shown with their consent; optional `temoignage` (nothing is displayed until a real one is provided).
+- `src/data/fondateur.ts` — founder, certifications, principles, vision, mission.
+- `src/data/faq.ts` — FAQ, also used for the `FAQPage` JSON-LD.
+- `src/data/socials.ts` — `EMAIL_CONTACT` and official social accounts.
+- `src/data/blog.ts` — articles (typed blocks, no Markdown); `cover` (+ `ogImage`) with a default per category via `couverture()`; `insecables()` for French punctuation.
 
-### Components
+### Motion identity ("la vision qui se précise")
 
-- Home-page sections live under `src/components/`. Sections with static copy (`WhyUs`, `QuiSuisJe`, `Processus`, `FAQ`, `Testimonials`) define it as local arrays at the top of the file; `Services` and `Projects` read from `src/data/`.
-- `Navbar.tsx` — fixed nav, becomes opaque on scroll, includes mobile hamburger menu with body scroll-lock on open. Links: Services, Pourquoi nous, Réalisations, Portfolio, Blog, Contact.
-- `QuiSuisJe.tsx` — founder section (`#apropos`): photo `public/about/amadou-doumbouya.jpg` + badges.
-- `Processus.tsx` — 4-step process (audit gratuit → devis → développement → livraison & formation).
-- `FAQ.tsx` — accordion of frequent questions (`#faq`), first item open by default.
-- `Footer.tsx` — copyright, social icons and contact email (from `socials.ts`). Extra bottom padding on mobile and right padding from `sm` keep its content clear of the two floating bubbles.
-- `WhatsAppFloat.tsx` — floating WhatsApp bubble rendered on every page (mounted in `layout.tsx`), stacked above the Avatar Amah widget in the bottom-right corner. Number and prefilled message are constants at the top of the file.
-- `ProjectCardVideo.tsx` — video for the home `Projects` cards; sets the video source only when the card nears the viewport (avoids downloading clips the visitor hasn't reached) and respects `prefers-reduced-motion`.
-- `Hero.tsx` — two columns, stacked on mobile: availability badge, the page's only `<h1>`, subtitle, the two CTAs (`/#contact`, `/#realisations`) and two guarantees on the left; `CampusMarketMockup` on the right. No video background.
-- `CampusMarketMockup.tsx` — HTML/CSS phone showing the real CampusMarket Guinée catalogue screen (colors, "c-sac" logo, categories and card layout taken from the `campusmarket` repo). The 4 products are the live site's demo products and keep their "Démo" badge (photos in `public/campusmarket/`). CampusMarket has no in-app messaging or online payment — contact is via WhatsApp — so the mockup and its floating cards must never suggest otherwise, and show only true facts (no invented figures).
-- `ToolsMarquee.tsx` — band right below the hero ("Les outils avec lesquels on construit"): infinite CSS-only scroll of the tools list, each with its monochrome logo when one exists (SVG paths from Simple Icons, CC0, in `toolLogos.ts`; Groq, Playwright and Codex have none and show their name only). The list is rendered twice (the copy `aria-hidden`); `animate-marquee` keyframe in `globals.css` (linear, 28s), paused on hover. With `prefers-reduced-motion` it stops and shows the list wrapped and centered, without the copy. Also used on `/portfolio` with `titre="Les outils avec lesquels je construis"` and `bordures="border-b"`. Only list tools actually used in a real project (site Réalisations or the repos' `package.json` / `requirements.txt`).
-- `Applications.tsx` — "Nos applications" section (`#applications`), between `ToolsMarquee` and `Services`: one app at a time in a large frame (browser bar with the real URL, plain window, or file view) with status, hook, stack and two buttons (open the app / project page). Accessible tabs (arrow keys, Home/End). Auto-advances every 7s via the `animate-progression` bar under the active tab (its `animationend` moves to the next app); paused on hover, keyboard focus and off-screen, stopped by the pause button or as soon as the visitor picks a tab, and disabled with `prefers-reduced-motion`.
-- `VideoBackground.tsx` — looping muted `<video>` with dark gradient overlay. Uses `IntersectionObserver` to lazy-load the video source only when the section enters the viewport. `WhyUs` and `Contact` each pass their own distinct clip.
-- `ContactForm.tsx` — Formspree-based contact form (name, email, optional phone, message). Reads `process.env.NEXT_PUBLIC_FORMSPREE_ID`. Four states: `idle | submitting | success | error`. Includes a `_gotcha` honeypot field to block spam bots. Used inside `Contact.tsx` above the WhatsApp/email buttons.
-- `AvatarAmahWidget.tsx` — mounted globally in `layout.tsx`; embedded iframe widget for Avatar Amah chatbot warm-up. Triggers on user interaction (pointermove/scroll/keydown/touchstart) or after 4s idle. Has `sandbox="allow-scripts allow-forms allow-popups allow-same-origin"`.
-- `ProjectHeroVideo.tsx` — video component for project detail hero that respects `prefers-reduced-motion` (disables autoPlay/loop when reduced motion is on).
-- `Clients.tsx` — "Ils nous font confiance" band right after `ToolsMarquee`: one card per entry of `clients.ts`, logo on a white chip (the MECEF logo is black), linking to `/projets/[slug]`.
-- `Testimonials.tsx` — client testimonials section. Returns `null` when the `testimonials` array is empty — the section is invisible until real client quotes are added. To activate: fill the `testimonials` array in the file with real client feedback.
-- `src/hooks/useReducedMotion.ts` — custom React hook that reads the `prefers-reduced-motion` media query.
+- Tokens in `globals.css` `:root` (`--motion-fast` 150ms, `--motion-base` 320ms, `--motion-slow` 650ms, `--ease-vision`, `--stagger` 60ms, `--flou-mise-au-point`) and in `tailwind.config.ts` (`duration-fast|base|slow`, `ease-vision`); JS reads them through `src/lib/mouvement.ts`. No hard-coded duration or easing elsewhere.
+- Signature move: blur → sharp ("mise au point"). Elements with `data-reveal` (or children of `data-reveal-stagger`, max 6 in cascade) are revealed once by the single IntersectionObserver of `MouvementVision.tsx` (mounted in `layout.tsx`, also drives counters, the method line and the hero halo). `Reveal.tsx` is the component form of the same attributes.
+- Content is hidden only when the inline script has put `.js` on the `#vision` wrapper (not on `<html>`: React 19 rewrites `<html>` attributes at hydration). If the engine hasn't started after 4 s, `.js` is removed and everything shows.
+- `<h1>` titles use `mise-au-point-titre` / `titre-hero .mot` (blur only, no opacity): painted on first frame, LCP unaffected.
+- Only `transform`, `opacity` and `filter` are animated. No auto-advancing carousel. Everything decorative stops with `prefers-reduced-motion`. No animation library (framer-motion was removed).
+
+### Components (main ones)
+
+- `Navbar.tsx` — menu with familiar labels: Services (`/solutions`), Produits, Réalisations, Labo, Blog (active on `/ressources` too), Nous, button "Audit gratuit"; sliding accent underline; blurred and shorter on scroll (`.entete::before`).
+- `ProduitCard.tsx` / `StatusBadge.tsx` — product card (image, pole, status, tagline, stretched link) and status badge (`suffixeType()` adds "outil interne" / "open source prévu").
+- `CadreApercu.tsx` — real screen in a browser bar, a window, or a file view; `ProjectCardVideo.tsx` adds a lazy video on top.
+- `CampusMarketMockup.tsx` — HTML phone of CampusMarket with demo products only ("Démo" badges); filters match the products' categories. Shown on the CampusMarket product page.
+- `AmahCoreSchema.tsx` — 3D layered schema (CSS 3D), `SHOW_AMAH_CORE_SECTION`.
+- `ContactForm.tsx` — Formspree (`NEXT_PUBLIC_FORMSPREE_ID`), honeypot `_gotcha`, optional time slot, animated check on success.
+- `WhatsAppFloat.tsx`, `AvatarAmahWidget.tsx` — floating widgets mounted in `layout.tsx`.
 
 ### Visual language
 
-Dark navy theme (`--background` #060a14 / `--foreground` in `src/app/globals.css`, stored as RGB channels so Tailwind opacity modifiers like `bg-background/80` work — sections use `bg-background`, never `bg-black`), uppercase tracked-out headings (`tracking-widest-plus` utility), single accent color (`--accent: #026bde`, from the logo) used sparingly for CTAs/highlights; `text-accent` maps to the lighter `--accent-text` (#3489e5) so small labels keep ≥4.5:1 contrast. SpaceX-inspired aesthetic — keep new sections consistent. Video/media backgrounds only on full-screen sections (`WhyUs`, `Contact`; the `Hero` shows the CampusMarket mockup on a plain background with an accent glow instead); grid sections (`Services`, `Projects`) stay on plain black.
+Dark navy theme (`--background` #060a14, RGB channels for Tailwind opacity), uppercase tracked headings, single accent `--accent` #026bde (logo) used as light; `text-accent` = `--accent-text` #3489e5 for ≥4.5:1 contrast. Status colors: green (En ligne / Opérationnel), accent blue (Bêta), amber (Prototype), grey (En conception). Fonts: local Geist. Keep the identity: no new palette or typeface.
 
 ### Static assets
 
-- `public/projects/` — project visuals in 16:9: real screenshots (`*.png`/`*.jpeg`) and, for projects that don't have one yet, CC0 stock photos (`*.jpg`).
-- `public/services/` — one CC0 stock photo per service (9 JPGs, 16:9, referenced by the `image` field in `src/data/services.ts`), used by the home grid and `/services/[slug]`. Kept separate from `public/projects/`.
-- `public/clients/` — client logos for the `Clients` band (MECEF from its site's `public/logo/`, Slameurs from the transparent PNG the collective provided), resized to 320 px.
-- `public/blog/` — one original illustration per article, drawn in-house (no stock, no brand logos): `<slug>.svg` (shown on `/blog` cards and at the top of the article, field `image`) and `<slug>.jpg`, a 1200×630 render of the same SVG used as `og:image` (field `ogImage`; social networks don't read SVG). When an SVG changes, re-render its JPG (headless Chromium screenshot at 1200×630).
-- Every stock photo's source is listed in `docs/CREDITS-PHOTOS.md`; any new image must be free for commercial use (CC0 or equivalent) and added there.
-- `public/campusmarket/` — the 4 demo product photos shown in `CampusMarketMockup` (Unsplash, same photos as on the live CampusMarket site).
-- `public/about/` — founder photo (used by `QuiSuisJe` and `/portfolio`).
-- `public/certifications/` — certificate images/PDFs linked from the `/portfolio` certifications section.
-- `public/video/` — background videos for full-screen sections; `public/video/projects/` for per-project demo clips.
+- `public/projects/` — real screenshots and in-house SVG illustrations (16:9) for projects without a screen; `marchepilot-maquette.jpg` is the real mockup (demo data labelled as such).
+- `public/photos/` — 4 CC0 photos for the service pillars (from the old service pages).
+- `public/video/projects/` — `theamah.mp4`, `campusmarket-tutoriel.mp4` (demo shop only; the CampusMarket ad is not used: it shows real vendors' products).
+- `public/clients/`, `public/blog/` (SVG + 1200×630 JPG for `og:image`), `public/campusmarket/`, `public/about/`, `public/certifications/`.
+- Every stock photo's source is in `docs/CREDITS-PHOTOS.md`; any new image must be free for commercial use and listed there.
 
-### App metadata (`src/app/layout.tsx`)
+### Metadata and SEO
 
-- `siteUrl = "https://visionamah.com"` (own domain since 27/11/2026; `vision-amah.vercel.app` and `www` redirect to it) — used for `metadataBase` and OG URLs. `sitemap.ts` and `robots.ts` declare the same constant.
-- `alternates.canonical: "/"` is set in the root layout and inherited by every page: each page must declare its own `alternates.canonical` (done for `/blog`, `/blog/[slug]`, `/projets/[slug]`, `/services/[slug]`, `/portfolio`, `/liens`), otherwise Google treats it as a copy of the home page.
-- Full Open Graph + Twitter card metadata, JSON-LD `@graph` with `WebSite` and `LocalBusiness` (`email`, `sameAs` = social accounts), with `<` escaping to guard against future dynamic values.
-- `verification.google` reads `process.env.GOOGLE_SITE_VERIFICATION` (set in Vercel env vars).
-- `<Analytics />` from `@vercel/analytics/next` — zero-config Vercel page-view tracking.
-- Skip-to-content `<a href="#main-content">` for accessibility.
-- Site-wide floating widgets mounted in `<body>`: `<WhatsAppFloat />` and `<AvatarAmahWidget />`.
-
-### PWA
-
-`public/manifest.webmanifest` — PWA manifest referencing `/icon.png` (192), `/icon-512.png` and `/apple-icon.png`. Theme color `#060a14`.
+- `src/lib/seo.ts` — `metadonneesPage()` gives each page its own title, description, canonical = `og:url`, `og:image`, `twitter:*`. The root layout declares no canonical (it would be inherited).
+- `layout.tsx` — JSON-LD `WebSite` + `Organization` (email, WhatsApp, Conakry, social accounts, GitHub); no `keywords` meta. Product pages add `SoftwareApplication`, the home FAQ adds `FAQPage`. One `<h1>` per page.
+- `siteUrl` = `https://visionamah.com`.
 
 ### Security (`next.config.mjs`)
 
-All HTTP responses carry security headers:
-- `Content-Security-Policy` — restricts scripts, styles, media, connections, and frames to the origins actually used (self, Formspree, Avatar Amah widget, Vercel Analytics). `script-src` keeps `'unsafe-inline'` because Next.js App Router injects inline scripts for hydration.
-- `Strict-Transport-Security` — HTTPS enforced for 2 years with `preload`.
-- `X-Frame-Options: DENY` + `frame-ancestors 'none'` — blocks clickjacking.
-- `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy` (disables camera, mic, geolocation, payment, USB).
-- `poweredByHeader: false` — removes `X-Powered-By: Next.js` from every response.
+CSP restricted to the origins used (self, Formspree, Avatar Amah, Vercel Analytics; `'unsafe-eval'` only in development), HSTS, `X-Frame-Options: DENY` + `frame-ancestors 'none'`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, `poweredByHeader: false`.
 
-### Environment variables (set in Vercel dashboard)
+### Environment variables (Vercel)
 
 | Variable | Purpose |
 |---|---|
-| `NEXT_PUBLIC_FORMSPREE_ID` | Formspree form ID — activates the contact form email sending |
-| `GOOGLE_SITE_VERIFICATION` | Google Search Console verification token |
+| `NEXT_PUBLIC_FORMSPREE_ID` | Formspree form ID — activates the contact form |
+| `GOOGLE_SITE_VERIFICATION` | Google Search Console token |
 
 ### Other notes
-- Next.js 15: dynamic route `params` is a Promise — page components and `generateMetadata` in `[slug]` routes are `async` and `await params`.
 
-- `Navbar` and any component using scroll listeners or `framer-motion` must be `"use client"`.
-- Scroll-in animations use `framer-motion`'s `whileInView` with `viewport={{ once: true }}`.
-- The logo is `public/logo.png` (VA monogram + "VISION AMAH", transparent background, made for dark backgrounds) rendered via `next/image` in `Navbar`. The desktop nav links only show from `xl` (1280px); below that they live in the hamburger menu, so the logo never gets squeezed.
-- Fonts are local Geist variable fonts (`src/app/fonts/`), exposed as CSS vars `--font-geist-sans` / `--font-geist-mono`.
-- Path alias `@/*` maps to `src/*` (`tsconfig.json`).
-- AVIF/WebP image optimization enabled in `next.config.mjs`.
-- See `docs/PROJET.md` for a fuller French write-up of the project's purpose, structure, and design decisions.
+- Next.js 15: dynamic route `params` is a Promise (`await params`).
+- Path alias `@/*` → `src/*`. AVIF/WebP image optimization enabled.
+- See `docs/PROJET.md` for the French write-up and `docs/projets/` for one note per project.
