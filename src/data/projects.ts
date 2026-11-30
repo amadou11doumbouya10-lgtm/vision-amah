@@ -4,12 +4,15 @@
 // vraiment. Chaque statut porte « // À VÉRIFIER » tant que Vision Amah ne l'a
 // pas confirmé.
 
-export type Statut = "en-ligne" | "beta" | "prototype" | "en-conception";
+export type Statut = "en-ligne" | "operationnel" | "beta" | "prototype" | "en-conception";
 export type Pole = "digital-services" | "software" | "ai" | "labs";
 export type TypeProjet = "produit" | "client" | "outil-interne" | "open-source";
 
 export const STATUTS: Record<Statut, string> = {
   "en-ligne": "En ligne",
+  // Fonctionne et sert déjà, sans être un site en ligne (outil à installer ou à
+  // lancer) : il ne reçoit plus que de la maintenance.
+  operationnel: "Opérationnel",
   beta: "Bêta",
   prototype: "Prototype",
   "en-conception": "En conception",
@@ -54,6 +57,8 @@ export type Project = {
   video?: string;
   fit?: "contain" | "cover";
   apercu?: Apercu;
+  /** Vidéo verticale (format téléphone), avec son image d'attente. */
+  videoTelephone?: { src: string; affiche: string; titre: string };
 };
 
 export const projects: Project[] = [
@@ -129,6 +134,9 @@ export const projects: Project[] = [
       "Données isolées entre entreprises (règles de sécurité dans Postgres)",
       "Prochaine étape : le moteur d'analyse des DAO, avec la page source de chaque exigence",
     ],
+    // Vraie maquette du prototype (tableau de bord, données de démonstration affichées comme telles).
+    image: "/projects/marchepilot-maquette.jpg",
+    apercu: { cadre: "fenetre" },
   },
   {
     slug: "campusmarket",
@@ -166,6 +174,12 @@ export const projects: Project[] = [
     urlLabel: "Ouvrir l'application (version de test)",
     image: "/projects/campusmarket-boutique-demo.jpg",
     apercu: { cadre: "navigateur", adresse: "campusmarket-nu.vercel.app/boutique/campus-tech" },
+    // Tutoriel réel, tourné sur la boutique de démonstration « Ma Boutique » (aucun vrai vendeur).
+    videoTelephone: {
+      src: "/video/projects/campusmarket-tutoriel.mp4",
+      affiche: "/projects/campusmarket-tutoriel-affiche.jpg",
+      titre: "Tutoriel : créer sa boutique sur CampusMarket",
+    },
   },
   {
     slug: "theamah",
@@ -221,6 +235,8 @@ export const projects: Project[] = [
       "Prévu : billetterie avec billets à QR code et scan à l'entrée",
       "Prévu : votes du public en direct, points et espace partenaires",
     ],
+    image: "/projects/plateforme-slameurs.svg",
+    apercu: { cadre: "fenetre" },
   },
 
   // ── Amah AI ──────────────────────────────────────────────────────────────
@@ -282,7 +298,7 @@ export const projects: Project[] = [
     slug: "generateur-cours",
     name: "Générateur de cours IA",
     pole: "ai",
-    status: "prototype", // À VÉRIFIER
+    status: "operationnel", // À VÉRIFIER : fonctionne déjà, en maintenance (confirmé le 30/11/2026)
     type: "produit",
     tagline: "Un sujet en entrée, un cours complet en sortie.",
     problem: "Préparer un cours structuré sur un nouveau sujet demande des jours de recherche et de rédaction.",
@@ -300,7 +316,7 @@ export const projects: Project[] = [
     architecture:
       "main.py                 → Menu interactif (cours simple / programme complet)\nchercheur.py            → Recherche Wikipedia FR/EN + filtre ML de pertinence\ngenerateur.py           → Génération Groq (cours, suggestions, plans de programme)\nentrainement/           → Dataset, entraînement du classifieur (scikit-learn),\n                          expérience réseau de neurones (PyTorch)\ncours_generes/          → Cours et programmes produits (Markdown)",
     repoHref: "https://github.com/amadou11doumbouya10-lgtm/generateur-cours",
-    image: "/projects/generateur-cours.jpg",
+    image: "/projects/generateur-cours.svg",
     apercu: {
       cadre: "document",
       // Sortie réelle de l'outil (dépôt generateur-cours, cours_generes/).
@@ -343,13 +359,13 @@ export const projects: Project[] = [
     ],
     architecture:
       "topics.py              → Sujets statiques + sujets générés par IA\nai_topic_generator.py  → Génération de nouveaux sujets (Claude, streaming)\nscript_generator.py    → Mise en forme du script (ton fun / sérieux)\nhashtags.py            → Stratégie de hashtags par ton\nbatch_export.py        → Génération de plans de publication multi-jours",
-    image: "/projects/cyber-content-generator.jpg",
+    image: "/projects/cyber-content-generator.svg",
   },
   {
     slug: "prospection",
     name: "Vision Amah Prospection",
     pole: "ai",
-    status: "prototype", // À VÉRIFIER
+    status: "operationnel", // À VÉRIFIER : utilisé en interne
     type: "outil-interne",
     tagline: "L'outil interne qui repère les commerces de Conakry sans site web.",
     problem: "Trouver un par un les commerces à démarcher prend des journées entières.",
@@ -402,6 +418,8 @@ export const projects: Project[] = [
       "Feuille de route de la version 0.1 en 6 étapes : fondations, lexer et parser, interpréteur, bytecode et AmahVM, outil en ligne de commande, publication",
       "Licence envisagée : Apache 2.0 ; dépôt public prévu",
     ],
+    image: "/projects/amahlang.svg",
+    apercu: { cadre: "fenetre" },
   },
   {
     slug: "donnees-guinee",
@@ -414,6 +432,8 @@ export const projects: Project[] = [
     description:
       "Données Guinée est un projet en conception : réunir et publier, en open source, des données utiles sur la Guinée, avec la participation des développeurs et des étudiants du pays. La recherche est en cours ; aucun jeu de données n'est encore publié.",
     stack: [],
+    image: "/projects/donnees-guinee.svg",
+    apercu: { cadre: "fenetre" },
   },
   {
     slug: "amah-core",
@@ -427,6 +447,8 @@ export const projects: Project[] = [
     description:
       "Amah Core n'est ni un pôle ni un produit commercial : c'est le socle technique commun qui, à terme, sera partagé par les produits de Vision Amah (identité et connexion des utilisateurs, permissions, orchestration des agents IA, données, API).",
     stack: [],
+    image: "/projects/amah-core.svg",
+    apercu: { cadre: "fenetre" },
   },
 
   // ── Avant Vision Amah : réalisés en binôme, avant la création (fin 2025) ──
@@ -490,6 +512,11 @@ export const projetsAvantVisionAmah = projetsVisibles.filter((p) => p.avantVisio
 
 export const produitsPhares = projetsVisibles.filter((p) => p.featured);
 
+/** Vitrine « Nos applications » de l'accueil : produits phares d'abord, puis ceux qu'on peut ouvrir. */
+export const vitrineAccueil = ["campusmarket", "marchepilot-ai", "amah-agent", "theamah", "avatar-amah", "generateur-cours"]
+  .map((slug) => projetsVisibles.find((p) => p.slug === slug))
+  .filter((p): p is Project => p !== undefined);
+
 export function getProject(slug: string) {
   return projetsVisibles.find((p) => p.slug === slug);
 }
@@ -506,5 +533,8 @@ export const produitsAvecFiche = produits.filter((p) => !p.sansFiche);
 /** Chiffres réels de l'accueil, calculés : jamais saisis à la main. */
 export const chiffres = {
   projetsClientsLivres: projetsClients.filter((p) => p.status === "en-ligne").length,
-  produitsEnLigne: produits.filter((p) => p.type === "produit" && (p.status === "en-ligne" || p.status === "beta")).length,
+  /** Produits utilisables aujourd'hui : en ligne, en bêta ou opérationnels. */
+  produitsDisponibles: produits.filter(
+    (p) => p.type === "produit" && (p.status === "en-ligne" || p.status === "beta" || p.status === "operationnel"),
+  ).length,
 };

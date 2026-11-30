@@ -18,7 +18,7 @@ export const poles: InfoPole[] = [
     nom: "Amah Digital Services",
     court: "Digital Services",
     phrase: "Ce que nous faisons pour vous : sites, boutiques, automatisation, design et maintenance.",
-    lien: { href: "/solutions", label: "Nos solutions" },
+    lien: { href: "/solutions", label: "Nos services" },
   },
   {
     id: "software",

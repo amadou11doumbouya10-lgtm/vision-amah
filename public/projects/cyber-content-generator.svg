@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" font-family="Geist, 'Segoe UI', Arial, sans-serif">
+  <!-- Illustration originale Vision Amah : Cyber Content Generator. Un sujet,
+       deux tons (fun / sérieux), des hashtags par ton et un plan de publication
+       (3 posts par jour). Textes d'exemple, pas de vraie sortie. -->
+  <defs>
+    <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#026bde" stop-opacity="0.26"/>
+      <stop offset="1" stop-color="#026bde" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="points" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.5" fill="#ffffff" fill-opacity="0.06"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="900" fill="#060a14"/>
+  <rect width="1600" height="900" fill="url(#points)"/>
+  <ellipse cx="800" cy="450" rx="760" ry="470" fill="url(#halo)"/>
+
+  <!-- Bouclier -->
+  <g transform="translate(250 450)">
+    <path d="M0 -150 L120 -105 V-10 C120 75 65 130 0 160 C-65 130 -120 75 -120 -10 V-105 Z" fill="#0d1526" stroke="#3489e5" stroke-width="4"/>
+    <rect x="-34" y="-20" width="68" height="56" rx="8" fill="#026bde"/>
+    <path d="M-20 -20 v-18 a20 20 0 0 1 40 0 v18" fill="none" stroke="#7fb2f0" stroke-width="8"/>
+    <text x="0" y="210" font-size="22" fill="#ffffff" fill-opacity="0.7" text-anchor="middle">Sujet : l'hameçonnage</text>
+  </g>
+
+  <!-- Téléphone format court : ton fun -->
+  <g>
+    <rect x="520" y="150" width="300" height="600" rx="40" fill="#0b1220" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2"/>
+    <rect x="536" y="166" width="268" height="568" rx="30" fill="#0a1424"/>
+    <rect x="560" y="200" width="120" height="34" rx="17" fill="#f5a524" fill-opacity="0.18"/>
+    <text x="620" y="223" font-size="16" fill="#f5c46b" text-anchor="middle">Ton fun</text>
+    <text x="560" y="290" font-size="24" font-weight="700" fill="#ffffff">« Ce SMS ne vient</text>
+    <text x="560" y="322" font-size="24" font-weight="700" fill="#ffffff">pas de ta banque »</text>
+    <g fill="#ffffff" fill-opacity="0.18"><rect x="560" y="360" width="220" height="12" rx="6"/><rect x="560" y="386" width="180" height="12" rx="6"/><rect x="560" y="412" width="200" height="12" rx="6"/></g>
+    <rect x="560" y="460" width="220" height="48" rx="24" fill="#026bde"/>
+    <text x="670" y="491" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Appel à l'action</text>
+    <text x="560" y="560" font-size="18" fill="#7fb2f0">#arnaque #sécurité</text>
+  </g>
+
+  <!-- Deuxième ton : sérieux -->
+  <g>
+    <rect x="860" y="230" width="300" height="440" rx="26" fill="#0d1526" stroke="#ffffff" stroke-opacity="0.12" stroke-width="2"/>
+    <rect x="890" y="262" width="150" height="34" rx="17" fill="#026bde" fill-opacity="0.25"/>
+    <text x="965" y="285" font-size="16" fill="#7fb2f0" text-anchor="middle">Ton sérieux</text>
+    <text x="890" y="346" font-size="21" font-weight="700" fill="#ffffff">3 signes d'un faux</text>
+    <text x="890" y="374" font-size="21" font-weight="700" fill="#ffffff">message</text>
+    <g font-size="17" fill="#ffffff" fill-opacity="0.75">
+      <text x="890" y="424">1. L'urgence</text>
+      <text x="890" y="458">2. Le lien inconnu</text>
+      <text x="890" y="492">3. Les données demandées</text>
+    </g>
+    <text x="890" y="560" font-size="17" fill="#7fb2f0">#cybersécurité</text>
+    <text x="890" y="590" font-size="17" fill="#7fb2f0">#phishing</text>
+  </g>
+
+  <!-- Plan de publication -->
+  <g>
+    <rect x="1200" y="230" width="300" height="440" rx="26" fill="#0d1526" stroke="#ffffff" stroke-opacity="0.12" stroke-width="2"/>
+    <text x="1230" y="286" font-size="21" font-weight="700" fill="#ffffff">Plan de publication</text>
+    <text x="1230" y="316" font-size="16" fill="#ffffff" fill-opacity="0.55">3 posts par jour</text>
+    <g font-size="16" fill="#ffffff" fill-opacity="0.8">
+      <text x="1230" y="370">Jour 1</text><text x="1230" y="450">Jour 2</text><text x="1230" y="530">Jour 3</text>
+    </g>
+    <g>
+      <rect x="1310" y="352" width="44" height="26" rx="8" fill="#f5a524" fill-opacity="0.5"/><rect x="1362" y="352" width="44" height="26" rx="8" fill="#3489e5" fill-opacity="0.6"/><rect x="1414" y="352" width="44" height="26" rx="8" fill="#f5a524" fill-opacity="0.5"/>
+      <rect x="1310" y="432" width="44" height="26" rx="8" fill="#3489e5" fill-opacity="0.6"/><rect x="1362" y="432" width="44" height="26" rx="8" fill="#f5a524" fill-opacity="0.5"/><rect x="1414" y="432" width="44" height="26" rx="8" fill="#3489e5" fill-opacity="0.6"/>
+      <rect x="1310" y="512" width="44" height="26" rx="8" fill="#f5a524" fill-opacity="0.5"/><rect x="1362" y="512" width="44" height="26" rx="8" fill="#3489e5" fill-opacity="0.6"/><rect x="1414" y="512" width="44" height="26" rx="8" fill="#f5a524" fill-opacity="0.5"/>
+    </g>
+    <rect x="1230" y="590" width="150" height="38" rx="19" fill="#25d366" fill-opacity="0.15"/>
+    <text x="1305" y="615" font-size="15" fill="#5ee08f" text-anchor="middle">Export JSON</text>
+  </g>
+</svg>

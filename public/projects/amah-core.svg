@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" font-family="Geist, 'Segoe UI', Arial, sans-serif">
+  <!-- Illustration originale Vision Amah : Amah Core, le socle technique commun
+       (en conception) sous les pôles Digital Services, Software et AI. -->
+  <defs>
+    <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#026bde" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#026bde" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lueur" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#026bde" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#026bde" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="points" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.5" fill="#ffffff" fill-opacity="0.06"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="900" fill="#060a14"/>
+  <rect width="1600" height="900" fill="url(#points)"/>
+  <ellipse cx="800" cy="450" rx="760" ry="470" fill="url(#halo)"/>
+
+  <!-- Pôles -->
+  <g font-size="28" font-weight="700" fill="#ffffff" text-anchor="middle">
+    <rect x="260" y="150" width="320" height="110" rx="22" fill="#0d1526" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2"/>
+    <text x="420" y="215">Digital Services</text>
+    <rect x="640" y="150" width="320" height="110" rx="22" fill="#0d1526" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2"/>
+    <text x="800" y="215">Software</text>
+    <rect x="1020" y="150" width="320" height="110" rx="22" fill="#0d1526" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2"/>
+    <text x="1180" y="215">AI</text>
+  </g>
+  <g stroke="#3489e5" stroke-opacity="0.5" stroke-width="2.5">
+    <line x1="420" y1="260" x2="420" y2="370"/><line x1="800" y1="260" x2="800" y2="370"/><line x1="1180" y1="260" x2="1180" y2="370"/>
+  </g>
+  <g fill="#3489e5">
+    <circle cx="420" cy="300" r="7"/><circle cx="800" cy="330" r="7"/><circle cx="1180" cy="310" r="7"/>
+  </g>
+
+  <!-- Socle -->
+  <ellipse cx="800" cy="450" rx="620" ry="120" fill="url(#lueur)"/>
+  <rect x="260" y="370" width="1080" height="160" rx="28" fill="#0b1830" stroke="#3489e5" stroke-width="3"/>
+  <text x="800" y="445" font-size="48" font-weight="800" fill="#ffffff" text-anchor="middle" letter-spacing="8">AMAH CORE</text>
+  <text x="800" y="494" font-size="22" fill="#ffffff" fill-opacity="0.65" text-anchor="middle" font-family="'Geist Mono', Consolas, monospace">identité · agents IA · données · API</text>
+
+  <line x1="800" y1="530" x2="800" y2="620" stroke="#3489e5" stroke-opacity="0.5" stroke-width="2.5"/>
+  <rect x="260" y="620" width="1080" height="110" rx="22" fill="#0d1526" stroke="#ffffff" stroke-opacity="0.12" stroke-width="2"/>
+  <text x="800" y="687" font-size="26" fill="#ffffff" fill-opacity="0.7" text-anchor="middle">Amah Labs : recherche, AmahLang</text>
+
+  <rect x="660" y="770" width="280" height="50" rx="25" fill="#ffffff" fill-opacity="0.08"/>
+  <text x="800" y="802" font-size="20" fill="#ffffff" fill-opacity="0.7" text-anchor="middle">En conception</text>
+</svg>

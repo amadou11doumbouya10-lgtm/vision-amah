@@ -83,7 +83,8 @@ function redirections() {
     // L'ancienne démo TicketFlow est remplacée par la plateforme des Slameurs.
     { source: "/projets/ticketing-platform", destination: "/produits/plateforme-slameurs", permanent },
     { source: "/portfolio", destination: "/nous", permanent },
-    // Filets de sécurité pour toute autre ancienne adresse.
+    // Filets de sécurité pour toute autre ancienne adresse. Ne jamais ranger de
+    // fichiers dans public/services ni public/projets : ils seraient redirigés.
     { source: "/services/:chemin*", destination: "/solutions", permanent },
     { source: "/projets/:chemin*", destination: "/produits", permanent },
   ];

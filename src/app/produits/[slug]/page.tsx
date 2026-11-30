@@ -160,11 +160,33 @@ export default async function ProduitPage({ params }: { params: Promise<{ slug: 
             </div>
           )}
 
-          {projet.slug === "campusmarket" && (
-            <div className="mt-14">
-              <Titre>Aperçu sur téléphone (produits de démonstration)</Titre>
-              <div className="flex justify-center rounded-2xl border border-white/10 bg-white/[0.02] py-12">
-                <CampusMarketMockup />
+          {projet.videoTelephone && (
+            <div className="mt-14" data-reveal="">
+              <Titre>En vidéo</Titre>
+              <div className="flex flex-col items-center gap-10 rounded-2xl border border-white/10 bg-white/[0.02] px-6 py-12 md:flex-row md:justify-center md:gap-16">
+                <figure className="w-64 shrink-0">
+                  <div className="overflow-hidden rounded-[2rem] border-[6px] border-[#0b1220] bg-[#0b1220] shadow-[0_30px_80px_-30px_rgba(2,107,222,0.6)] ring-1 ring-white/10">
+                    {/* Chargée seulement si le visiteur lance la lecture (preload="none"). */}
+                    <video
+                      className="aspect-[9/16] w-full bg-black object-cover"
+                      controls
+                      muted
+                      playsInline
+                      preload="none"
+                      poster={projet.videoTelephone.affiche}
+                      aria-label={projet.videoTelephone.titre}
+                    >
+                      <source src={projet.videoTelephone.src} type="video/mp4" />
+                    </video>
+                  </div>
+                  <figcaption className="mt-3 text-center text-xs text-white/60">{projet.videoTelephone.titre}</figcaption>
+                </figure>
+                {projet.slug === "campusmarket" && (
+                  <figure className="shrink-0">
+                    <CampusMarketMockup />
+                    <figcaption className="mt-24 text-center text-xs text-white/60">Le catalogue, avec des produits de démonstration</figcaption>
+                  </figure>
+                )}
               </div>
             </div>
           )}

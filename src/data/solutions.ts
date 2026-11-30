@@ -11,6 +11,8 @@ export type Pilier = {
   livrables: string[];
   casUsage: string[];
   delai: string;
+  /** Photo libre de droits (CC0, docs/CREDITS-PHOTOS.md), reprise des anciennes pages services. */
+  image: string;
   /** Anciens services regroupés ici (pour les redirections). */
   anciensServices: string[];
   /** Produits ou projets qui illustrent le pilier. */
@@ -25,6 +27,7 @@ export const DELAIS = {
 export const piliers: Pilier[] = [
   {
     id: "automatisation",
+    image: "/photos/automatisation.jpg",
     titre: "Automatisation et IA",
     probleme:
       "Les mêmes tâches reviennent chaque jour : répondre aux mêmes questions, recopier des chiffres, relancer des clients.",
@@ -45,6 +48,7 @@ export const piliers: Pilier[] = [
   },
   {
     id: "sites-boutiques",
+    image: "/photos/ecommerce.jpg",
     titre: "Sites et boutiques en ligne",
     probleme: "Vos clients vous cherchent en ligne et ne trouvent qu'une page Facebook, ou rien du tout.",
     livrables: [
@@ -65,6 +69,7 @@ export const piliers: Pilier[] = [
   },
   {
     id: "logiciels-metier",
+    image: "/photos/logiciels-metier.jpg",
     titre: "Logiciels métier et maintenance",
     probleme:
       "Vos commandes, votre stock ou vos dossiers vivent dans des cahiers et des fichiers Excel qui se multiplient.",
@@ -86,6 +91,7 @@ export const piliers: Pilier[] = [
   },
   {
     id: "design-visibilite",
+    image: "/photos/infographie-design.jpg",
     titre: "Design et visibilité",
     probleme: "Sans identité claire ni présence sur Google, même un bon produit passe inaperçu.",
     livrables: [

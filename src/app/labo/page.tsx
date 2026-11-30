@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -35,36 +36,69 @@ export default function LaboPage() {
       />
 
       <section aria-label="Projets du labo" className="bg-background py-16">
-        <div data-reveal-stagger="" className="mx-auto grid max-w-7xl gap-6 px-6 lg:grid-cols-[1.4fr_1fr]">
+        <div
+          data-reveal-stagger=""
+          className="mx-auto grid max-w-7xl gap-6 px-6 lg:grid-cols-[1.4fr_1fr]"
+        >
           <article className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 sm:p-8">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h2 className="text-2xl font-bold">{amahlang.name}</h2>
-              <StatusBadge statut={amahlang.status} suffixe={suffixeType(amahlang)} />
+              <StatusBadge
+                statut={amahlang.status}
+                suffixe={suffixeType(amahlang)}
+              />
             </div>
-            <p className="mt-3 leading-relaxed text-white/70">{amahlang.tagline}</p>
+            <p className="mt-3 leading-relaxed text-white/70">
+              {amahlang.tagline}
+            </p>
             <div className="mt-6">
               <TerminalAmahLang />
             </div>
             <p className="mt-4 text-sm leading-relaxed text-white/60">
-              Premier test : le lexer prototype, écrit en Python, découpe ce programme d&apos;exemple. La syntaxe est
-              une proposition, encore à valider.
+              Premier test : le lexer prototype, écrit en Python, découpe ce
+              programme d&apos;exemple. La syntaxe est une proposition, encore à
+              valider.
             </p>
-            <Link href={`/produits/${amahlang.slug}`} className="mt-5 inline-block text-sm font-medium text-accent hover:underline">
+            <Link
+              href={`/produits/${amahlang.slug}`}
+              className="mt-5 inline-block text-sm font-medium text-accent hover:underline"
+            >
               Voir la fiche AmahLang <span aria-hidden="true">→</span>
             </Link>
           </article>
 
           <div className="grid gap-6">
             {[donnees, core].map((p) => (
-              <article key={p.slug} className="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
-                <StatusBadge statut={p.status} suffixe={suffixeType(p)} />
-                <h2 className="mt-4 text-xl font-bold">{p.name}</h2>
-                <p className="mt-2 text-sm leading-relaxed text-white/70">{p.tagline}</p>
-                {!p.sansFiche && (
-                  <Link href={`/produits/${p.slug}`} className="mt-4 inline-block text-sm font-medium text-accent hover:underline">
-                    Voir la fiche <span aria-hidden="true">→</span>
-                  </Link>
+              <article
+                key={p.slug}
+                className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]"
+              >
+                {p.image && (
+                  <div className="relative aspect-video border-b border-white/10 bg-[#0b1220]">
+                    <Image
+                      src={p.image}
+                      alt=""
+                      fill
+                      sizes="(min-width: 1024px) 35vw, 100vw"
+                      className="object-cover"
+                    />
+                  </div>
                 )}
+                <div className="p-6">
+                  <StatusBadge statut={p.status} suffixe={suffixeType(p)} />
+                  <h2 className="mt-4 text-xl font-bold">{p.name}</h2>
+                  <p className="mt-2 text-sm leading-relaxed text-white/70">
+                    {p.tagline}
+                  </p>
+                  {!p.sansFiche && (
+                    <Link
+                      href={`/produits/${p.slug}`}
+                      className="mt-4 inline-block text-sm font-medium text-accent hover:underline"
+                    >
+                      Voir la fiche <span aria-hidden="true">→</span>
+                    </Link>
+                  )}
+                </div>
               </article>
             ))}
           </div>
@@ -73,17 +107,24 @@ export default function LaboPage() {
 
       <AmahCoreSchema />
 
-      <section aria-labelledby="contribuer-titre" className="bg-background pb-16">
+      <section
+        aria-labelledby="contribuer-titre"
+        className="bg-background pb-16"
+      >
         <div className="mx-auto max-w-7xl px-6">
-          <div data-reveal="" className="flex flex-col gap-6 rounded-2xl border border-accent/30 bg-accent/[0.06] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+          <div
+            data-reveal=""
+            className="flex flex-col gap-6 rounded-2xl border border-accent/30 bg-accent/[0.06] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8"
+          >
             <div>
               <h2 id="contribuer-titre" className="text-xl font-bold">
                 Développeur ou étudiant ?
               </h2>
               {/* Pas encore d'appel à contribuer : aucun dépôt open source n'est publié. */}
               <p className="mt-2 max-w-xl text-sm leading-relaxed text-white/70">
-                Nos projets open source ne sont pas encore publiés. Suivez-nous sur GitHub pour être prévenu de
-                l&apos;ouverture du dépôt d&apos;AmahLang. Les étudiants de Conakry seront les bienvenus.
+                Nos projets open source ne sont pas encore publiés. Suivez-nous
+                sur GitHub pour être prévenu de l&apos;ouverture du dépôt
+                d&apos;AmahLang. Les étudiants de Conakry seront les bienvenus.
               </p>
             </div>
             <a
@@ -99,7 +140,10 @@ export default function LaboPage() {
       </section>
 
       {notes.length > 0 && (
-        <section aria-labelledby="notes-titre" className="border-t border-white/10 bg-background py-16">
+        <section
+          aria-labelledby="notes-titre"
+          className="border-t border-white/10 bg-background py-16"
+        >
           <div className="mx-auto max-w-7xl px-6">
             <h2 id="notes-titre" className="mb-8 text-2xl font-bold uppercase">
               Notes techniques
@@ -112,10 +156,17 @@ export default function LaboPage() {
                     className="block rounded-2xl border border-white/10 p-6 transition-colors hover:border-accent/50"
                   >
                     <p className="text-xs text-white/50">
-                      {post.tag} · {new Date(post.publishedAt).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })} ·{" "}
-                      {post.readingMinutes}&nbsp;min
+                      {post.tag} ·{" "}
+                      {new Date(post.publishedAt).toLocaleDateString("fr-FR", {
+                        day: "numeric",
+                        month: "long",
+                        year: "numeric",
+                      })}{" "}
+                      · {post.readingMinutes}&nbsp;min
                     </p>
-                    <p className="mt-2 text-lg font-semibold text-white">{post.title}</p>
+                    <p className="mt-2 text-lg font-semibold text-white">
+                      {post.title}
+                    </p>
                   </Link>
                 </li>
               ))}

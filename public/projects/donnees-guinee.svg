@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" font-family="Geist, 'Segoe UI', Arial, sans-serif">
+  <!-- Illustration originale Vision Amah : Données Guinée, projet en conception
+       (collecter et ouvrir des données). Schéma abstrait, aucune donnée réelle. -->
+  <defs>
+    <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#026bde" stop-opacity="0.26"/>
+      <stop offset="1" stop-color="#026bde" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="points" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.5" fill="#ffffff" fill-opacity="0.06"/>
+    </pattern>
+    <path id="repere" d="M0 0C-12-18-18-26-18-36A18 18 0 1 1 18-36C18-26 12-18 0 0Z"/>
+  </defs>
+  <rect width="1600" height="900" fill="#060a14"/>
+  <rect width="1600" height="900" fill="url(#points)"/>
+  <ellipse cx="800" cy="450" rx="760" ry="470" fill="url(#halo)"/>
+
+  <!-- Points de collecte reliés -->
+  <g stroke="#3489e5" stroke-opacity="0.35" stroke-width="2" fill="none" stroke-dasharray="8 10">
+    <path d="M250 300 L420 220 L560 330 L420 470 L250 300"/>
+    <path d="M420 470 L330 620 M560 330 L700 420"/>
+  </g>
+  <g fill="#026bde">
+    <use href="#repere" x="250" y="300"/><use href="#repere" x="420" y="220"/><use href="#repere" x="560" y="330"/>
+    <use href="#repere" x="420" y="470"/><use href="#repere" x="330" y="620"/>
+  </g>
+  <g fill="#060a14">
+    <circle cx="250" cy="264" r="6"/><circle cx="420" cy="184" r="6"/><circle cx="560" cy="294" r="6"/><circle cx="420" cy="434" r="6"/><circle cx="330" cy="584" r="6"/>
+  </g>
+
+  <!-- Flux vers le jeu de données -->
+  <path d="M700 420 C760 420 790 380 840 380" fill="none" stroke="#3489e5" stroke-opacity="0.6" stroke-width="3" stroke-dasharray="10 10"/>
+
+  <!-- Jeu de données ouvert -->
+  <rect x="840" y="180" width="420" height="440" rx="26" fill="#0d1526" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2"/>
+  <text x="876" y="236" font-size="24" font-weight="700" fill="#ffffff">jeu-de-donnees.csv</text>
+  <rect x="876" y="262" width="348" height="1.5" fill="#ffffff" fill-opacity="0.12"/>
+  <g>
+    <rect x="876" y="286" width="100" height="16" rx="8" fill="#3489e5" fill-opacity="0.7"/>
+    <rect x="996" y="286" width="110" height="16" rx="8" fill="#3489e5" fill-opacity="0.7"/>
+    <rect x="1126" y="286" width="98" height="16" rx="8" fill="#3489e5" fill-opacity="0.7"/>
+  </g>
+  <g fill="#ffffff" fill-opacity="0.18">
+    <rect x="876" y="330" width="88" height="14" rx="7"/><rect x="996" y="330" width="100" height="14" rx="7"/><rect x="1126" y="330" width="70" height="14" rx="7"/>
+    <rect x="876" y="370" width="76" height="14" rx="7"/><rect x="996" y="370" width="92" height="14" rx="7"/><rect x="1126" y="370" width="84" height="14" rx="7"/>
+    <rect x="876" y="410" width="94" height="14" rx="7"/><rect x="996" y="410" width="80" height="14" rx="7"/><rect x="1126" y="410" width="64" height="14" rx="7"/>
+    <rect x="876" y="450" width="70" height="14" rx="7"/><rect x="996" y="450" width="104" height="14" rx="7"/><rect x="1126" y="450" width="90" height="14" rx="7"/>
+  </g>
+  <rect x="876" y="520" width="200" height="56" rx="28" fill="#25d366" fill-opacity="0.15" stroke="#25d366" stroke-opacity="0.45"/>
+  <text x="976" y="555" font-size="18" fill="#5ee08f" text-anchor="middle">Données ouvertes</text>
+
+  <!-- Graphique -->
+  <rect x="1300" y="280" width="200" height="340" rx="26" fill="#0d1526" stroke="#ffffff" stroke-opacity="0.12" stroke-width="2"/>
+  <g fill="#3489e5">
+    <rect x="1332" y="500" width="28" height="80" rx="6" fill-opacity="0.5"/>
+    <rect x="1376" y="440" width="28" height="140" rx="6" fill-opacity="0.75"/>
+    <rect x="1420" y="380" width="28" height="200" rx="6"/>
+  </g>
+
+  <!-- Communauté -->
+  <g transform="translate(1000 700)">
+    <circle cx="0" cy="40" r="30" fill="#026bde" fill-opacity="0.3"/><circle cx="0" cy="30" r="11" fill="#7fb2f0"/><path d="M-20 62a20 16 0 0 1 40 0z" fill="#7fb2f0"/>
+    <circle cx="80" cy="40" r="30" fill="#026bde" fill-opacity="0.3"/><circle cx="80" cy="30" r="11" fill="#7fb2f0"/><path d="M60 62a20 16 0 0 1 40 0z" fill="#7fb2f0"/>
+    <circle cx="160" cy="40" r="30" fill="#026bde" fill-opacity="0.3"/><circle cx="160" cy="30" r="11" fill="#7fb2f0"/><path d="M140 62a20 16 0 0 1 40 0z" fill="#7fb2f0"/>
+    <text x="220" y="50" font-size="20" fill="#ffffff" fill-opacity="0.7">développeurs et étudiants</text>
+  </g>
+</svg>
