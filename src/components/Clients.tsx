@@ -2,35 +2,28 @@ import Image from "next/image";
 import Link from "next/link";
 import { clients } from "@/data/clients";
 
-// Bandeau « Ils nous font confiance » : les vrais clients de Vision Amah, avec
-// leur logo sur une pastille blanche (le logo MECEF est noir, invisible sur le
-// fond sombre). Chaque carte mène à la fiche du projet réalisé.
+// « Ils nous font confiance » : les vrais clients, logo sur pastille blanche
+// (le logo MECEF est noir). Un témoignage ne s'affiche que s'il a été fourni :
+// jamais de bloc vide ni de texte de remplissage.
 export default function Clients() {
+  const temoignages = clients.filter((c) => c.temoignage);
   return (
-    <section aria-labelledby="clients-titre" className="border-b border-white/10 bg-background py-14">
-      <div className="mx-auto max-w-5xl px-6">
-        <h2
-          id="clients-titre"
-          className="text-center text-xs font-medium uppercase tracking-widest-plus text-white/60"
-        >
-          Ils nous font confiance
+    <section aria-labelledby="clients-titre" className="border-t border-white/10 bg-white/[0.02] py-24">
+      <div className="mx-auto max-w-7xl px-6">
+        <p className="mb-3 font-mono text-xs uppercase tracking-widest text-accent">03 — Ils nous font confiance</p>
+        <h2 id="clients-titre" className="text-3xl font-bold uppercase sm:text-5xl">
+          Nos clients
         </h2>
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+        <ul className="mt-12 grid gap-4 sm:grid-cols-2">
           {clients.map((client) => (
             <li key={client.projet}>
               <Link
-                href={`/projets/${client.projet}`}
-                className="group flex h-full items-center gap-5 rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition hover:border-accent/50 hover:bg-white/[0.06]"
+                href={`/realisations#${client.projet}`}
+                className="group flex h-full items-center gap-5 rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition-colors hover:border-accent/50 hover:bg-white/[0.06]"
               >
                 <span className="flex h-20 w-20 shrink-0 items-center justify-center rounded-xl bg-white p-2">
                   {/* Nom du client écrit juste à côté : le logo est décoratif ici. */}
-                  <Image
-                    src={client.logo}
-                    alt=""
-                    width={160}
-                    height={160}
-                    className="h-full w-full object-contain"
-                  />
+                  <Image src={client.logo} alt="" width={160} height={160} className="h-full w-full object-contain" />
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block font-semibold text-white">{client.nom}</span>
@@ -40,22 +33,27 @@ export default function Clients() {
                     {client.relation}
                   </span>
                 </span>
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                  className="h-4 w-4 shrink-0 text-white/40 transition group-hover:translate-x-0.5 group-hover:text-white"
-                >
-                  <path d="M9 6l6 6-6 6" />
-                </svg>
+                <span aria-hidden="true" className="shrink-0 text-white/40 transition-transform group-hover:translate-x-0.5 group-hover:text-white">
+                  →
+                </span>
               </Link>
             </li>
           ))}
         </ul>
+        {temoignages.length > 0 && (
+          <ul className="temoignages mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 md:grid md:grid-cols-2 md:overflow-visible">
+            {temoignages.map((c) => (
+              <li key={c.projet} className="w-[85%] shrink-0 snap-start md:w-auto">
+                <figure className="h-full rounded-2xl border border-white/10 bg-white/[0.03] p-6">
+                  <blockquote className="text-lg leading-relaxed text-white">« {c.temoignage!.texte} »</blockquote>
+                  <figcaption className="mt-3 text-sm text-white/60">
+                    {c.temoignage!.nom}, {c.temoignage!.role}, {c.nom}
+                  </figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </section>
   );
