@@ -544,6 +544,12 @@ export function getProject(slug: string) {
   return projetsVisibles.find((p) => p.slug === slug);
 }
 
+/** Adresse d'un projet : fiche produit, ou ancre de /realisations pour un projet client. */
+export function lienProjet(p: Project) {
+  if (p.type === "client") return `/realisations#${p.slug}`;
+  return p.sansFiche ? "/labo" : `/produits/${p.slug}`;
+}
+
 /** Les produits qui ont une page /produits/[slug]. */
 export const produitsAvecFiche = produits.filter((p) => !p.sansFiche);
 
