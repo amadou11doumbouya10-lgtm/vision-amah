@@ -39,7 +39,8 @@ function ListeOutils({ copie = false }: { copie?: boolean }) {
       {outils.map((outil) => (
         <li
           key={outil}
-          className="flex items-center gap-3 whitespace-nowrap text-sm font-semibold uppercase tracking-widest-plus text-white/50"
+          // Au survol, le logo passe à la couleur d'accent de la marque.
+          className="flex items-center gap-3 whitespace-nowrap text-sm font-semibold uppercase tracking-widest-plus text-white/50 hover:text-accent"
         >
           {toolLogos[outil] && (
             <svg viewBox="0 0 24 24" aria-hidden="true" className="h-5 w-5 shrink-0 fill-current">
@@ -67,13 +68,15 @@ export default function ToolsMarquee({
     // Le survol de toute la bande met le défilement en pause.
     <section aria-labelledby="outils-titre" className={`group ${bordures} border-white/10 bg-background py-10`}>
       <h2
+        data-reveal=""
         id="outils-titre"
         className="mb-6 px-6 text-center text-xs font-medium uppercase tracking-widest-plus text-white/50"
       >
         {titre}
       </h2>
       <div className="overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)] motion-reduce:[mask-image:none]">
-        <div className="flex w-max animate-marquee group-hover:[animation-play-state:paused] motion-reduce:w-full">
+        {/* Pause au survol, et au toucher sur mobile (doigt posé sur la bande). */}
+        <div className="flex w-max animate-marquee group-hover:[animation-play-state:paused] group-active:[animation-play-state:paused] motion-reduce:w-full">
           <ListeOutils />
           <ListeOutils copie />
         </div>

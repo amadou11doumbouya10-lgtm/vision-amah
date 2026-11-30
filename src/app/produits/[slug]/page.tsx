@@ -90,7 +90,7 @@ export default async function ProduitPage({ params }: { params: Promise<{ slug: 
               </Link>
             </nav>
             <StatusBadge statut={projet.status} suffixe={suffixeType(projet)} />
-            <h1 className="mt-4 text-balance text-4xl font-black uppercase leading-tight tracking-tight sm:text-5xl">
+            <h1 className="mise-au-point-titre mt-4 text-balance text-4xl font-black uppercase leading-tight tracking-tight sm:text-5xl">
               {projet.name}
             </h1>
             <p className="mt-4 text-balance text-lg leading-relaxed text-white/70">{projet.tagline}</p>
@@ -135,7 +135,7 @@ export default async function ProduitPage({ params }: { params: Promise<{ slug: 
 
       <section className="bg-background py-16">
         <div className="mx-auto max-w-7xl px-6">
-          <div className="grid gap-10 md:grid-cols-[1fr_2fr]">
+          <div data-reveal-stagger="" className="grid gap-10 md:grid-cols-[1fr_2fr]">
             <div>
               <Titre>Le problème</Titre>
               <p className="text-balance text-base leading-relaxed text-white">{projet.problem}</p>
@@ -213,7 +213,7 @@ export default async function ProduitPage({ params }: { params: Promise<{ slug: 
             <h2 id="autres-titre" className="mb-8 text-2xl font-bold uppercase">
               Autres produits {pole.nom}
             </h2>
-            <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <ul data-reveal-stagger="" className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {autres.map((p) => (
                 <li key={p.slug}>
                   <ProduitCard projet={p} />

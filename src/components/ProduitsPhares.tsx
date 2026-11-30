@@ -7,7 +7,7 @@ export default function ProduitsPhares() {
     <section aria-labelledby="phares-titre" className="border-t border-white/10 bg-background py-24">
       <div className="mx-auto max-w-7xl px-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
+          <div data-reveal="">
             <p className="mb-3 font-mono text-xs uppercase tracking-widest text-accent">02 — Produits phares</p>
             <h2 id="phares-titre" className="text-3xl font-bold uppercase sm:text-5xl">
               Ce qu&apos;on construit
@@ -17,7 +17,7 @@ export default function ProduitsPhares() {
             Tous les produits <span aria-hidden="true">→</span>
           </Link>
         </div>
-        <ul className="mt-12 grid gap-5 md:grid-cols-3">
+        <ul data-reveal-stagger="" className="mt-12 grid gap-5 md:grid-cols-3">
           {produitsPhares.map((p) => (
             <li key={p.slug}>
               <ProduitCard projet={p} />

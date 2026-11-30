@@ -36,7 +36,7 @@ export default function RealisationsPage() {
             aria-labelledby={`${projet.slug}-titre`}
             className="scroll-mt-20 border-b border-white/10 bg-background py-20"
           >
-            <div className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-2 lg:items-start">
+            <div data-reveal-stagger="" className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-2 lg:items-start">
               <CadreApercu projet={projet} />
               <div>
                 <div className="flex items-center gap-4">
@@ -107,7 +107,7 @@ export default function RealisationsPage() {
             <p className="mt-3 max-w-2xl text-white/60">
               Nos premiers projets, réalisés en binôme avant la création de Vision Amah, fin 2025.
             </p>
-            <div className="mt-10 grid gap-6 md:grid-cols-2">
+            <div data-reveal-stagger="" className="mt-10 grid gap-6 md:grid-cols-2">
               {projetsAvantVisionAmah.map((projet) => (
                 <article
                   key={projet.slug}

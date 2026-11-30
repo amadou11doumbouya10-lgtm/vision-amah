@@ -10,6 +10,22 @@
   /* Accent éclairci pour le texte : #026bde n'atteint que 3,9:1 sur le fond,
      celui-ci dépasse 5:1 même sur les sections légèrement éclaircies. */
   --accent-text: 52 137 229; /* #3489e5 */
+
+  /* Identité de mouvement « la vision qui se précise » : seules valeurs de
+     durée et de courbe du site (reprises dans tailwind.config.ts). */
+  --motion-fast: 150ms;
+  --motion-base: 320ms;
+  --motion-slow: 650ms;
+  --ease-vision: cubic-bezier(0.22, 1, 0.36, 1);
+  --stagger: 60ms; /* décalage entre éléments d'une liste, plafonné à 6 */
+  --flou-mise-au-point: 8px;
+}
+
+/* Mobile : effets réduits (flou divisé par deux). */
+@media (max-width: 767px) {
+  :root {
+    --flou-mise-au-point: 4px;
+  }
 }
 
 body {
@@ -43,6 +59,375 @@ body {
   animation: marquee 28s linear infinite;
 }
 
+/* ── Mouvement signature : la mise au point ─────────────────────────────
+   Un élément passe de flou, transparent et légèrement bas à net, opaque et à
+   sa place. Seuls transform, opacity et filter sont animés. Le contenu n'est
+   caché que si le script inline a posé .js sur <html> (layout.tsx) : sans
+   JavaScript, tout reste visible. */
+@keyframes mise-au-point {
+  from {
+    opacity: 0;
+    filter: blur(var(--flou-mise-au-point));
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+/* Variante sans opacité pour les titres h1 : le texte est peint dès la
+   première image, le LCP n'attend pas l'animation. */
+@keyframes mise-au-point-nette {
+  from {
+    filter: blur(var(--flou-mise-au-point));
+    transform: translateY(12px);
+  }
+  to {
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+[data-reveal],
+[data-reveal-stagger] > * {
+  transition:
+    opacity var(--motion-slow) var(--ease-vision),
+    filter var(--motion-slow) var(--ease-vision),
+    transform var(--motion-slow) var(--ease-vision);
+}
+
+.js [data-reveal]:not(.est-visible),
+.js [data-reveal-stagger]:not(.est-visible) > * {
+  opacity: 0;
+  filter: blur(var(--flou-mise-au-point));
+  transform: translateY(12px);
+}
+
+[data-reveal] {
+  transition-delay: var(--reveal-delai, 0ms);
+}
+
+/* Cascade : 60 ms entre deux éléments, plafonnée au 6e. */
+[data-reveal-stagger] > :nth-child(2) { transition-delay: calc(var(--stagger) * 1); }
+[data-reveal-stagger] > :nth-child(3) { transition-delay: calc(var(--stagger) * 2); }
+[data-reveal-stagger] > :nth-child(4) { transition-delay: calc(var(--stagger) * 3); }
+[data-reveal-stagger] > :nth-child(5) { transition-delay: calc(var(--stagger) * 4); }
+[data-reveal-stagger] > :nth-child(n + 6) { transition-delay: calc(var(--stagger) * 5); }
+
+/* Titres h1 (hero mot par mot, pages intérieures d'un bloc) : CSS pur, au
+   chargement, sans attendre le JavaScript. Hero : 5 mots, moins de 600 ms. */
+.mise-au-point-titre {
+  animation: mise-au-point-nette var(--motion-slow) var(--ease-vision) both;
+}
+
+.titre-hero .mot {
+  display: inline-block;
+  animation: mise-au-point-nette var(--motion-base) var(--ease-vision) both;
+  animation-delay: calc(var(--i) * var(--stagger));
+}
+
+.entree-hero {
+  animation: mise-au-point var(--motion-slow) var(--ease-vision) both;
+  animation-delay: var(--delai, 0ms);
+}
+
+/* ── Hero : dégradé de marque qui dérive lentement, halo qui suit le curseur
+   (ordinateur seulement, MouvementVision.tsx) ── */
+.hero-fond::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(40% 50% at 75% 20%, rgb(var(--accent) / 0.18), transparent 70%),
+    radial-gradient(30% 40% at 15% 85%, rgb(var(--accent) / 0.08), transparent 70%);
+  animation: derive 24s ease-in-out infinite alternate;
+}
+
+@keyframes derive {
+  to {
+    transform: translate3d(-4%, 3%, 0);
+  }
+}
+
+.hero-halo {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 36rem;
+  height: 36rem;
+  margin: -18rem 0 0 -18rem;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgb(var(--accent) / 0.16), transparent 65%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--motion-slow) var(--ease-vision);
+}
+
+.hero-halo.actif {
+  opacity: 1;
+}
+
+/* ── Trait de lumière : la couleur d'accent comme lumière ── */
+/* Bouton principal : un reflet le traverse au survol. */
+.bouton-lumiere {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.bouton-lumiere::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.3) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform var(--motion-slow) var(--ease-vision);
+}
+
+.bouton-lumiere:hover::after,
+.bouton-lumiere:focus-visible::after {
+  transform: translateX(120%);
+}
+
+/* Cartes des pôles : une lumière fait le tour de la bordure au survol (un
+   dégradé conique qui tourne, masqué par le fond de la carte). */
+.carte-pole {
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.carte-pole::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: -2;
+  width: 160%;
+  aspect-ratio: 1;
+  background: conic-gradient(from 0deg, transparent 0deg 290deg, rgb(var(--accent)) 340deg, transparent 360deg);
+  opacity: 0;
+  transform: translate(-50%, -50%) rotate(0deg);
+  transition: opacity var(--motion-base) var(--ease-vision);
+  animation: tour-lumiere 2.6s linear infinite paused;
+}
+
+.carte-pole::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  border-radius: calc(1rem - 1px);
+  background: #0d111b; /* fond + 3 % de blanc, opaque : seule la bordure s'allume */
+}
+
+.carte-pole:hover::before,
+.carte-pole:focus-visible::before {
+  opacity: 1;
+  animation-play-state: running;
+}
+
+@keyframes tour-lumiere {
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+/* Micro-animation propre à chaque pôle. */
+.engrenage,
+.volet,
+.liaisons,
+.chevrons {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    transform var(--motion-base) var(--ease-vision),
+    opacity var(--motion-base) var(--ease-vision);
+}
+
+.carte-pole:hover .engrenage { transform: rotate(45deg); }
+.carte-pole:hover .volet { transform: translateY(-2px); }
+.liaisons { opacity: 0.4; }
+.carte-pole:hover .liaisons { opacity: 1; }
+.carte-pole:hover .chevrons { animation: clignote 0.5s steps(2) 3; }
+
+@keyframes clignote {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Badges : « En ligne » pulse doucement, « Bêta » scintille, les autres
+   restent immobiles. */
+.badge-en-ligne .badge-point {
+  animation: pulse-point 2.4s var(--ease-vision) infinite;
+}
+
+@keyframes pulse-point {
+  50% {
+    opacity: 0.5;
+    transform: scale(1.7);
+  }
+}
+
+.badge-beta .badge-point {
+  animation: scintille 3.2s ease-in-out infinite;
+}
+
+@keyframes scintille {
+  0%, 70%, 100% { opacity: 1; }
+  80% { opacity: 0.3; }
+  90% { opacity: 0.9; }
+}
+
+/* Méthode : la ligne d'accent se dessine au défilement (--progression posé
+   par MouvementVision.tsx) et chaque étape s'allume quand elle l'atteint. */
+.js .methode-ligne {
+  transform-origin: top left;
+  transform: scaleY(var(--progression, 0));
+}
+
+@media (min-width: 768px) {
+  .js .methode-ligne {
+    transform: scaleX(var(--progression, 0));
+  }
+}
+
+.methode-numero {
+  transition:
+    opacity var(--motion-base) var(--ease-vision),
+    filter var(--motion-base) var(--ease-vision);
+}
+
+.js .methode-etape:not([data-allumee]) .methode-numero {
+  opacity: 0.4;
+  filter: grayscale(1);
+}
+
+/* Terminal AmahLang : curseur clignotant pendant l'écriture. */
+.curseur-terminal {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.1em;
+  vertical-align: text-bottom;
+  background: rgb(var(--accent-text));
+  animation: clignote 1s steps(2) infinite;
+}
+
+/* Avec JavaScript, l'extrait est masqué jusqu'à ce qu'il commence à s'écrire,
+   et le résultat du lexer n'apparaît qu'à la fin. */
+.js .terminal-code[data-ecriture="attente"] {
+  visibility: hidden;
+}
+
+.js .terminal-code:not([data-ecriture="fini"]) .resultat-lexer {
+  visibility: hidden;
+}
+
+/* Articles : barre de progression de lecture. */
+.progression-lecture {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 60;
+  height: 3px;
+  width: 100%;
+  background: rgb(var(--accent));
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* Panneau d'Avatar Amah : apparition à l'ouverture. */
+.ouverture-panneau {
+  animation: ouverture-panneau var(--motion-base) var(--ease-vision) both;
+}
+
+@keyframes ouverture-panneau {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Formulaire envoyé : la coche apparaît. */
+.coche-envoi {
+  animation: apparition-coche var(--motion-base) var(--ease-vision) both;
+}
+
+@keyframes apparition-coche {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* En-tête : transparent en haut, puis fond flouté et hauteur réduite au
+   défilement (transformations, sans changer la mise en page). */
+.entete::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgb(var(--background) / 0.8);
+  border-bottom: 1px solid rgb(255 255 255 / 0.1);
+  backdrop-filter: blur(12px);
+  opacity: 0;
+  transform-origin: top;
+  transition:
+    opacity var(--motion-base) var(--ease-vision),
+    transform var(--motion-base) var(--ease-vision);
+}
+
+.entete[data-scrolled="true"]::before {
+  opacity: 1;
+  transform: scaleY(0.84);
+}
+
+.entete-barre {
+  transition: transform var(--motion-base) var(--ease-vision);
+}
+
+.entete[data-scrolled="true"] .entete-barre {
+  transform: translateY(-6px);
+}
+
+/* Trait d'accent qui glisse d'un lien du menu à l'autre (Navbar.tsx). */
+.trait-menu {
+  transform-origin: left;
+  transition:
+    transform var(--motion-base) var(--ease-vision),
+    opacity var(--motion-fast) var(--ease-vision);
+}
+
+/* Amah Core (schéma masqué) : points de lumière entre les couches. */
+.point-lumiere {
+  animation: descente 2.4s var(--ease-vision) infinite;
+}
+
+@keyframes descente {
+  from {
+    opacity: 0;
+    transform: translateY(-24px);
+  }
+  50% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -57,5 +442,29 @@ body {
      plusieurs lignes, centrée, sans sa copie. */
   .animate-marquee {
     animation: none;
+  }
+
+  /* Animations décoratives coupées ; seuls des fondus très courts restent. */
+  .js [data-reveal]:not(.est-visible),
+  .js [data-reveal-stagger]:not(.est-visible) > * {
+    filter: none;
+    transform: none;
+  }
+
+  .hero-fond::before,
+  .hero-halo,
+  .carte-pole::before,
+  .point-lumiere,
+  .curseur-terminal {
+    display: none;
+  }
+
+  .js .methode-ligne {
+    transform: none;
+  }
+
+  .js .methode-etape:not([data-allumee]) .methode-numero {
+    opacity: 1;
+    filter: none;
   }
 }

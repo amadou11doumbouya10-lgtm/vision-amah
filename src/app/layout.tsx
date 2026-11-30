@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import AvatarAmahWidget from "@/components/AvatarAmahWidget";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
+import MouvementVision from "@/components/MouvementVision";
 import { EMAIL_CONTACT, reseauxSociaux } from "@/data/socials";
 import { fondateur } from "@/data/fondateur";
 
@@ -43,7 +44,9 @@ export const metadata: Metadata = {
     siteName: "Vision Amah",
     title,
     description,
-    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Vision Amah" }],
+    images: [
+      { url: "/og-image.jpg", width: 1200, height: 630, alt: "Vision Amah" },
+    ],
   },
   twitter: {
     card: "summary_large_image",
@@ -56,6 +59,12 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   themeColor: "#060a14",
 };
+
+// Posé avant le premier rendu, sur le conteneur #vision (pas sur <html> : React 19
+// réécrit les attributs de <html> à l'hydratation). Les éléments à faire
+// apparaître ne sont cachés que si JavaScript tourne ; si le moteur de mouvement
+// n'a pas démarré au bout de 4 s (réseau très lent, erreur), tout s'affiche.
+const SCRIPT_MOUVEMENT = `var r=document.currentScript.parentElement;r.classList.add("js");setTimeout(function(){if(!r.dataset.mouvement)r.classList.remove("js")},4000);`;
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -90,7 +99,10 @@ const jsonLd = {
         availableLanguage: "French",
       },
       // Comptes officiels et GitHub : aident Google à relier le site à ses profils.
-      sameAs: [...reseauxSociaux.map((reseau) => reseau.href), fondateur.github],
+      sameAs: [
+        ...reseauxSociaux.map((reseau) => reseau.href),
+        fondateur.github,
+      ],
     },
   ],
 };
@@ -114,15 +126,20 @@ export default function RootLayout({
             __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
           }}
         />
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
-        >
-          Aller au contenu
-        </a>
-        {children}
-        <WhatsAppFloat />
-        <AvatarAmahWidget />
+        {/* suppressHydrationWarning : la classe « js » est ajoutée avant l'hydratation. */}
+        <div id="vision" suppressHydrationWarning>
+          <script dangerouslySetInnerHTML={{ __html: SCRIPT_MOUVEMENT }} />
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
+          >
+            Aller au contenu
+          </a>
+          {children}
+          <WhatsAppFloat />
+          <AvatarAmahWidget />
+          <MouvementVision />
+        </div>
         <Analytics />
       </body>
     </html>

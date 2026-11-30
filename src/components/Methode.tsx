@@ -16,8 +16,8 @@ export default function Methode() {
   return (
     <section aria-labelledby="methode-titre" className="border-t border-white/10 bg-background py-24">
       <div className="mx-auto max-w-7xl px-6">
-        <p className="mb-3 font-mono text-xs uppercase tracking-widest text-accent">04 — Méthode</p>
-        <h2 id="methode-titre" className="text-3xl font-bold uppercase sm:text-5xl">
+        <p data-reveal="" className="mb-3 font-mono text-xs uppercase tracking-widest text-accent">04 — Méthode</p>
+        <h2 data-reveal="" id="methode-titre" className="text-3xl font-bold uppercase sm:text-5xl">
           Du premier échange à la livraison
         </h2>
         <ol className="methode relative mt-14 grid gap-10 md:grid-cols-4 md:gap-6">

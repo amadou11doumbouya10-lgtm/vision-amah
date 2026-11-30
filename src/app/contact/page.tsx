@@ -29,7 +29,7 @@ export default function ContactPage() {
         chapeau="Audit gratuit de 30 minutes, sans engagement. Réponse sous 24 h, devis à prix fixe sous 48 h."
       />
       <section aria-label="Nous contacter" className="bg-background py-16">
-        <div className="mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-[1.3fr_1fr]">
+        <div data-reveal-stagger="" className="mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-[1.3fr_1fr]">
           <div id="formulaire" className="scroll-mt-24 rounded-2xl border border-white/10 bg-white/[0.03] p-6 sm:p-8">
             <h2 className="mb-6 text-xl font-semibold">Réserver mon audit gratuit</h2>
             <ContactForm />

@@ -9,7 +9,7 @@ const AVATAR_AMAH_ORIGIN = "https://legendary-selkie-d298b7.netlify.app";
 const VERCEL_ANALYTICS_ORIGIN = "https://va.vercel-scripts.com";
 
 // `next dev` exécute son code via eval() : sans 'unsafe-eval', la page ne
-// s'hydrate pas en local et tout ce qu'anime Framer Motion reste invisible.
+// s'hydrate pas en local et les éléments animés au défilement restent cachés.
 // La production n'en a pas besoin et garde la politique stricte.
 const DEV_EVAL = process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : "";
 

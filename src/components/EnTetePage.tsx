@@ -23,14 +23,14 @@ export default function EnTetePage({
         className="pointer-events-none absolute -top-40 left-1/2 h-96 w-[48rem] -translate-x-1/2 rounded-full bg-accent/15 blur-3xl"
       />
       <div className={`relative mx-auto px-6 ${large ? "max-w-7xl" : "max-w-5xl"}`}>
-        <p className="mb-3 text-xs font-medium uppercase tracking-widest-plus text-accent">
+        <p className="entree-hero mb-3 text-xs font-medium uppercase tracking-widest-plus text-accent">
           {libelle}
         </p>
-        <h1 className="text-balance text-4xl font-black uppercase leading-tight tracking-tight sm:text-6xl">
+        <h1 className="mise-au-point-titre text-balance text-4xl font-black uppercase leading-tight tracking-tight sm:text-6xl">
           {titre}
         </h1>
         {chapeau && (
-          <p className="mt-6 max-w-2xl text-balance text-base leading-relaxed text-white/70 sm:text-lg">
+          <p style={{ "--delai": "120ms" } as React.CSSProperties} className="entree-hero mt-6 max-w-2xl text-balance text-base leading-relaxed text-white/70 sm:text-lg">
             {chapeau}
           </p>
         )}

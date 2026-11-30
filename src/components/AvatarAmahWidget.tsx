@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 
 const AVATAR_AMAH_URL = "https://legendary-selkie-d298b7.netlify.app";
 
@@ -38,15 +37,9 @@ export default function AvatarAmahWidget() {
 
   return (
     <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3 sm:bottom-8 sm:right-8">
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0, y: 20, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 20, scale: 0.95 }}
-            transition={{ duration: 0.2 }}
-            className="h-[min(640px,80vh)] w-[min(380px,92vw)] overflow-hidden rounded-2xl border border-white/10 bg-background shadow-2xl shadow-black/60"
-          >
+      {/* L'iframe n'est chargée qu'à l'ouverture ; apparition en CSS (globals.css). */}
+      {open && (
+          <div className="ouverture-panneau h-[min(640px,80vh)] w-[min(380px,92vw)] origin-bottom-right overflow-hidden rounded-2xl border border-white/10 bg-background shadow-2xl shadow-black/60">
             <iframe
               src={AVATAR_AMAH_URL}
               title="Avatar Amah"
@@ -54,9 +47,8 @@ export default function AvatarAmahWidget() {
               allow="clipboard-write"
               sandbox="allow-scripts allow-forms allow-popups allow-same-origin"
             />
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </div>
+      )}
 
       <button
         type="button"

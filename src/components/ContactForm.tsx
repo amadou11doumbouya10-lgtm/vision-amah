@@ -36,10 +36,15 @@ export default function ContactForm() {
 
   if (status === "success") {
     return (
-      <div className="mx-auto max-w-lg rounded-2xl border border-accent/40 bg-white/[0.03] p-8 text-center">
-        <p className="mb-2 text-lg font-semibold text-white">Message envoyé ✅</p>
+      <div className="mx-auto max-w-lg rounded-2xl border border-accent/40 bg-white/[0.03] p-8 text-center" role="status">
+        <span className="coche-envoi mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-accent text-white">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="h-7 w-7">
+            <path d="M20 6 9 17l-5-5" />
+          </svg>
+        </span>
+        <p className="mb-2 text-lg font-semibold text-white">Message envoyé</p>
         <p className="text-sm text-white/60">
-          Merci ! On vous recontacte très vite pour votre audit IA gratuit.
+          Merci ! On vous répond sous 24 h pour fixer votre audit gratuit.
         </p>
       </div>
     );
@@ -58,7 +63,7 @@ export default function ContactForm() {
             type="text"
             required
             autoComplete="name"
-            className="w-full rounded-xl border border-white/15 bg-white/[0.03] px-4 py-3 text-sm text-white outline-none transition focus:border-accent"
+            className="w-full rounded-xl border border-white/15 bg-white/[0.03] px-4 py-3 text-sm text-white outline-none focus:border-accent focus:ring-1 focus:ring-accent/60"
           />
         </div>
         <div>
@@ -71,7 +76,7 @@ export default function ContactForm() {
             type="email"
             required
             autoComplete="email"
-            className="w-full rounded-xl border border-white/15 bg-white/[0.03] px-4 py-3 text-sm text-white outline-none transition focus:border-accent"
+            className="w-full rounded-xl border border-white/15 bg-white/[0.03] px-4 py-3 text-sm text-white outline-none focus:border-accent focus:ring-1 focus:ring-accent/60"
           />
         </div>
       </div>
@@ -98,7 +103,7 @@ export default function ContactForm() {
           inputMode="tel"
           autoComplete="tel"
           placeholder="+224 6XX XX XX XX"
-          className="w-full rounded-xl border border-white/15 bg-white/[0.03] px-4 py-3 text-sm text-white outline-none transition placeholder:text-white/30 focus:border-accent"
+          className="w-full rounded-xl border border-white/15 bg-white/[0.03] px-4 py-3 text-sm text-white outline-none placeholder:text-white/30 focus:border-accent focus:ring-1 focus:ring-accent/60"
         />
       </div>
 
@@ -113,7 +118,7 @@ export default function ContactForm() {
           id="creneau"
           name="creneau"
           defaultValue=""
-          className="w-full rounded-xl border border-white/15 bg-background px-4 py-3 text-sm text-white outline-none transition focus:border-accent"
+          className="w-full rounded-xl border border-white/15 bg-background px-4 py-3 text-sm text-white outline-none focus:border-accent focus:ring-1 focus:ring-accent/60"
         >
           <option value="">Peu importe</option>
           <option>En semaine, le matin</option>
@@ -144,7 +149,7 @@ export default function ContactForm() {
           rows={4}
           required
           placeholder="Décrivez brièvement votre activité et ce que vous aimeriez automatiser…"
-          className="w-full resize-none rounded-xl border border-white/15 bg-white/[0.03] px-4 py-3 text-sm text-white outline-none transition placeholder:text-white/30 focus:border-accent"
+          className="w-full resize-none rounded-xl border border-white/15 bg-white/[0.03] px-4 py-3 text-sm text-white outline-none placeholder:text-white/30 focus:border-accent focus:ring-1 focus:ring-accent/60"
         />
       </div>
 

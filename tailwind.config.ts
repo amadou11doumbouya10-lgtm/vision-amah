@@ -18,6 +18,16 @@ const config: Config = {
       textColor: {
         accent: "rgb(var(--accent-text) / <alpha-value>)",
       },
+      // Jetons de mouvement (définis dans globals.css) : duration-fast,
+      // duration-base, duration-slow, ease-vision. Aucune valeur en dur ailleurs.
+      transitionDuration: {
+        fast: "var(--motion-fast)",
+        base: "var(--motion-base)",
+        slow: "var(--motion-slow)",
+      },
+      transitionTimingFunction: {
+        vision: "var(--ease-vision)",
+      },
     },
   },
   plugins: [],
