@@ -102,6 +102,26 @@ export default function ContactForm() {
         />
       </div>
 
+      {/* Prise de rendez-vous sans outil externe : le créneau préféré part avec
+          la demande, et la confirmation se fait en réponse (sous 24 h). */}
+      <div>
+        <label htmlFor="creneau" className="mb-2 block text-xs uppercase tracking-widest-plus text-white/50">
+          Créneau préféré pour l&apos;audit{" "}
+          <span className="normal-case tracking-normal text-white/30">(facultatif)</span>
+        </label>
+        <select
+          id="creneau"
+          name="creneau"
+          defaultValue=""
+          className="w-full rounded-xl border border-white/15 bg-background px-4 py-3 text-sm text-white outline-none transition focus:border-accent"
+        >
+          <option value="">Peu importe</option>
+          <option>En semaine, le matin</option>
+          <option>En semaine, l&apos;après-midi</option>
+          <option>En semaine, en fin de journée</option>
+        </select>
+      </div>
+
       {/* Piège à robots : Formspree rejette silencieusement tout envoi où `_gotcha`
           est rempli. Un humain ne le voit pas, un robot qui remplit tout se trahit.
           L'identifiant Formspree étant public par nature, c'est ce qui protège le
