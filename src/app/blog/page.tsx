@@ -1,16 +1,17 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { posts, insecables } from "@/data/blog";
+import { metadonneesPage } from "@/lib/seo";
+import { posts, insecables, couverture } from "@/data/blog";
 
-export const metadata: Metadata = {
-  title: "Blog",
+export const metadata = metadonneesPage({
+  titre: "Blog",
   description:
     "Conseils pratiques pour les commerçants et les petites entreprises de Guinée (WhatsApp Business, Google Maps, site web), et notes techniques de Vision Amah sur ses projets.",
-  alternates: { canonical: "/blog" },
-};
+  chemin: "/blog",
+  image: "/blog/whatsapp-business-7-reglages.jpg",
+});
 
 export default function BlogIndexPage() {
   return (
@@ -42,7 +43,7 @@ export default function BlogIndexPage() {
               >
                 {/* Illustration décorative : le titre de la carte suffit. */}
                 <Image
-                  src={post.image}
+                  src={couverture(post).cover}
                   alt=""
                   width={1200}
                   height={630}

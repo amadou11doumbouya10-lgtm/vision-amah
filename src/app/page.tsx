@@ -9,6 +9,18 @@ import ToolsMarquee from "@/components/ToolsMarquee";
 import FAQ from "@/components/FAQ";
 import CtaAudit from "@/components/CtaAudit";
 import Footer from "@/components/Footer";
+import { metadonneesPage } from "@/lib/seo";
+
+export const metadata = {
+  ...metadonneesPage({
+    titre: "Logiciels, agents IA et outils numériques à Conakry",
+    description:
+      "Vision Amah conçoit des logiciels, des agents IA et des outils numériques pour les entreprises guinéennes. Audit gratuit de 30 minutes, réponse sous 24 h.",
+    chemin: "/",
+  }),
+  // Titre de l'accueil sans le gabarit « — Vision Amah » du layout.
+  title: { absolute: "Vision Amah — Logiciels, agents IA et outils numériques" },
+};
 
 // Accueil de la maison mère : hero, les 4 pôles, les produits phares, les
 // clients, la méthode, les derniers articles, les outils, la FAQ et l'appel
