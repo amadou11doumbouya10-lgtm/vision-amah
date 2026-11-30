@@ -22,7 +22,7 @@ export default function BlogIndexPage() {
           <p className="mb-3 text-xs font-medium uppercase tracking-widest-plus text-accent">
             Blog
           </p>
-          <h1 className="text-balance text-4xl font-black uppercase leading-tight tracking-tight sm:text-6xl">
+          <h1 className="mise-au-point-titre text-balance text-4xl font-black uppercase leading-tight tracking-tight sm:text-6xl">
             Conseils et notes techniques
           </h1>
           <p className="mt-6 max-w-2xl text-balance text-base leading-relaxed text-white/70">
@@ -34,7 +34,7 @@ export default function BlogIndexPage() {
 
       <section className="bg-background py-20">
         <div className="mx-auto max-w-5xl px-6">
-          <div className="grid gap-6">
+          <div data-reveal-stagger="" className="grid gap-6">
             {posts.map((post, index) => (
               <Link
                 key={post.slug}

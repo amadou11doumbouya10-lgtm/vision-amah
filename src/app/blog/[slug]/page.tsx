@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import { posts, getPost, insecables, couverture } from "@/data/blog";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import ProgressionLecture from "@/components/ProgressionLecture";
 
 export function generateStaticParams() {
   return posts.map((post) => ({ slug: post.slug }));
@@ -52,6 +53,7 @@ export default async function BlogPostPage({
   return (
     <main id="main-content" className="bg-background">
       <Navbar />
+      <ProgressionLecture cible="#article" />
 
       <section className="border-b border-white/10 bg-background pb-16 pt-32">
         <div className="mx-auto max-w-3xl px-6">
@@ -64,7 +66,7 @@ export default async function BlogPostPage({
             })}{" "}
             · {post.readingMinutes}&nbsp;min de lecture
           </p>
-          <h1 className="text-balance text-3xl font-black uppercase leading-tight tracking-tight sm:text-5xl">
+          <h1 className="mise-au-point-titre text-balance text-3xl font-black uppercase leading-tight tracking-tight sm:text-5xl">
             {insecables(post.title)}
           </h1>
         </div>
@@ -81,7 +83,7 @@ export default async function BlogPostPage({
             priority
             className="mb-12 h-auto w-full rounded-2xl border border-white/10"
           />
-          <article className="space-y-6">
+          <article id="article" className="space-y-6">
             {post.content.map((block, i) => {
               if (block.type === "heading") {
                 return (

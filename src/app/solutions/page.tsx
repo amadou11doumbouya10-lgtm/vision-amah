@@ -45,13 +45,13 @@ export default function SolutionsPage() {
             className="scroll-mt-20 border-b border-white/10 bg-background py-20"
           >
             <div className="mx-auto max-w-5xl px-6">
-              <p className="mb-3 font-mono text-xs text-accent">0{index + 1}</p>
-              <h2 id={`${pilier.id}-titre`} className="text-3xl font-bold uppercase sm:text-4xl">
+              <p data-reveal="" className="mb-3 font-mono text-xs text-accent">0{index + 1}</p>
+              <h2 data-reveal="" id={`${pilier.id}-titre`} className="text-3xl font-bold uppercase sm:text-4xl">
                 {pilier.titre}
               </h2>
-              <p className="mt-4 max-w-2xl text-balance text-lg leading-relaxed text-white/70">{pilier.probleme}</p>
+              <p data-reveal="" className="mt-4 max-w-2xl text-balance text-lg leading-relaxed text-white/70">{pilier.probleme}</p>
 
-              <div className="mt-10 grid gap-8 md:grid-cols-2">
+              <div data-reveal-stagger="" className="mt-10 grid gap-8 md:grid-cols-2">
                 <div>
                   <h3 className="mb-4 text-xs font-medium uppercase tracking-widest-plus text-accent">Ce que nous livrons</h3>
                   <ul className="space-y-3">
@@ -75,7 +75,7 @@ export default function SolutionsPage() {
                 </div>
               </div>
 
-              <div className="mt-10 flex flex-col gap-6 border-t border-white/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
+              <div data-reveal="" className="mt-10 flex flex-col gap-6 border-t border-white/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <p className="text-xs uppercase tracking-widest-plus text-white/50">Délai indicatif</p>
                   <p className="mt-1 text-sm font-medium text-white">{pilier.delai}</p>

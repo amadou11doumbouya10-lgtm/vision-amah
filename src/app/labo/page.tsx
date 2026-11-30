@@ -35,7 +35,7 @@ export default function LaboPage() {
       />
 
       <section aria-label="Projets du labo" className="bg-background py-16">
-        <div className="mx-auto grid max-w-7xl gap-6 px-6 lg:grid-cols-[1.4fr_1fr]">
+        <div data-reveal-stagger="" className="mx-auto grid max-w-7xl gap-6 px-6 lg:grid-cols-[1.4fr_1fr]">
           <article className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 sm:p-8">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h2 className="text-2xl font-bold">{amahlang.name}</h2>
@@ -75,7 +75,7 @@ export default function LaboPage() {
 
       <section aria-labelledby="contribuer-titre" className="bg-background pb-16">
         <div className="mx-auto max-w-7xl px-6">
-          <div className="flex flex-col gap-6 rounded-2xl border border-accent/30 bg-accent/[0.06] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+          <div data-reveal="" className="flex flex-col gap-6 rounded-2xl border border-accent/30 bg-accent/[0.06] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
             <div>
               <h2 id="contribuer-titre" className="text-xl font-bold">
                 Développeur ou étudiant ?

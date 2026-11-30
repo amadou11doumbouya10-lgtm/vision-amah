@@ -8,7 +8,7 @@ export default function DerniersArticles() {
     <section aria-labelledby="articles-titre" className="border-t border-white/10 bg-background py-24">
       <div className="mx-auto max-w-7xl px-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
+          <div data-reveal="">
             <p className="mb-3 font-mono text-xs uppercase tracking-widest text-accent">05 — Ressources</p>
             <h2 id="articles-titre" className="text-3xl font-bold uppercase sm:text-5xl">
               Derniers articles
@@ -18,7 +18,7 @@ export default function DerniersArticles() {
             Tout le blog <span aria-hidden="true">→</span>
           </Link>
         </div>
-        <ul className="mt-12 grid gap-6 md:grid-cols-3">
+        <ul data-reveal-stagger="" className="mt-12 grid gap-6 md:grid-cols-3">
           {derniers.map((post) => (
             <li key={post.slug}>
               <Link

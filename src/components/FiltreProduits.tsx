@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { dureeMs, jeton, mouvementReduit } from "@/lib/mouvement";
 import ProduitCard from "./ProduitCard";
 import StatusBadge from "./StatusBadge";
 import { poles } from "@/data/poles";
@@ -13,6 +14,8 @@ type Filtre = "tous" | Pole;
 // Sans JavaScript, toutes les cartes restent affichées.
 export default function FiltreProduits({ produits }: { produits: Project[] }) {
   const [filtre, setFiltre] = useState<Filtre>("tous");
+  const grilleRef = useRef<HTMLUListElement>(null);
+  const positions = useRef(new Map<string, DOMRect>());
   const polesPresents = poles.filter((p) => produits.some((produit) => produit.pole === p.id));
 
   useEffect(() => {
@@ -27,7 +30,46 @@ export default function FiltreProduits({ produits }: { produits: Project[] }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  const memoriserPositions = () => {
+    grilleRef.current?.querySelectorAll<HTMLElement>("li[data-slug]").forEach((li) => {
+      positions.current.set(li.dataset.slug!, li.getBoundingClientRect());
+    });
+  };
+
+  // Animation FLIP : les cartes restantes glissent de leur ancienne place à la
+  // nouvelle, les cartes qui arrivent font leur mise au point.
+  useLayoutEffect(() => {
+    const avant = positions.current;
+    if (!avant.size || mouvementReduit()) {
+      avant.clear();
+      return;
+    }
+    const duree = dureeMs("--motion-base");
+    const courbe = jeton("--ease-vision");
+    grilleRef.current?.querySelectorAll<HTMLElement>("li[data-slug]").forEach((li) => {
+      const ancien = avant.get(li.dataset.slug!);
+      const nouveau = li.getBoundingClientRect();
+      if (ancien) {
+        const dx = ancien.left - nouveau.left;
+        const dy = ancien.top - nouveau.top;
+        if (dx || dy) {
+          li.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: "none" }], { duration: duree, easing: courbe });
+        }
+      } else {
+        li.animate(
+          [
+            { opacity: 0, filter: `blur(${jeton("--flou-mise-au-point")})`, transform: "translateY(12px)" },
+            { opacity: 1, filter: "blur(0)", transform: "none" },
+          ],
+          { duration: duree, easing: courbe, fill: "backwards" },
+        );
+      }
+    });
+    avant.clear();
+  }, [filtre]);
+
   const choisir = (f: Filtre) => {
+    memoriserPositions();
     setFiltre(f);
     history.replaceState(null, "", f === "tous" ? window.location.pathname : `#${f}`);
   };
@@ -67,7 +109,7 @@ export default function FiltreProduits({ produits }: { produits: Project[] }) {
       <p className="sr-only" aria-live="polite">
         {visibles.length} produit{visibles.length > 1 ? "s" : ""} affiché{visibles.length > 1 ? "s" : ""}
       </p>
-      <ul className="grille-produits mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <ul ref={grilleRef} data-reveal-stagger="" className="grille-produits mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {visibles.map((p) => (
           <li key={p.slug} data-slug={p.slug}>
             <ProduitCard projet={p} />

@@ -28,7 +28,7 @@ export default function RessourcesPage() {
       />
       <section aria-label="Guides" className="bg-background py-16">
         <div className="mx-auto max-w-7xl px-6">
-          <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <ul data-reveal-stagger="" className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {guides.map((post) => (
               <li key={post.slug}>
                 <Link

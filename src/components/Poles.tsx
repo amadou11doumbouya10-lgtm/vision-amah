@@ -56,11 +56,11 @@ export default function Poles() {
   return (
     <section aria-labelledby="poles-titre" className="border-t border-white/10 bg-background py-24">
       <div className="mx-auto max-w-7xl px-6">
-        <p className="mb-3 font-mono text-xs uppercase tracking-widest text-accent">01 — Architecture</p>
-        <h2 id="poles-titre" className="text-3xl font-bold uppercase sm:text-5xl">
+        <p data-reveal="" className="mb-3 font-mono text-xs uppercase tracking-widest text-accent">01 — Architecture</p>
+        <h2 data-reveal="" id="poles-titre" className="text-3xl font-bold uppercase sm:text-5xl">
           Une structure, quatre pôles
         </h2>
-        <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <ul data-reveal-stagger="" className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {poles.map((pole) => (
             <li key={pole.id}>
               <Link

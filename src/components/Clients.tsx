@@ -10,11 +10,11 @@ export default function Clients() {
   return (
     <section aria-labelledby="clients-titre" className="border-t border-white/10 bg-white/[0.02] py-24">
       <div className="mx-auto max-w-7xl px-6">
-        <p className="mb-3 font-mono text-xs uppercase tracking-widest text-accent">03 — Ils nous font confiance</p>
-        <h2 id="clients-titre" className="text-3xl font-bold uppercase sm:text-5xl">
+        <p data-reveal="" className="mb-3 font-mono text-xs uppercase tracking-widest text-accent">03 — Ils nous font confiance</p>
+        <h2 data-reveal="" id="clients-titre" className="text-3xl font-bold uppercase sm:text-5xl">
           Nos clients
         </h2>
-        <ul className="mt-12 grid gap-4 sm:grid-cols-2">
+        <ul data-reveal-stagger="" className="mt-12 grid gap-4 sm:grid-cols-2">
           {clients.map((client) => (
             <li key={client.projet}>
               <Link

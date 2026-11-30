@@ -22,7 +22,7 @@ export default function NousPage() {
       <EnTetePage libelle="Nous" titre="Transformer les besoins réels en technologies utiles" />
 
       <section aria-label="Vision et mission" className="bg-background py-16">
-        <div className="mx-auto grid max-w-5xl gap-10 px-6 md:grid-cols-2">
+        <div data-reveal-stagger="" className="mx-auto grid max-w-5xl gap-10 px-6 md:grid-cols-2">
           <div>
             <h2 className="mb-3 text-xs font-medium uppercase tracking-widest-plus text-accent">Vision</h2>
             <p className="text-lg leading-relaxed text-white/80">{vision}</p>
@@ -39,7 +39,7 @@ export default function NousPage() {
           <h2 id="principes-titre" className="mb-8 text-2xl font-bold uppercase sm:text-3xl">
             Nos principes
           </h2>
-          <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          <ol data-reveal-stagger="" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {principes.map((p, i) => (
               <li key={p} className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
                 <span className="font-mono text-xs text-accent">0{i + 1}</span>
@@ -59,7 +59,7 @@ export default function NousPage() {
             <p className="rounded-xl bg-accent px-6 py-3 font-bold uppercase tracking-widest text-white">Vision Amah</p>
             <span className="h-8 w-px bg-white/20" aria-hidden="true" />
           </div>
-          <ul className="grid gap-4 border-t border-white/20 pt-8 sm:grid-cols-2 lg:grid-cols-4">
+          <ul data-reveal-stagger="" className="grid gap-4 border-t border-white/20 pt-8 sm:grid-cols-2 lg:grid-cols-4">
             {poles.map((pole) => {
               const exemples = projetsVisibles.filter((p) => p.pole === pole.id && !p.avantVisionAmah).slice(0, 3);
               return (
@@ -75,7 +75,7 @@ export default function NousPage() {
 
       <section aria-labelledby="fondateur-titre" className="border-t border-white/10 bg-background py-16">
         <div className="mx-auto max-w-5xl px-6">
-          <div className="grid gap-8 rounded-2xl border border-white/10 bg-white/[0.03] p-6 sm:p-8 md:grid-cols-[200px_1fr]">
+          <div data-reveal="" className="grid gap-8 rounded-2xl border border-white/10 bg-white/[0.03] p-6 sm:p-8 md:grid-cols-[200px_1fr]">
             <div className="relative mx-auto aspect-[4/5] w-48 overflow-hidden rounded-xl md:w-full">
               <Image src={fondateur.photo} alt={fondateur.nom} fill sizes="200px" className="object-cover" />
             </div>

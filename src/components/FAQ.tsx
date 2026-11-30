@@ -18,10 +18,10 @@ export default function FAQ() {
         }}
       />
       <div className="mx-auto max-w-3xl px-6">
-        <h2 id="faq-titre" className="mb-12 text-3xl font-bold uppercase sm:text-5xl">
+        <h2 data-reveal="" id="faq-titre" className="mb-12 text-3xl font-bold uppercase sm:text-5xl">
           Questions fréquentes
         </h2>
-        <div className="divide-y divide-white/10 border-y border-white/10">
+        <div data-reveal="" className="divide-y divide-white/10 border-y border-white/10">
           {questionsFrequentes.map((item, i) => (
             <details key={item.q} className="faq-item group" open={i === 0}>
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-6 text-left [&::-webkit-details-marker]:hidden">
