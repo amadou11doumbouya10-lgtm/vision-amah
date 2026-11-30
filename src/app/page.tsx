@@ -1,7 +1,8 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Poles from "@/components/Poles";
-import ProduitsPhares from "@/components/ProduitsPhares";
+import VitrineApplications from "@/components/VitrineApplications";
+import { vitrineAccueil } from "@/data/projects";
 import Clients from "@/components/Clients";
 import Methode from "@/components/Methode";
 import DerniersArticles from "@/components/DerniersArticles";
@@ -31,7 +32,7 @@ export default function Home() {
       <Navbar />
       <Hero />
       <Poles />
-      <ProduitsPhares />
+      <VitrineApplications applications={vitrineAccueil} />
       <Clients />
       <Methode />
       <DerniersArticles />

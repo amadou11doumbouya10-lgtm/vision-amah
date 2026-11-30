@@ -169,6 +169,26 @@ body {
   opacity: 1;
 }
 
+/* Écrans du hero : flottement très léger, décalé entre les écrans. */
+.flottant {
+  animation: flotter 7s ease-in-out infinite alternate;
+}
+
+.flottant-lent {
+  animation: flotter 9s ease-in-out -3s infinite alternate;
+}
+
+@keyframes flotter {
+  to {
+    transform: translateY(-8px);
+  }
+}
+
+/* Panneau de la vitrine « Nos applications » : mise au point au changement. */
+.panneau-app {
+  animation: mise-au-point var(--motion-base) var(--ease-vision) both;
+}
+
 /* ── Trait de lumière : la couleur d'accent comme lumière ── */
 /* Bouton principal : un reflet le traverse au survol. */
 .bouton-lumiere {
@@ -461,6 +481,12 @@ body {
 
   .js .methode-ligne {
     transform: none;
+  }
+
+  .flottant,
+  .flottant-lent,
+  .panneau-app {
+    animation: none;
   }
 
   .js .methode-etape:not([data-allumee]) .methode-numero {

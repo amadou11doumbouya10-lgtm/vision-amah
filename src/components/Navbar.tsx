@@ -6,17 +6,18 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const links = [
-  { href: "/solutions", label: "Solutions" },
+  // Noms familiers aux visiteurs de l'ancien site (Services, Réalisations, Blog).
+  { href: "/solutions", label: "Services" },
   { href: "/produits", label: "Produits" },
-  { href: "/labo", label: "Labo" },
   { href: "/realisations", label: "Réalisations" },
-  { href: "/ressources", label: "Ressources" },
+  { href: "/labo", label: "Labo" },
+  { href: "/blog", label: "Blog" },
   { href: "/nous", label: "Nous" },
 ];
 
-// Un article de blog relève des Ressources dans le menu.
+// Les guides (/ressources) relèvent du Blog dans le menu.
 function estActif(pathname: string, href: string) {
-  if (href === "/ressources" && pathname.startsWith("/blog")) return true;
+  if (href === "/blog" && pathname.startsWith("/ressources")) return true;
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 

@@ -5,7 +5,7 @@ import { toolLogos } from "./toolLogos";
 import { fondateur } from "@/data/fondateur";
 
 const navigation = [
-  { href: "/solutions", label: "Solutions" },
+  { href: "/solutions", label: "Services" },
   { href: "/produits", label: "Produits" },
   { href: "/labo", label: "Labo" },
   { href: "/realisations", label: "Réalisations" },

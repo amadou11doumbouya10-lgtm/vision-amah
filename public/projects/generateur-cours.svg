@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" font-family="Geist, 'Segoe UI', Arial, sans-serif">
+  <!-- Illustration originale Vision Amah : un sujet en entrée, et la vraie sortie
+       de l'outil en face (dépôt generateur-cours, cours_generes/
+       programme_machine_learning/00_sommaire.md). -->
+  <defs>
+    <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#026bde" stop-opacity="0.26"/>
+      <stop offset="1" stop-color="#026bde" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="points" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.5" fill="#ffffff" fill-opacity="0.06"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="900" fill="#060a14"/>
+  <rect width="1600" height="900" fill="url(#points)"/>
+  <ellipse cx="800" cy="450" rx="760" ry="470" fill="url(#halo)"/>
+
+  <!-- Terminal : le sujet -->
+  <rect x="110" y="240" width="470" height="300" rx="22" fill="#04070e" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2"/>
+  <path d="M110 262A22 22 0 0 1 132 240H558A22 22 0 0 1 580 262V290H110Z" fill="#0d1526"/>
+  <circle cx="140" cy="265" r="7" fill="#ffffff" fill-opacity="0.2"/>
+  <circle cx="164" cy="265" r="7" fill="#ffffff" fill-opacity="0.2"/>
+  <circle cx="188" cy="265" r="7" fill="#ffffff" fill-opacity="0.2"/>
+  <g font-family="'Geist Mono', Consolas, monospace" font-size="22" fill="#ffffff" fill-opacity="0.85">
+    <text x="140" y="340"><tspan fill="#5ee08f">$</tspan> python main.py</text>
+    <text x="140" y="384" fill-opacity="0.6">Sujet :</text>
+    <text x="140" y="420"><tspan fill="#7fb2f0">Machine learning</tspan></text>
+    <text x="140" y="470" fill-opacity="0.6">Wikipedia FR + EN</text>
+    <text x="140" y="504" fill-opacity="0.6">filtre de pertinence ✓</text>
+  </g>
+
+  <!-- Flèche -->
+  <path d="M600 390 H680" fill="none" stroke="#3489e5" stroke-width="3" stroke-dasharray="10 10"/>
+  <path d="M680 376 l22 14 -22 14z" fill="#3489e5"/>
+
+  <!-- Document produit -->
+  <rect x="720" y="110" width="770" height="680" rx="22" fill="#0d1526" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2"/>
+  <rect x="720" y="110" width="770" height="56" rx="22" fill="#111b2e"/>
+  <rect x="720" y="140" width="770" height="26" fill="#111b2e"/>
+  <text x="752" y="146" font-size="18" fill="#ffffff" fill-opacity="0.55" font-family="'Geist Mono', Consolas, monospace">00_sommaire.md</text>
+  <text x="752" y="222" font-size="26" font-weight="700" fill="#3489e5">Programme complet : Machine Learning</text>
+  <text x="752" y="268" font-size="20" fill="#ffffff" fill-opacity="0.6">Sommaire des modules</text>
+  <g font-size="21" fill="#ffffff">
+    <circle cx="768" cy="320" r="16" fill="#026bde" fill-opacity="0.3"/><text x="768" y="327" text-anchor="middle" font-size="16" font-weight="700">1</text>
+    <text x="800" y="327">Introduction aux concepts de base</text>
+    <circle cx="768" cy="390" r="16" fill="#026bde" fill-opacity="0.3"/><text x="768" y="397" text-anchor="middle" font-size="16" font-weight="700">2</text>
+    <text x="800" y="397">Préparation et analyse des données</text>
+    <circle cx="768" cy="460" r="16" fill="#026bde" fill-opacity="0.3"/><text x="768" y="467" text-anchor="middle" font-size="16" font-weight="700">3</text>
+    <text x="800" y="467">Modèles de classification et de régression</text>
+    <circle cx="768" cy="530" r="16" fill="#026bde" fill-opacity="0.3"/><text x="768" y="537" text-anchor="middle" font-size="16" font-weight="700">4</text>
+    <text x="800" y="537">Apprentissage non supervisé et clustering</text>
+    <circle cx="768" cy="600" r="16" fill="#026bde" fill-opacity="0.3"/><text x="768" y="607" text-anchor="middle" font-size="16" font-weight="700">5</text>
+    <text x="800" y="607">Réseaux de neurones profonds</text>
+    <circle cx="768" cy="670" r="16" fill="#026bde" fill-opacity="0.3"/><text x="768" y="677" text-anchor="middle" font-size="16" font-weight="700">6</text>
+    <text x="800" y="677">Déploiement et mise en production</text>
+  </g>
+  <g fill="#ffffff" fill-opacity="0.12">
+    <rect x="800" y="342" width="420" height="10" rx="5"/><rect x="800" y="412" width="460" height="10" rx="5"/>
+    <rect x="800" y="482" width="400" height="10" rx="5"/><rect x="800" y="552" width="440" height="10" rx="5"/>
+    <rect x="800" y="622" width="380" height="10" rx="5"/><rect x="800" y="692" width="430" height="10" rx="5"/>
+  </g>
+  <rect x="752" y="726" width="210" height="40" rx="20" fill="#25d366" fill-opacity="0.15"/>
+  <text x="857" y="752" font-size="16" fill="#5ee08f" text-anchor="middle">6 modules générés</text>
+</svg>
