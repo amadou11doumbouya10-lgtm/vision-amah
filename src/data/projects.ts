@@ -244,14 +244,14 @@ export const projects: Project[] = [
     slug: "amah-agent",
     name: "Amah Agent",
     pole: "ai",
-    status: "prototype", // À VÉRIFIER
+    status: "operationnel", // Fonctionne (confirmé par Vision Amah le 30/11/2026)
     type: "produit",
     featured: true,
     tagline: "Un assistant IA pour Windows qui exécute de vraies tâches, à la voix ou au texte.",
     problem:
       "Classer des fichiers, remplir des tableurs, rédiger des emails : ces tâches répétitives mangent une bonne partie de la semaine.",
     description:
-      "Amah Agent est un assistant IA qui s'installe sur un PC Windows. À la voix ou au texte, il lit des PDF, remplit des fichiers Excel, rédige des emails Gmail et navigue sur le web. Ses 101 outils couvrent les fichiers, les documents, les tableurs, l'agenda et la vision par IA sur l'écran. Il planifie des tâches en plusieurs étapes, demande confirmation avant les actions sensibles, se souvient des préférences entre les sessions et répond au mot-clé « Amah ». Il est en développement, et son code est public sur GitHub.",
+      "Amah Agent est un assistant IA qui s'installe sur un PC Windows. À la voix ou au texte, il lit des PDF, remplit des fichiers Excel, rédige des emails Gmail et navigue sur le web. Ses 101 outils couvrent les fichiers, les documents, les tableurs, l'agenda et la vision par IA sur l'écran. Il planifie des tâches en plusieurs étapes, demande confirmation avant les actions sensibles, se souvient des préférences entre les sessions et répond au mot-clé « Amah ». Il fonctionne et continue de recevoir des améliorations ; son code est public sur GitHub.",
     stack: ["Python", "Groq", "Gemini Live", "SQLite", "Playwright"],
     features: [
       "101 outils : fichiers, documents, Excel, email Gmail, navigateur, vision IA, automatisation système",
@@ -298,7 +298,7 @@ export const projects: Project[] = [
     slug: "generateur-cours",
     name: "Générateur de cours IA",
     pole: "ai",
-    status: "operationnel", // À VÉRIFIER : fonctionne déjà, en maintenance (confirmé le 30/11/2026)
+    status: "operationnel", // Fonctionne déjà, en maintenance (confirmé par Vision Amah le 30/11/2026)
     type: "produit",
     tagline: "Un sujet en entrée, un cours complet en sortie.",
     problem: "Préparer un cours structuré sur un nouveau sujet demande des jours de recherche et de rédaction.",
@@ -343,7 +343,7 @@ export const projects: Project[] = [
     slug: "cyber-content-generator",
     name: "Cyber Content Generator",
     pole: "ai",
-    status: "prototype", // À VÉRIFIER
+    status: "operationnel", // Fonctionne pour créer les contenus (confirmé le 30/11/2026)
     type: "produit",
     tagline: "Des scripts courts pour sensibiliser à la cybersécurité sur TikTok et Instagram.",
     problem: "Expliquer les arnaques en ligne en quelques secondes, en français, dans un format que les gens regardent vraiment.",
