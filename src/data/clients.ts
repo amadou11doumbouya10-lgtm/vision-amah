@@ -10,6 +10,8 @@ export type Client = {
   relation: "Client" | "Client et partenaire";
   logo: string;
   projet: string;
+  /** Vrai témoignage du client. Tant qu'il n'est pas fourni, aucun bloc ne s'affiche. */
+  temoignage?: { texte: string; nom: string; role: string };
 };
 
 export const clients: Client[] = [
@@ -20,6 +22,7 @@ export const clients: Client[] = [
     relation: "Client",
     logo: "/clients/mecef-et-fils.png",
     projet: "mecef-et-fils",
+    // temoignage: { texte: "…", nom: "…", role: "…" }, // À VÉRIFIER : à fournir par MECEF ET FILS
   },
   {
     nom: "Les Slameurs de la Nation",
@@ -28,5 +31,6 @@ export const clients: Client[] = [
     relation: "Client et partenaire",
     logo: "/clients/slameurs-de-la-nation.png",
     projet: "slameurs-de-la-nation",
+    // temoignage: { texte: "…", nom: "…", role: "…" }, // À VÉRIFIER : à fournir par le collectif
   },
 ];

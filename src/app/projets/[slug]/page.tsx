@@ -28,13 +28,13 @@ export async function generateMetadata({
       title: `${project.name} — Vision Amah`,
       description: project.summary,
       url: `/projets/${project.slug}`,
-      images: [{ url: project.image }],
+      images: [{ url: project.image ?? "/og-image.jpg" }],
     },
     twitter: {
       card: "summary_large_image",
       title: `${project.name} — Vision Amah`,
       description: project.summary,
-      images: [project.image],
+      images: [project.image ?? "/og-image.jpg"],
     },
   };
 }
@@ -57,7 +57,7 @@ export default async function ProjectPage({
             <ProjectHeroVideo src={project.video} alt={project.name} />
           ) : (
             <Image
-              src={project.image}
+              src={project.image ?? "/og-image.jpg"}
               alt={project.name}
               fill
               priority
@@ -153,14 +153,14 @@ export default async function ProjectPage({
           </div>
 
           <div className="mt-12 flex flex-col gap-4 sm:flex-row">
-            {project.externalHref && (
+            {project.url && (
               <a
-                href={project.externalHref}
+                href={project.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-block rounded-full bg-accent px-8 py-3 text-center text-sm font-semibold uppercase tracking-widest-plus text-white transition hover:bg-accent/85"
               >
-                {project.externalLabel ?? "Voir le projet"}
+                {project.urlLabel ?? "Voir le projet"}
               </a>
             )}
             {project.repoHref && (

@@ -150,7 +150,7 @@ export default async function ServicePage({
                 >
                   <div className="relative aspect-video w-full overflow-hidden border-b border-white/10 bg-white/5">
                     <Image
-                      src={project.image}
+                      src={project.image ?? "/og-image.jpg"}
                       alt={project.name}
                       fill
                       className={`transition duration-300 group-hover:scale-105 ${

@@ -46,7 +46,7 @@ export default function Projects() {
                     />
                   ) : (
                     <Image
-                      src={project.image}
+                      src={project.image ?? "/og-image.jpg"}
                       alt={project.name}
                       fill
                       className={`transition duration-300 group-hover:scale-105 ${
