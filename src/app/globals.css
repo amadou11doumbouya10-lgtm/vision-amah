@@ -429,7 +429,119 @@ body {
     opacity var(--motion-fast) var(--ease-vision);
 }
 
-/* Amah Core (schéma masqué) : points de lumière entre les couches. */
+/* ── Schéma 3D d'Amah Core (/labo) ── */
+.core-scene {
+  perspective: 1400px;
+  perspective-origin: 50% 35%;
+}
+
+.core-monde {
+  width: 74%;
+  aspect-ratio: 1;
+  transform-style: preserve-3d;
+}
+
+.core-couche {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4%;
+  padding: 6%;
+  border: 1px solid rgb(var(--accent-text) / 0.35);
+  border-radius: 1.25rem;
+  background: rgb(13 21 38 / 0.42);
+  box-shadow: inset 0 0 40px rgb(var(--accent) / 0.1);
+}
+
+.core-couche-socle {
+  border-color: rgb(var(--accent-text) / 0.85);
+  background: rgb(var(--accent) / 0.18);
+  box-shadow: 0 0 70px rgb(var(--accent) / 0.35), inset 0 0 40px rgb(var(--accent) / 0.2);
+}
+
+.core-titre-couche {
+  font-size: clamp(10px, 1.5vw, 14px);
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.core-titre-couche span {
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+  color: rgb(255 255 255 / 0.55);
+}
+
+.core-tuiles {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3%;
+}
+
+.core-tuile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2%;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 0.6rem;
+  background: rgb(255 255 255 / 0.03);
+  font-size: clamp(8px, 1.15vw, 12px);
+  text-align: center;
+  color: rgb(255 255 255 / 0.85);
+}
+
+.core-tuiles-trois {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.core-couche-socle .core-tuile {
+  border-color: rgb(var(--accent-text) / 0.4);
+  background: rgb(var(--accent) / 0.12);
+}
+
+.core-faisceau {
+  position: absolute;
+  width: 2px;
+  margin-left: -1px;
+  transform-origin: top center;
+  background: linear-gradient(to bottom, rgb(var(--accent-text) / 0.15), rgb(var(--accent-text) / 0.7));
+}
+
+.core-etincelle {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  border-radius: 9999px;
+  background: #fff;
+  box-shadow: 0 0 10px rgb(var(--accent-text));
+  animation: etincelle 2.6s linear infinite;
+}
+
+/* La lumière monte du socle vers les produits. */
+@keyframes etincelle {
+  from {
+    opacity: 0;
+    transform: translateY(var(--longueur));
+  }
+  15%,
+  85% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(0);
+  }
+}
+
+/* Amah Core (ancienne version 2D) : points de lumière entre les couches. */
 .point-lumiere {
   animation: descente 2.4s var(--ease-vision) infinite;
 }
@@ -475,6 +587,7 @@ body {
   .hero-halo,
   .carte-pole::before,
   .point-lumiere,
+  .core-etincelle,
   .curseur-terminal {
     display: none;
   }
