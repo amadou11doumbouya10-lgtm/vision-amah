@@ -1,4 +1,6 @@
-# TicketFlow (Ticketing Platform)
+# TicketFlow (Ticketing Platform) — retiré du site
+
+> Retiré lors de la refonte du 30/11/2026 : remplacé par la Plateforme Slameurs (voir `plateforme-slameurs.md`). L'adresse `/projets/ticketing-platform` redirige vers `/produits/plateforme-slameurs`. Note conservée pour l'historique.
 
 Maquette interactive complète d'une plateforme de billetterie en ligne, en une seule page HTML/CSS/JavaScript (sans rechargement, sans backend).
 

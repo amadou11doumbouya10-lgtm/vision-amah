@@ -4,32 +4,37 @@ Les photos des services et des projets sans capture d'écran viennent de [StockS
 
 Toute nouvelle image ajoutée au site doit être libre pour un usage commercial (CC0 ou équivalent) et notée ici.
 
-## Services (`public/services/`)
+## Services (`public/photos/`)
 
-Utilisées sur les cartes de l'accueil et en image pleine largeur en haut de chaque page `/services/[slug]`.
+Une photo par pilier de `/solutions` (refonte du 30/11/2026), reprises des anciennes pages services et réduites à 1600 px de large. Rangées dans `public/photos/` : un dossier `public/services/` serait capté par la redirection des anciennes adresses `/services/*`.
 
-| Fichier | Page d'origine |
-|---|---|
-| `automatisation.jpg` | https://stocksnap.io/photo/woman-working-HIOJW30YKD |
-| `chatbot.jpg` | https://stocksnap.io/photo/woman-holding-LFTEMAVW1O |
-| `plateformes-web.jpg` | https://stocksnap.io/photo/woman-eating-PUIGGSEQJD |
-| `ecommerce.jpg` | https://stocksnap.io/photo/woman-mobile-Q93BUD2Z3Z |
-| `logiciels-metier.jpg` | https://stocksnap.io/photo/seo-ppc-9699Y6WKLD |
-| `cybersecurite.jpg` | https://stocksnap.io/photo/transaction-onlinebanking-BM2OM50PLO |
-| `infographie-design.jpg` | https://stocksnap.io/photo/color-swatches-JCFLIKKJ7T |
-| `marketing-digital.jpg` | https://stocksnap.io/photo/analytics-charts-RCFX768X06 |
-| `maintenance-sites.jpg` | https://stocksnap.io/photo/woman-developer-HMPNPRBUJ7 |
+| Fichier | Pilier | Page d'origine |
+|---|---|---|
+| `automatisation.jpg` | Automatisation et IA | https://stocksnap.io/photo/woman-working-HIOJW30YKD |
+| `ecommerce.jpg` | Sites et boutiques en ligne | https://stocksnap.io/photo/woman-mobile-Q93BUD2Z3Z |
+| `logiciels-metier.jpg` | Logiciels métier et maintenance | https://stocksnap.io/photo/seo-ppc-9699Y6WKLD |
+| `infographie-design.jpg` | Design et visibilité | https://stocksnap.io/photo/color-swatches-JCFLIKKJ7T |
 
-## Projets sans capture (`public/projects/`)
+Les autres photos de services (chatbot, plateformes web, cybersécurité, marketing, maintenance) ne sont plus utilisées et ont été retirées du site.
 
-Ces photos illustrent le domaine du projet en attendant une vraie capture d'écran.
+## Projets (`public/projects/`)
+
+Photo libre encore utilisée en attendant une vraie capture :
 
 | Fichier | Page d'origine |
 |---|---|
 | `transport-agency.jpg` | https://stocksnap.io/photo/cargo-ships-1CFC9715A4 |
-| `ticketing-platform.jpg` | https://stocksnap.io/photo/crowd-people-IUJP9OI22I |
-| `generateur-cours.jpg` | https://stocksnap.io/photo/guy-man-H0VXBZUZP3 |
-| `cyber-content-generator.jpg` | https://stocksnap.io/photo/smartphone-camera-TBGNSSQV6B |
+
+Les photos de `ticketing-platform`, `generateur-cours` et `cyber-content-generator` ont été retirées : remplacées par des illustrations maison.
+
+## Illustrations des projets (`public/projects/*.svg`)
+
+Dessinées pour Vision Amah (SVG originaux, aucune photo ni logo de marque) : `prospection.svg`, `plateforme-slameurs.svg`, `amahlang.svg` (vrai programme d'exemple et vrai résultat du lexer), `donnees-guinee.svg`, `amah-core.svg`, `generateur-cours.svg` (vrai sommaire produit par l'outil), `cyber-content-generator.svg` (textes d'exemple). Pas de droits tiers.
+
+## Captures et vidéos de produits
+
+- `marchepilot-maquette.jpg` : rendu de la maquette du prototype MarchéPilot AI (données de démonstration affichées comme telles).
+- `campusmarket-tutoriel-affiche.jpg` et `public/video/projects/campusmarket-tutoriel.mp4` : tutoriel CampusMarket réalisé par Vision Amah sur la boutique de démonstration « Ma Boutique » (compressé, sans son). La publicité CampusMarket n'est pas utilisée : elle montre des produits de vrais vendeurs.
 
 ## Clients (`public/clients/` et captures dans `public/projects/`)
 
