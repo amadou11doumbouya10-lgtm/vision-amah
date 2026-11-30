@@ -49,7 +49,7 @@ export default function Hero() {
           </h1>
           <p
             style={{ "--delai": "200ms" } as React.CSSProperties}
-            className="entree-hero mt-6 max-w-2xl text-balance text-base leading-relaxed text-white/70 sm:text-lg"
+            className="entree-hero-nette mt-6 max-w-2xl text-balance text-base leading-relaxed text-white/70 sm:text-lg"
           >
             Vision Amah conçoit des logiciels, des agents IA et des outils
             numériques pour les entreprises guinéennes.

@@ -52,7 +52,7 @@ export default function LiensPage() {
     <main id="main-content" className="relative min-h-screen overflow-hidden bg-background px-4 pb-40 pt-14 sm:pt-20">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-0 h-96 w-96 -translate-x-1/2 -translate-y-1/3 rounded-full bg-accent/25 blur-3xl"
+        className="pointer-events-none absolute left-1/2 top-0 h-96 w-96 -translate-x-1/2 -translate-y-1/3 bg-[radial-gradient(closest-side,rgb(var(--accent)/0.16),transparent)]"
       />
 
       <div className="relative mx-auto flex max-w-md flex-col items-center text-center">

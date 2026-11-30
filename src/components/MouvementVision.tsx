@@ -17,11 +17,17 @@ function compter(el: HTMLElement) {
   if (!Number.isFinite(fin) || el.dataset.compte) return;
   el.dataset.compte = "1";
   const debut = performance.now();
+  let affiche = 0;
   const pas = (t: number) => {
     const p = duree > 0 ? Math.min(1, (t - debut) / duree) : 1;
     // Courbe proche de --ease-vision : rapide au départ, douce à l'arrivée.
-    const v = 1 - Math.pow(1 - p, 3);
-    el.textContent = String(Math.round(fin * v));
+    const v = Math.round(fin * (1 - Math.pow(1 - p, 3)));
+    // Le texte n'est réécrit que si le chiffre change : chaque réécriture
+    // oblige le navigateur à recalculer la mise en page.
+    if (v !== affiche) {
+      affiche = v;
+      el.textContent = String(v);
+    }
     if (p < 1) requestAnimationFrame(pas);
   };
   el.textContent = "0";
@@ -34,6 +40,16 @@ export default function MouvementVision() {
   useEffect(() => {
     const racine = document.getElementById("vision");
     if (racine) racine.dataset.mouvement = "pret";
+
+    // Animations décoratives en continu : après le chargement, au premier
+    // moment où le navigateur est libre (globals.css, #vision[data-decor]).
+    const lancerDecor = () => {
+      const go = () => racine && (racine.dataset.decor = "actif");
+      if ("requestIdleCallback" in window) window.requestIdleCallback(go, { timeout: 3000 });
+      else setTimeout(go, 1500);
+    };
+    if (document.readyState === "complete") lancerDecor();
+    else window.addEventListener("load", lancerDecor, { once: true });
     const reduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const nettoyages: (() => void)[] = [];
 

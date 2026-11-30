@@ -24,7 +24,9 @@
 /* Mobile : effets réduits (flou divisé par deux). */
 @media (max-width: 767px) {
   :root {
-    --flou-mise-au-point: 4px;
+    /* Mobile : effets réduits, la mise au point se fait sans flou (fondu et
+       glissement seulement) ; le flou coûte cher aux téléphones modestes. */
+    --flou-mise-au-point: 0px;
   }
 }
 
@@ -116,6 +118,7 @@ body {
 [data-reveal-stagger] > :nth-child(5) { transition-delay: calc(var(--stagger) * 4); }
 [data-reveal-stagger] > :nth-child(n + 6) { transition-delay: calc(var(--stagger) * 5); }
 
+
 /* Titres h1 (hero mot par mot, pages intérieures d'un bloc) : CSS pur, au
    chargement, sans attendre le JavaScript. Hero : 5 mots, moins de 600 ms. */
 .mise-au-point-titre {
@@ -133,12 +136,18 @@ body {
   animation-delay: var(--delai, 0ms);
 }
 
+/* Variante sans opacité, pour un texte qui peut être l'élément LCP. */
+.entree-hero-nette {
+  animation: mise-au-point-nette var(--motion-slow) var(--ease-vision) both;
+  animation-delay: var(--delai, 0ms);
+}
+
 /* ── Hero : dégradé de marque qui dérive lentement, halo qui suit le curseur
    (ordinateur seulement, MouvementVision.tsx) ── */
 .hero-fond::before {
   content: "";
   position: absolute;
-  inset: -20%;
+  inset: -160px;
   background:
     radial-gradient(40% 50% at 75% 20%, rgb(var(--accent) / 0.18), transparent 70%),
     radial-gradient(30% 40% at 15% 85%, rgb(var(--accent) / 0.08), transparent 70%);
@@ -176,6 +185,15 @@ body {
 
 .flottant-lent {
   animation: flotter 9s ease-in-out -3s infinite alternate;
+}
+
+/* Mobile et tablette : effets réduits, ni flottement ni dérive du fond. */
+@media (max-width: 1023px) {
+  .flottant,
+  .flottant-lent,
+  .hero-fond::before {
+    animation: none;
+  }
 }
 
 @keyframes flotter {
@@ -558,6 +576,70 @@ body {
     opacity: 0;
     transform: translateY(24px);
   }
+}
+
+/* Mobile : animations sans aucune propriété filter (même blur(0) empêche
+   l'animation de passer sur le processeur graphique et la recalcule à chaque
+   image sur le fil principal). Fondu et glissement seulement. */
+@keyframes apparition {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes glissement {
+  from {
+    transform: translateY(12px);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@media (max-width: 767px) {
+  [data-reveal],
+  [data-reveal-stagger] > * {
+    transition:
+      opacity var(--motion-slow) var(--ease-vision),
+      transform var(--motion-slow) var(--ease-vision);
+  }
+
+  .js [data-reveal]:not(.est-visible),
+  .js [data-reveal-stagger]:not(.est-visible) > * {
+    filter: none;
+  }
+
+  .entree-hero,
+  .panneau-app {
+    animation-name: apparition;
+  }
+
+  .mise-au-point-titre,
+  .titre-hero .mot,
+  .entree-hero-nette {
+    animation-name: glissement;
+  }
+}
+
+/* Animations décoratives en continu : elles ne démarrent qu'une fois la page
+   chargée et le processeur libre, pour ne pas ralentir le premier affichage. */
+#vision:not([data-decor]) :is(
+    .animate-marquee,
+    .animate-ping,
+    .hero-fond,
+    .flottant,
+    .flottant-lent,
+    .badge-point,
+    .point-lumiere,
+    .core-etincelle
+  ),
+#vision:not([data-decor]) .hero-fond::before {
+  animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {
