@@ -10,11 +10,12 @@ export type BlogPost = {
   tag: string;
   publishedAt: string;
   readingMinutes: number;
-  // Illustration originale (SVG, public/blog/) affichée sur /blog et en tête
-  // d'article ; ogImage est sa version JPG 1200×630 pour les aperçus de partage
-  // (Facebook, LinkedIn, WhatsApp ne lisent pas le SVG).
-  image: string;
-  ogImage: string;
+  // Vignette : illustration originale (SVG, public/blog/) affichée sur /blog,
+  // /ressources et en tête d'article ; ogImage est sa version JPG 1200×630
+  // pour les aperçus de partage (les réseaux ne lisent pas le SVG). Sans
+  // vignette, couverture() prend l'image par défaut de la catégorie.
+  cover?: string;
+  ogImage?: string;
   content: BlogBlock[];
 };
 
@@ -29,7 +30,7 @@ export const posts: BlogPost[] = [
     tag: "Conseils",
     publishedAt: "2026-11-28",
     readingMinutes: 3,
-    image: "/blog/whatsapp-business-7-reglages.svg",
+    cover: "/blog/whatsapp-business-7-reglages.svg",
     ogImage: "/blog/whatsapp-business-7-reglages.jpg",
     content: [
       {
@@ -99,7 +100,7 @@ export const posts: BlogPost[] = [
     tag: "Conseils",
     publishedAt: "2026-11-28",
     readingMinutes: 3,
-    image: "/blog/commerce-google-maps-guide.svg",
+    cover: "/blog/commerce-google-maps-guide.svg",
     ogImage: "/blog/commerce-google-maps-guide.jpg",
     content: [
       {
@@ -153,7 +154,7 @@ export const posts: BlogPost[] = [
     tag: "Conseils",
     publishedAt: "2026-11-28",
     readingMinutes: 3,
-    image: "/blog/prix-site-web-questions-avant-de-payer.svg",
+    cover: "/blog/prix-site-web-questions-avant-de-payer.svg",
     ogImage: "/blog/prix-site-web-questions-avant-de-payer.jpg",
     content: [
       {
@@ -209,7 +210,7 @@ export const posts: BlogPost[] = [
     tag: "Intelligence artificielle",
     publishedAt: "2026-08-16",
     readingMinutes: 4,
-    image: "/blog/llama-3-3-70b-avatar-amah.svg",
+    cover: "/blog/llama-3-3-70b-avatar-amah.svg",
     ogImage: "/blog/llama-3-3-70b-avatar-amah.jpg",
     content: [
       {
@@ -256,6 +257,18 @@ export const posts: BlogPost[] = [
 // des guillemets, pour qu'un signe ne se retrouve jamais seul en début de ligne.
 export function insecables(texte: string) {
   return texte.replace(/ ([:;!?»])/g, "\u00a0$1").replace(/« /g, "«\u00a0");
+}
+
+// Image par défaut de chaque catégorie, si un article n'a pas sa vignette.
+const COUVERTURE_PAR_CATEGORIE: Record<string, { cover: string; ogImage: string }> = {
+  Conseils: { cover: "/blog/prix-site-web-questions-avant-de-payer.svg", ogImage: "/blog/prix-site-web-questions-avant-de-payer.jpg" },
+  "Intelligence artificielle": { cover: "/blog/llama-3-3-70b-avatar-amah.svg", ogImage: "/blog/llama-3-3-70b-avatar-amah.jpg" },
+};
+const COUVERTURE_DU_SITE = { cover: "/og-image.jpg", ogImage: "/og-image.jpg" };
+
+export function couverture(post: BlogPost) {
+  const defaut = COUVERTURE_PAR_CATEGORIE[post.tag] ?? COUVERTURE_DU_SITE;
+  return { cover: post.cover ?? defaut.cover, ogImage: post.ogImage ?? defaut.ogImage };
 }
 
 export function getPost(slug: string) {

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { metadonneesPage } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { EMAIL_CONTACT, reseauxSociaux } from "@/data/socials";
@@ -7,12 +7,11 @@ import { EMAIL_CONTACT, reseauxSociaux } from "@/data/socials";
 // Instagram, Facebook et LinkedIn. Vercel Analytics compte ses visites, ce qui
 // mesure ce que les réseaux apportent au site.
 
-export const metadata: Metadata = {
-  title: "Liens",
-  description:
-    "WhatsApp, site, applications, blog et réseaux sociaux de Vision Amah, réunis sur une seule page.",
-  alternates: { canonical: "/liens" },
-};
+export const metadata = metadonneesPage({
+  titre: "Liens",
+  description: "WhatsApp, site, produits, réalisations, blog et réseaux sociaux de Vision Amah, réunis sur une seule page.",
+  chemin: "/liens",
+});
 
 const WHATSAPP_HREF = `https://wa.me/224611768552?text=${encodeURIComponent(
   "Bonjour, je viens de vos réseaux sociaux et je souhaite réserver l'audit gratuit de 30 minutes avec Vision Amah.",

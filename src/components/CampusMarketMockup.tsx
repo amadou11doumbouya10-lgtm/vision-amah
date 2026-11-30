@@ -38,7 +38,8 @@ const produits = [
   },
 ];
 
-const categories = ["Tout", "Mode et accessoires", "Beauté et soins", "Téléphones et accessoires"];
+// Les filtres reprennent exactement les catégories des produits affichés.
+const categories = ["Tout", ...Array.from(new Set(produits.map((p) => p.categorie)))];
 
 // Icônes de la barre du bas (mêmes formes que lucide-react dans CampusMarket).
 const navigation = [

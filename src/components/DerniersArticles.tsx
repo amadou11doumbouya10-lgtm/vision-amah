@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { insecables, posts } from "@/data/blog";
+import { insecables, posts, couverture } from "@/data/blog";
 
 export default function DerniersArticles() {
   const derniers = [...posts].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).slice(0, 3);
@@ -26,7 +26,7 @@ export default function DerniersArticles() {
                 className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 transition-colors hover:border-accent/50"
               >
                 <Image
-                  src={post.image}
+                  src={couverture(post).cover}
                   alt=""
                   width={1200}
                   height={630}

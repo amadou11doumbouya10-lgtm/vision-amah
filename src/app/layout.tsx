@@ -5,6 +5,7 @@ import "./globals.css";
 import AvatarAmahWidget from "@/components/AvatarAmahWidget";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import { EMAIL_CONTACT, reseauxSociaux } from "@/data/socials";
+import { fondateur } from "@/data/fondateur";
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
@@ -20,25 +21,17 @@ const geistMono = localFont({
 const siteUrl = "https://visionamah.com";
 const title = "Vision Amah — Solutions informatiques & IA";
 const description =
-  "Vision Amah conçoit des assistants IA, chatbots conversationnels, plateformes web et solutions cybersécurité sur-mesure, depuis Conakry pour l'Afrique francophone et l'international.";
+  "Vision Amah conçoit des logiciels, des agents IA et des outils numériques pour les entreprises guinéennes, depuis Conakry.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  alternates: { canonical: "/" },
+  // Pas de canonical ici : chaque page déclare la sienne (lib/seo.ts), sinon
+  // elle hériterait de « / » et passerait pour une copie de l'accueil.
   title: {
     default: title,
     template: "%s — Vision Amah",
   },
   description,
-  keywords: [
-    "Vision Amah",
-    "intelligence artificielle",
-    "chatbot IA",
-    "développement web",
-    "cybersécurité",
-    "Conakry",
-    "Guinée",
-  ],
   manifest: "/manifest.webmanifest",
   verification: {
     google: process.env.GOOGLE_SITE_VERIFICATION,
@@ -74,20 +67,30 @@ const jsonLd = {
       url: siteUrl,
     },
     {
-      "@type": "LocalBusiness",
+      "@type": "Organization",
       name: "Vision Amah",
       description,
       url: siteUrl,
-      image: `${siteUrl}/og-image.jpg`,
       logo: `${siteUrl}/icon-512.png`,
+      image: `${siteUrl}/og-image.jpg`,
       email: EMAIL_CONTACT,
-      // Comptes officiels : aident Google à relier le site à ses réseaux.
-      sameAs: reseauxSociaux.map((reseau) => reseau.href),
+      telephone: "+224611768552",
+      foundingDate: "2025",
+      founder: { "@type": "Person", name: fondateur.nom },
       address: {
         "@type": "PostalAddress",
         addressLocality: "Conakry",
         addressCountry: "GN",
       },
+      contactPoint: {
+        "@type": "ContactPoint",
+        telephone: "+224611768552",
+        email: EMAIL_CONTACT,
+        contactType: "customer service",
+        availableLanguage: "French",
+      },
+      // Comptes officiels et GitHub : aident Google à relier le site à ses profils.
+      sameAs: [...reseauxSociaux.map((reseau) => reseau.href), fondateur.github],
     },
   ],
 };

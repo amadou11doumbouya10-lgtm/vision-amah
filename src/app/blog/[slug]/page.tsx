@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { posts, getPost, insecables } from "@/data/blog";
+import { posts, getPost, insecables, couverture } from "@/data/blog";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
@@ -29,13 +29,13 @@ export async function generateMetadata({
       url: `/blog/${post.slug}`,
       type: "article",
       publishedTime: post.publishedAt,
-      images: [{ url: post.ogImage, width: 1200, height: 630, alt: post.title }],
+      images: [{ url: couverture(post).ogImage, width: 1200, height: 630, alt: post.title }],
     },
     twitter: {
       card: "summary_large_image",
       title: post.title,
       description: post.summary,
-      images: [post.ogImage],
+      images: [couverture(post).ogImage],
     },
   };
 }
@@ -74,7 +74,7 @@ export default async function BlogPostPage({
         <div className="mx-auto max-w-3xl px-6">
           {/* Illustration décorative : le titre (h1) dit déjà de quoi il s'agit. */}
           <Image
-            src={post.image}
+            src={couverture(post).cover}
             alt=""
             width={1200}
             height={630}

@@ -3,7 +3,7 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import EnTetePage from "@/components/EnTetePage";
-import { insecables, posts } from "@/data/blog";
+import { insecables, posts, couverture } from "@/data/blog";
 import { metadonneesPage } from "@/lib/seo";
 
 export const metadata = metadonneesPage({
@@ -35,7 +35,7 @@ export default function RessourcesPage() {
                   href={`/blog/${post.slug}`}
                   className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 transition-colors hover:border-accent/50"
                 >
-                  <Image src={post.image} alt="" width={1200} height={630} className="h-auto w-full border-b border-white/10" />
+                  <Image src={couverture(post).cover} alt="" width={1200} height={630} className="h-auto w-full border-b border-white/10" />
                   <div className="flex flex-1 flex-col p-6">
                     <p className="text-xs text-white/50">{post.readingMinutes}&nbsp;min de lecture</p>
                     <h2 className="mt-2 text-lg font-semibold text-white transition-colors group-hover:text-accent">
