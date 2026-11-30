@@ -1,5 +1,3 @@
-"use client";
-
 const WHATSAPP_NUMBER = "224611768552";
 const WHATSAPP_MESSAGE = "Bonjour, je souhaite discuter d'un projet avec Vision Amah.";
 

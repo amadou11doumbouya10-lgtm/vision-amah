@@ -33,7 +33,7 @@ export default function HeroVisuel() {
             className="object-cover object-top"
           />
         </div>
-        <figcaption className="absolute bottom-3 left-3 rounded-full bg-background/85 px-3 py-1 text-[11px] font-medium text-white backdrop-blur">
+        <figcaption className="absolute bottom-3 left-3 rounded-full bg-background/90 px-3 py-1 text-[11px] font-medium text-white">
           Projet client · MECEF ET FILS
         </figcaption>
       </figure>

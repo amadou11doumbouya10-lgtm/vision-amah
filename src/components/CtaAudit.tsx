@@ -9,7 +9,7 @@ const WHATSAPP = `https://wa.me/224611768552?text=${encodeURIComponent(
 export default function CtaAudit() {
   return (
     <section id="contact" aria-labelledby="cta-titre" className="relative scroll-mt-20 overflow-hidden border-t border-white/10 bg-background py-24">
-      <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 left-1/2 h-96 w-[56rem] -translate-x-1/2 rounded-full bg-accent/15 blur-3xl" />
+      <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 left-1/2 h-96 w-[56rem] -translate-x-1/2 bg-[radial-gradient(closest-side,rgb(var(--accent)/0.16),transparent)]" />
       <div className="relative mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-2 lg:items-center" data-reveal-stagger="">
         <div>
           <h2 id="cta-titre" className="text-balance text-3xl font-bold uppercase sm:text-5xl">

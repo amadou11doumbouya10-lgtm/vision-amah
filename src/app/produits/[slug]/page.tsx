@@ -77,7 +77,7 @@ export default async function ProduitPage({ params }: { params: Promise<{ slug: 
       <Navbar />
 
       <section className="relative overflow-hidden border-b border-white/10 pb-16 pt-32 sm:pt-36">
-        <div aria-hidden="true" className="pointer-events-none absolute -top-40 left-1/2 h-96 w-[48rem] -translate-x-1/2 rounded-full bg-accent/15 blur-3xl" />
+        <div aria-hidden="true" className="pointer-events-none absolute -top-40 left-1/2 h-96 w-[48rem] -translate-x-1/2 bg-[radial-gradient(closest-side,rgb(var(--accent)/0.16),transparent)]" />
         <div className="relative mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-[1fr_1.2fr] lg:items-center">
           <div>
             <nav aria-label="Fil d'Ariane" className="mb-6 text-xs text-white/50">
