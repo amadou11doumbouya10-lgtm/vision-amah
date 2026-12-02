@@ -10,6 +10,8 @@ export type InfoPole = {
   court: string;
   phrase: string;
   lien: { href: string; label: string };
+  /** Illustration maison (public/poles), en tête de la carte sur l'accueil. */
+  illustration: string;
 };
 
 export const poles: InfoPole[] = [
@@ -19,6 +21,7 @@ export const poles: InfoPole[] = [
     court: "Digital Services",
     phrase: "Ce que nous faisons pour vous : sites, boutiques, automatisation, design et maintenance.",
     lien: { href: "/solutions", label: "Nos services" },
+    illustration: "/poles/digital-services.svg",
   },
   {
     id: "software",
@@ -26,6 +29,7 @@ export const poles: InfoPole[] = [
     court: "Software",
     phrase: "Nos logiciels et plateformes : MarchéPilot AI, CampusMarket, Theamah+.",
     lien: { href: "/produits#software", label: "Voir les logiciels" },
+    illustration: "/poles/software.svg",
   },
   {
     id: "ai",
@@ -33,6 +37,7 @@ export const poles: InfoPole[] = [
     court: "AI",
     phrase: "Nos agents et outils d'intelligence artificielle : Amah Agent, Avatar Amah, le Générateur de cours.",
     lien: { href: "/produits#ai", label: "Voir les outils IA" },
+    illustration: "/poles/ai.svg",
   },
   {
     id: "labs",
@@ -40,6 +45,7 @@ export const poles: InfoPole[] = [
     court: "Labs",
     phrase: "Recherche et open source : AmahLang, Données Guinée, Amah Core.",
     lien: { href: "/labo", label: "Découvrir le labo" },
+    illustration: "/poles/labs.svg",
   },
 ];
 

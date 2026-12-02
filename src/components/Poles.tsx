@@ -1,9 +1,10 @@
+import Image from "next/image";
 import Link from "next/link";
 import { poles } from "@/data/poles";
 import type { Pole } from "@/data/projects";
 
-// Une icône par pôle ; chacune a sa propre micro-animation au survol
-// (classes icone-*, globals.css).
+// Une illustration et une icône par pôle ; l'icône a sa propre micro-animation
+// au survol (classes icone-*, globals.css).
 function Icone({ pole }: { pole: Pole }) {
   const commun = {
     viewBox: "0 0 24 24",
@@ -13,7 +14,7 @@ function Icone({ pole }: { pole: Pole }) {
     strokeLinecap: "round" as const,
     strokeLinejoin: "round" as const,
     "aria-hidden": true,
-    className: `icone-${pole} h-7 w-7 text-accent`,
+    className: `icone-${pole} h-6 w-6 text-accent`,
   };
   switch (pole) {
     case "digital-services":
@@ -65,14 +66,29 @@ export default function Poles() {
             <li key={pole.id}>
               <Link
                 href={pole.lien.href}
-                className="carte-pole group relative flex h-full flex-col rounded-2xl border border-white/10 bg-white/[0.03] p-6 transition-colors hover:border-accent/50"
+                className="carte-pole group relative flex h-full flex-col rounded-2xl border border-white/10 bg-white/[0.03] transition-colors hover:border-accent/50"
               >
-                <Icone pole={pole.id} />
-                <h3 className="mt-6 text-lg font-semibold text-white">{pole.nom}</h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-white/60">{pole.phrase}</p>
-                <span className="mt-5 text-sm font-medium text-accent">
-                  {pole.lien.label} <span aria-hidden="true">→</span>
-                </span>
+                {/* Illustration maison du pôle : décorative, le texte dit tout. */}
+                <div className="relative aspect-video overflow-hidden border-b border-white/10">
+                  <Image
+                    src={pole.illustration}
+                    alt=""
+                    fill
+                    sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 100vw"
+                    className="object-cover transition-transform duration-slow ease-vision group-hover:scale-[1.04]"
+                  />
+                </div>
+                <div className="flex flex-1 flex-col px-6 pb-6">
+                  {/* L'icône est posée à cheval sur le bas de l'illustration. */}
+                  <span className="relative -mt-6 flex h-12 w-12 items-center justify-center rounded-xl border border-white/15 bg-[#0d111b] shadow-lg">
+                    <Icone pole={pole.id} />
+                  </span>
+                  <h3 className="mt-5 text-lg font-semibold text-white">{pole.nom}</h3>
+                  <p className="mt-2 flex-1 text-sm leading-relaxed text-white/60">{pole.phrase}</p>
+                  <span className="mt-5 text-sm font-medium text-accent">
+                    {pole.lien.label} <span aria-hidden="true">→</span>
+                  </span>
+                </div>
               </Link>
             </li>
           ))}

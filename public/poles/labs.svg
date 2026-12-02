@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <!-- Illustration originale Vision Amah : pôle Labs (recherche, langage
+       AmahLang, données ouvertes, open source). Formes seulement. -->
+  <defs>
+    <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#026bde" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#026bde" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="points" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#ffffff" fill-opacity="0.07"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="360" fill="#060a14"/>
+  <rect width="640" height="360" fill="url(#points)"/>
+  <ellipse cx="320" cy="190" rx="340" ry="215" fill="url(#halo)"/>
+
+  <!-- Terminal : un langage en construction -->
+  <rect x="56" y="64" width="310" height="220" rx="14" fill="#04070e" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2"/>
+  <path d="M56 78a14 14 0 0 1 14-14h282a14 14 0 0 1 14 14v14H56z" fill="#0d1526"/>
+  <g fill="#ffffff" fill-opacity="0.22"><circle cx="74" cy="78" r="4.5"/><circle cx="88" cy="78" r="4.5"/><circle cx="102" cy="78" r="4.5"/></g>
+  <path d="M74 113l6 5-6 5M74 247l6 5-6 5" fill="none" stroke="#5ee08f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g>
+    <rect x="94" y="114" width="40" height="8" rx="4" fill="#7fb2f0"/>
+    <rect x="142" y="114" width="70" height="8" rx="4" fill="#ffffff" fill-opacity="0.75"/>
+    <rect x="220" y="114" width="14" height="8" rx="4" fill="#f5b14c"/>
+
+    <rect x="116" y="140" width="52" height="8" rx="4" fill="#7fb2f0"/>
+    <rect x="176" y="140" width="46" height="8" rx="4" fill="#ffffff" fill-opacity="0.75"/>
+    <rect x="230" y="140" width="64" height="8" rx="4" fill="#f5b14c" fill-opacity="0.9"/>
+
+    <rect x="116" y="166" width="30" height="8" rx="4" fill="#7fb2f0"/>
+    <rect x="154" y="166" width="84" height="8" rx="4" fill="#ffffff" fill-opacity="0.5"/>
+
+    <rect x="136" y="192" width="58" height="8" rx="4" fill="#ffffff" fill-opacity="0.75"/>
+    <rect x="202" y="192" width="40" height="8" rx="4" fill="#5ee08f"/>
+
+    <rect x="94" y="218" width="16" height="8" rx="4" fill="#f5b14c"/>
+    <rect x="94" y="244" width="10" height="17" rx="2" fill="#3489e5"/>
+  </g>
+
+  <!-- Données ouvertes -->
+  <rect x="258" y="248" width="130" height="84" rx="12" fill="#0d1526" stroke="#ffffff" stroke-opacity="0.16" stroke-width="2"/>
+  <rect x="272" y="261" width="50" height="6" rx="3" fill="#ffffff" fill-opacity="0.4"/>
+  <path d="M272 318H374" stroke="#ffffff" stroke-opacity="0.15" stroke-width="1.5"/>
+  <polyline points="276,308 298,294 320,300 342,280 368,270" fill="none" stroke="#5ee08f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <g fill="#5ee08f"><circle cx="276" cy="308" r="3.5"/><circle cx="298" cy="294" r="3.5"/><circle cx="320" cy="300" r="3.5"/><circle cx="342" cy="280" r="3.5"/><circle cx="368" cy="270" r="3.5"/></g>
+
+  <!-- Recherche -->
+  <path d="M420 222Q445 214 470 222T520 222L542 276Q550 300 524 300H416Q390 300 398 276Z" fill="#026bde" fill-opacity="0.6"/>
+  <path d="M454 74V140L398 276Q390 300 416 300H524Q550 300 542 276L486 140V74" fill="none" stroke="#3489e5" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="444" y="62" width="52" height="12" rx="5" fill="#0d1526" stroke="#3489e5" stroke-width="3"/>
+  <circle cx="446" cy="264" r="7" fill="#ffffff" fill-opacity="0.25"/>
+  <circle cx="486" cy="246" r="5" fill="#ffffff" fill-opacity="0.3"/>
+  <circle cx="468" cy="196" r="4" fill="#3489e5" fill-opacity="0.8"/>
+  <circle cx="476" cy="44" r="5" fill="#3489e5" fill-opacity="0.6"/>
+  <circle cx="460" cy="24" r="3.5" fill="#3489e5" fill-opacity="0.4"/>
+
+  <!-- Open source -->
+  <circle cx="576" cy="100" r="32" fill="#0d1526" stroke="#3489e5" stroke-opacity="0.7" stroke-width="2.5"/>
+  <g fill="none" stroke="#3489e5" stroke-width="2.5" stroke-linecap="round">
+    <circle cx="566" cy="86" r="5"/><circle cx="566" cy="116" r="5"/><circle cx="588" cy="92" r="5"/>
+    <path d="M566 91V111M588 97C588 108 566 104 566 111"/>
+  </g>
+</svg>

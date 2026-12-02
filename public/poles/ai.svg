@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <!-- Illustration originale Vision Amah : pôle AI (agents, assistant vocal,
+       outils d'IA). Réseau, voix et dialogue schématiques, sans texte. -->
+  <defs>
+    <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#026bde" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#026bde" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lueur" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#f2c46d" stop-opacity="0.22"/>
+      <stop offset="0.55" stop-color="#026bde" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#026bde" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="points" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#ffffff" fill-opacity="0.07"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="360" fill="#060a14"/>
+  <rect width="640" height="360" fill="url(#points)"/>
+  <ellipse cx="320" cy="190" rx="340" ry="215" fill="url(#halo)"/>
+
+  <!-- Réseau -->
+  <g fill="none" stroke="#3489e5" stroke-opacity="0.38" stroke-width="2">
+    <path d="M100 118L320 185M78 196H320M118 276L320 185M540 104L320 185M566 190H320M548 252L320 185"/>
+    <path d="M100 118L78 196L118 276M540 104L566 190L548 252M100 118L196 70M118 276L206 318M540 104L452 58"/>
+  </g>
+  <g fill="#0d1526" stroke="#3489e5" stroke-width="2.5">
+    <circle cx="100" cy="118" r="10"/><circle cx="78" cy="196" r="10"/><circle cx="118" cy="276" r="10"/>
+    <circle cx="540" cy="104" r="10"/><circle cx="566" cy="190" r="10"/><circle cx="548" cy="252" r="10"/>
+  </g>
+  <g fill="#3489e5">
+    <circle cx="100" cy="118" r="3.5"/><circle cx="78" cy="196" r="3.5"/><circle cx="118" cy="276" r="3.5"/>
+    <circle cx="540" cy="104" r="3.5"/><circle cx="566" cy="190" r="3.5"/><circle cx="548" cy="252" r="3.5"/>
+    <circle cx="196" cy="70" r="5"/><circle cx="206" cy="318" r="5"/><circle cx="452" cy="58" r="5"/>
+  </g>
+
+  <!-- Cœur : l'agent qui écoute -->
+  <circle cx="320" cy="185" r="130" fill="url(#lueur)"/>
+  <circle cx="320" cy="185" r="96" fill="none" stroke="#3489e5" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="4 9"/>
+  <circle cx="320" cy="185" r="72" fill="#0b1830" stroke="#3489e5" stroke-width="3"/>
+  <g fill="#f2c46d">
+    <rect x="268.5" y="177" width="7" height="16" rx="3.5"/>
+    <rect x="280.5" y="171" width="7" height="28" rx="3.5"/>
+    <rect x="292.5" y="164" width="7" height="42" rx="3.5"/>
+    <rect x="304.5" y="157" width="7" height="56" rx="3.5"/>
+    <rect x="316.5" y="152" width="7" height="66" rx="3.5"/>
+    <rect x="328.5" y="157" width="7" height="56" rx="3.5"/>
+    <rect x="340.5" y="164" width="7" height="42" rx="3.5"/>
+    <rect x="352.5" y="171" width="7" height="28" rx="3.5"/>
+    <rect x="364.5" y="177" width="7" height="16" rx="3.5"/>
+  </g>
+
+  <!-- Question -->
+  <rect x="150" y="34" width="142" height="44" rx="16" fill="#0d1526" stroke="#ffffff" stroke-opacity="0.16" stroke-width="2"/>
+  <path d="M262 77l14 15 0-15z" fill="#0d1526"/>
+  <rect x="166" y="48" width="98" height="7" rx="3.5" fill="#ffffff" fill-opacity="0.7"/>
+  <rect x="166" y="61" width="64" height="6" rx="3" fill="#ffffff" fill-opacity="0.35"/>
+
+  <!-- Réponse -->
+  <rect x="360" y="286" width="196" height="52" rx="16" fill="#026bde"/>
+  <path d="M378 287l-6-16 20 16z" fill="#026bde"/>
+  <rect x="376" y="300" width="150" height="7" rx="3.5" fill="#ffffff" fill-opacity="0.95"/>
+  <rect x="376" y="314" width="112" height="6" rx="3" fill="#ffffff" fill-opacity="0.65"/>
+
+  <!-- Étincelles -->
+  <path d="M430 78Q430 92 444 92Q430 92 430 106Q430 92 416 92Q430 92 430 78Z" fill="#f2c46d"/>
+  <path d="M454 112Q454 119 461 119Q454 119 454 126Q454 119 447 119Q454 119 454 112Z" fill="#f2c46d" fill-opacity="0.7"/>
+  <path d="M214 252Q214 261 223 261Q214 261 214 270Q214 261 205 261Q214 261 214 252Z" fill="#7fb2f0"/>
+</svg>
